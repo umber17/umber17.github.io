@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>이용약관 — 경조사 도우미</title>
+<meta name="description" content="경조사 도우미 이용약관입니다. 무료 유틸리티의 목적, 안내 정보의 성격, 지식재산권, 약관의 변경 및 시행일을 안내합니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://umber17.github.io/terms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="경조사 도우미">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이용약관 — 경조사 도우미">
+<meta property="og:description" content="경조사 도우미 이용약관입니다.">
+<meta property="og:url" content="https://umber17.github.io/terms.html">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap">
+
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F3F5;
+    --text: #111214;
+    --quiet: #5F6570;
+    --faint: #8E94A0;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --line: rgb(0 0 0 / .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --line: rgb(255 255 255 / .12);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .top-nav {
+    padding: 4px 2px 0;
+  }
+  .top-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 10px 0 2px;
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .top-nav a:hover { text-decoration: underline; }
+
+  header {
+    padding: 0 2px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .legal section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legal h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .legal p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--quiet);
+  }
+  .legal ul {
+    margin: 0;
+    padding: 0 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--quiet);
+  }
+  .legal li strong { color: var(--text); font-weight: 600; }
+  .legal a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+  .legal .note {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--quiet);
+  }
+  .legal .divider {
+    height: 1px;
+    background: var(--line);
+  }
+
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .site-footer p { margin: 0; }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .footer-links a,
+  .footer-contact a {
+    color: var(--quiet);
+    text-decoration: none;
+    padding: 6px 2px;
+    display: inline-block;
+  }
+  .footer-links a:hover,
+  .footer-contact a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="뒤로 가기">
+    <a href="index.html">← 경조사 도우미로 돌아가기</a>
+  </nav>
+
+  <header>
+    <h1>이용약관</h1>
+    <p>경조사 도우미 · 시행일 2026년 12월 24일</p>
+  </header>
+
+  <main class="card legal">
+    <section>
+      <h2>1. 목적</h2>
+      <p>본 약관은 경조사 도우미(이하 “서비스”)가 제공하는 무료 온라인 도구의 이용 조건과 절차, 이용자와 운영자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>2. 약관의 효력 및 변경</h2>
+      <p>본 약관은 서비스 화면에 게시함으로써 효력이 발생합니다. 운영자는 서비스 내용이나 약관을 변경할 수 있으며, 변경되는 경우 본 페이지에 변경 사항과 시행일을 게시합니다. 변경된 약관은 게시한 날부터 효력이 발생합니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>3. 서비스의 내용</h2>
+      <p>서비스는 회원가입·로그인 없이 다음 기능을 무료로 제공합니다.</p>
+      <ul>
+        <li>결혼식·장례식·돌잔치·칠순·팔순 경조사비 추천 금액 계산</li>
+        <li>봉투 앞면·뒷면 문구 미리보기 및 복사·인쇄</li>
+        <li>카톡 축하·위로·답례 문구</li>
+        <li>장례식 절하는 법과 조문 예법 안내</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>4. 안내 정보의 성격</h2>
+      <ul>
+        <li>서비스가 제공하는 추천 금액과 예절 안내는 국내의 일반적인 관례를 정리한 <strong>참고 정보</strong>이며, 법률·세무·종교적 조언이 아닙니다.</li>
+        <li>실제 금액, 문구, 예절은 지역·종교·가족 관계·행사 성격에 따라 달라질 수 있습니다.</li>
+        <li>운영자는 안내 정보의 정확성과 최신성을 유지하려 노력하지만, 이용자가 이를 참고하여 내린 결정과 그 결과에 대해서는 책임을 지지 않습니다. 중요한 사항은 해당 분야 전문가나 행사 주최 측에 확인하시길 권합니다.</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>5. 지식재산권</h2>
+      <p>서비스에 게시된 문구, 디자인, 편집 콘텐츠의 저작권은 운영자에게 있습니다. 이용자는 서비스가 제공하는 문구를 개인적·비상업적 목적으로 자유롭게 복사·사용할 수 있습니다. 다만 서비스 전체 또는 상당 부분을 무단으로 복제·배포·재판매하거나 상업적 서비스에 그대로 사용하는 것은 금지합니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>6. 금지 행위</h2>
+      <p>이용자는 다음 행위를 하여서는 안 됩니다.</p>
+      <ul>
+        <li>서비스의 정상적인 운영을 방해하는 행위</li>
+        <li>자동화된 수단으로 서비스에 과도한 부하를 주거나 콘텐츠를 대량 수집하는 행위</li>
+        <li>관련 법령에 위반되는 행위</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>7. 광고</h2>
+      <p>서비스는 무료 운영을 위해 Google AdSense 등 제3자 광고를 게재할 수 있습니다. 광고와 관련한 개인정보 및 쿠키 처리 내용은 <a href="privacy.html">개인정보처리방침</a>을 따릅니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>8. 책임의 제한</h2>
+      <ul>
+        <li>서비스는 “있는 그대로” 제공되며, 운영자는 서비스의 중단·지연·오류로 인해 발생한 손해에 대해 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</li>
+        <li>운영자는 서비스의 가용성이나 무중단 운영을 보증하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>9. 준거법 및 분쟁 해결</h2>
+      <p>본 약관은 대한민국 법률에 따라 해석·적용되며, 서비스 이용과 관련한 분쟁은 관련 법령에 따른 절차를 따릅니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>10. 문의처</h2>
+      <p>서비스 운영 및 약관 관련 문의: <a href="mailto:paulocoel@naver.com">paulocoel@naver.com</a></p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>11. 시행일</h2>
+      <p>본 약관은 <strong>2026년 12월 24일</strong>부터 시행합니다.</p>
+      <div class="note">이 페이지는 경조사 도우미 서비스의 이용 조건을 안내하기 위한 것으로, 실제 운영 전에 문의처 이메일을 운영자의 이메일 주소로 바꿔 주세요.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="약관 및 안내">
+      <a href="index.html">홈</a>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+    <p>© 2026 경조사 도우미</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>개인정보처리방침 — 경조사 도우미</title>
+<meta name="description" content="경조사 도우미의 개인정보처리방침입니다. 서버로 개인정보를 수집하지 않으며, 브라우저 저장소 사용, Google AdSense 제3자 쿠키 및 맞춤 광고 해제 방법을 안내합니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://umber17.github.io/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="경조사 도우미">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="개인정보처리방침 — 경조사 도우미">
+<meta property="og:description" content="경조사 도우미의 개인정보처리방침입니다.">
+<meta property="og:url" content="https://umber17.github.io/privacy.html">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap">
+
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F3F5;
+    --text: #111214;
+    --quiet: #5F6570;
+    --faint: #8E94A0;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --line: rgb(0 0 0 / .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --line: rgb(255 255 255 / .12);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .top-nav {
+    padding: 4px 2px 0;
+  }
+  .top-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 10px 0 2px;
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .top-nav a:hover { text-decoration: underline; }
+
+  header {
+    padding: 0 2px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .legal section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legal h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .legal p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--quiet);
+  }
+  .legal ul {
+    margin: 0;
+    padding: 0 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--quiet);
+  }
+  .legal li strong { color: var(--text); font-weight: 600; }
+  .legal a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+  .legal .note {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--quiet);
+  }
+  .legal .divider {
+    height: 1px;
+    background: var(--line);
+  }
+
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .site-footer p { margin: 0; }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .footer-links a,
+  .footer-contact a {
+    color: var(--quiet);
+    text-decoration: none;
+    padding: 6px 2px;
+    display: inline-block;
+  }
+  .footer-links a:hover,
+  .footer-contact a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="뒤로 가기">
+    <a href="index.html">← 경조사 도우미로 돌아가기</a>
+  </nav>
+
+  <header>
+    <h1>개인정보처리방침</h1>
+    <p>경조사 도우미 · 시행일 2026년 12월 24일</p>
+  </header>
+
+  <main class="card legal">
+    <section>
+      <h2>1. 개요</h2>
+      <p>경조사 도우미(이하 “서비스”)는 이용자의 개인정보를 소중히 다루며, 개인정보 보호법 등 관련 법령을 준수합니다. 본 방침은 서비스가 어떤 정보를 어떻게 처리하는지 알기 쉽게 안내합니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>2. 수집하는 개인정보</h2>
+      <p>서비스는 회원가입·로그인 절차가 없으며, 이용자의 개인정보를 서버로 수집·전송·보관하지 않습니다. ‘봉투’ 탭에 입력한 보내는 분 이름·소속 등은 서버로 전송되지 않고 이용자 기기의 브라우저 저장소에만 남습니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>3. 브라우저 저장소(localStorage·sessionStorage) 이용</h2>
+      <p>서비스는 다시 방문했을 때 이전에 고른 설정을 그대로 유지하기 위해 이용자 기기의 브라우저 저장소만 사용합니다.</p>
+      <ul>
+        <li><strong>저장 항목:</strong> 선택한 경조사 유형, 관계, 참석 여부, 봉투 문구, 표기 방식, 메시지 방향, 보내는 분 이름·소속(직접 입력한 경우), 성별, 종교(이상 localStorage) / 현재 보고 있는 탭(sessionStorage)</li>
+        <li><strong>이용 목적:</strong> 화면을 다시 열었을 때 이전 설정 유지</li>
+        <li><strong>보관 위치:</strong> 이용자 기기의 브라우저에만 저장되며 외부로 전송되지 않습니다.</li>
+        <li><strong>삭제 방법:</strong> 브라우저의 사이트 데이터 삭제 기능으로 언제든지 지울 수 있습니다. 시크릿(비공개) 창에서는 창을 닫을 때 함께 삭제됩니다.</li>
+      </ul>
+      <p>저장을 원하지 않으면 브라우저에서 쿠키·사이트 데이터 저장을 차단하거나 시크릿 모드로 이용할 수 있습니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>4. Google AdSense 및 제3자 쿠키</h2>
+      <p>서비스는 운영 비용 충당을 위해 Google AdSense 등 제3자 광고 서비스를 게재할 수 있습니다. 광고가 게재되는 경우, Google 및 제3자 광고 사업자는 쿠키를 사용하여 이용자의 이전 방문 기록을 바탕으로 광고를 표시할 수 있습니다. 광고 게재 전에는 아래 광고 쿠키가 사용되지 않습니다.</p>
+      <ul>
+        <li>Google은 광고 쿠키를 사용하여 이용자가 본 서비스 및 다른 웹사이트를 방문한 기록을 바탕으로 맞춤 광고를 제공합니다.</li>
+        <li>이용자는 Google 광고 설정(<a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">https://adssettings.google.com/</a>)에서 맞춤 광고 수신을 해제(opt-out)할 수 있습니다.</li>
+        <li>Google의 개인정보 처리 방식은 Google 개인정보처리방침(<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>)에서 확인할 수 있습니다.</li>
+        <li>이용자는 브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있으며, 이 경우 일부 화면이 정상적으로 동작하지 않을 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>5. 개인정보의 제3자 제공</h2>
+      <p>서비스는 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하지 않습니다. 다만 제4항의 광고 사업자 쿠키는 해당 사업자의 정책에 따라 처리됩니다.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>6. 이용자의 권리와 행사 방법</h2>
+      <p>이용자는 언제든지 자신의 브라우저에 저장된 정보를 확인·삭제할 수 있습니다. 브라우저 설정의 ‘인터넷 사용 기록 및 사이트 데이터 삭제’ 메뉴를 이용하거나, 문의처로 연락해 주세요.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>7. 문의처</h2>
+      <p>서비스 운영 및 개인정보 관련 문의: <a href="mailto:paulocoel@naver.com">paulocoel@naver.com</a></p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section>
+      <h2>8. 방침의 변경 및 시행일</h2>
+      <p>본 방침은 <strong>2026년 12월 24일</strong>부터 시행합니다. 내용이 변경될 경우 본 페이지에 변경 사항과 시행일을 게시합니다.</p>
+      <div class="note">이 페이지는 경조사 도우미 서비스의 개인정보 처리 방식을 설명하기 위한 것으로, 실제 운영 전에 문의처 이메일을 운영자의 이메일 주소로 바꿔 주세요.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="약관 및 안내">
+      <a href="index.html">홈</a>
+      <span aria-hidden="true">·</span>
+      <a href="terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 경조사 도우미</p>
+  </footer>
+</div>
+</body>
+</html>
