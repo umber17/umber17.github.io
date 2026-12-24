@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-theme="wedding">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -125,6 +125,7 @@
     --ground: #F6F7F9;
     --card: #FFFFFF;
     --fill: #F2F3F5;
+    --accent-soft: #F2F3F5;
     --fill-strong: #E6E8EC;
     --text: #111214;
     --quiet: #5F6570;
@@ -144,6 +145,7 @@
       --ground: #101114;
       --card: #1B1D22;
       --fill: rgb(255 255 255 / .07);
+      --accent-soft: rgb(255 255 255 / .07);
       --fill-strong: rgb(255 255 255 / .13);
       --text: #F4F5F7;
       --quiet: #B0B5C0;
@@ -156,6 +158,66 @@
       --paper: #F7F4EC;
       --paper-edge: #D6CFC0;
       --ink: #1C1B18;
+    }
+  }
+
+  /* Event-specific muted pastel themes (data-theme on <html>) */
+  :root[data-theme="wedding"] {
+    --ground: #F9F4F5;
+    --accent-soft: #F2E4E7;
+    --key: #8E5B66;
+    --on-key: #FFFFFF;
+    --fill: #F5ECED;
+  }
+  :root[data-theme="funeral"] {
+    --ground: #F3F5F7;
+    --accent-soft: #E4E9EE;
+    --key: #4A5A6A;
+    --on-key: #FFFFFF;
+    --fill: #ECF0F3;
+  }
+  :root[data-theme="dol"] {
+    --ground: #F4F7F4;
+    --accent-soft: #E2ECE4;
+    --key: #4F725C;
+    --on-key: #FFFFFF;
+    --fill: #EAF0EB;
+  }
+  :root[data-theme="chilsoon"] {
+    --ground: #F8F5F0;
+    --accent-soft: #EFE7DC;
+    --key: #7C6146;
+    --on-key: #FFFFFF;
+    --fill: #F1EBE3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="wedding"] {
+      --ground: #171315;
+      --accent-soft: rgb(214 168 178 / .16);
+      --key: #D9AEB7;
+      --on-key: #1F1518;
+      --fill: rgb(255 255 255 / .07);
+    }
+    :root[data-theme="funeral"] {
+      --ground: #121417;
+      --accent-soft: rgb(163 179 194 / .16);
+      --key: #A7B7C7;
+      --on-key: #12181E;
+      --fill: rgb(255 255 255 / .07);
+    }
+    :root[data-theme="dol"] {
+      --ground: #121614;
+      --accent-soft: rgb(163 196 174 / .16);
+      --key: #A3C4AE;
+      --on-key: #121B15;
+      --fill: rgb(255 255 255 / .07);
+    }
+    :root[data-theme="chilsoon"] {
+      --ground: #161411;
+      --accent-soft: rgb(204 176 148 / .16);
+      --key: #D1B598;
+      --on-key: #1C1610;
+      --fill: rgb(255 255 255 / .07);
     }
   }
 
@@ -174,6 +236,7 @@
   body {
     padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
     min-height: 100vh;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
   }
   .wrap {
     max-width: 720px;
@@ -265,7 +328,7 @@
     padding: 0 14px;
     border-radius: 999px;
     cursor: pointer;
-    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+    transition: transform 120ms ease-out, background-color 220ms ease-out, color 220ms ease-out;
   }
   .chip:active { transform: scale(.97); }
   .chip[aria-pressed="true"] {
@@ -284,12 +347,13 @@
   }
 
   .result-box {
-    background: var(--fill);
+    background: var(--accent-soft);
     border-radius: 16px;
     padding: 18px 16px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
   }
   .result-caption {
     font-size: 13px;
@@ -443,6 +507,16 @@
   .field input:focus {
     box-shadow: 0 0 0 2px var(--key);
   }
+  button:focus-visible,
+  .tab:focus-visible,
+  .chip:focus-visible,
+  .btn:focus-visible,
+  .msg-copy:focus-visible,
+  details.faq summary:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--key);
+    outline-offset: 2px;
+  }
 
   .btn-row {
     display: flex;
@@ -461,7 +535,7 @@
     cursor: pointer;
     flex: 1;
     min-width: 130px;
-    transition: transform 120ms ease-out, opacity 120ms ease-out;
+    transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 220ms ease-out, color 220ms ease-out;
   }
   .btn:active { transform: scale(.97); }
   .btn-primary {
@@ -585,12 +659,13 @@
 
   /* Etiquette / Bowing guide */
   .hand-card {
-    background: var(--fill);
+    background: var(--accent-soft);
     border-radius: 16px;
     padding: 16px;
     display: flex;
     align-items: center;
     gap: 16px;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
   }
   .hand-visual {
     flex-shrink: 0;
@@ -647,6 +722,7 @@
     align-items: center;
     justify-content: center;
     margin-top: 1px;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
   }
   .step-text strong {
     display: block;
@@ -1238,7 +1314,16 @@
     if (legacyCopy(text)) { onSuccess(); } else { showManual(); }
   }
 
+  var currentTab = 'amount';
+
+  function applyTheme() {
+    var theme = currentTab === 'etiquette' ? 'funeral' : state.event;
+    if (!EVENTS[theme]) theme = 'wedding';
+    document.documentElement.dataset.theme = theme;
+  }
+
   function setTab(name) {
+    currentTab = name;
     var tabs = document.querySelectorAll('.tab');
     var panels = document.querySelectorAll('.panel');
     tabs.forEach(function (t) {
@@ -1247,6 +1332,7 @@
     panels.forEach(function (p) {
       p.hidden = (p.id !== 'panel-' + name);
     });
+    applyTheme();
     try { sessionStorage.setItem('gj_tab', name); } catch (e) {}
   }
 
@@ -1403,10 +1489,10 @@
     var topX = rightOnTop ? 26 : 16;
     var bottomX = rightOnTop ? 16 : 26;
     return '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + topLabel + '">' +
-      '<rect x="' + bottomX + '" y="26" width="22" height="20" rx="8" fill="#D4D8E0" stroke="#8E94A0" stroke-width="1.5"/>' +
-      '<rect x="' + topX + '" y="18" width="22" height="22" rx="8" fill="#111214" stroke="#111214" stroke-width="1.5"/>' +
-      '<text x="' + (topX + 11) + '" y="32" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">' + (rightOnTop ? '右' : '左') + '</text>' +
-      '<text x="32" y="57" text-anchor="middle" fill="#5F6570" font-size="8.5" font-weight="600">' + bottomLabel + '</text>' +
+      '<rect x="' + bottomX + '" y="26" width="22" height="20" rx="8" style="fill:var(--fill-strong);stroke:var(--faint)" stroke-width="1.5"/>' +
+      '<rect x="' + topX + '" y="18" width="22" height="22" rx="8" style="fill:var(--key);stroke:var(--key)" stroke-width="1.5"/>' +
+      '<text x="' + (topX + 11) + '" y="32" text-anchor="middle" style="fill:var(--on-key)" font-size="9" font-weight="700">' + (rightOnTop ? '右' : '左') + '</text>' +
+      '<text x="32" y="57" text-anchor="middle" style="fill:var(--quiet)" font-size="8.5" font-weight="600">' + bottomLabel + '</text>' +
       '</svg>';
   }
 
@@ -1439,6 +1525,7 @@
   }
 
   function renderAll() {
+    applyTheme();
     renderAmount();
     renderEnvelope();
     renderMessages();
