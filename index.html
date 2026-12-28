@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://umber17.github.io/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -836,6 +839,73 @@
   .footer-links a:hover,
   .footer-contact a:hover { text-decoration: underline; }
 
+  /* Ceremony guides */
+  .guide-section {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .guide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .guide-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .guide-head a {
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 2px;
+    white-space: nowrap;
+  }
+  .guide-head a:hover { text-decoration: underline; }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .guide-grid { grid-template-columns: 1fr; }
+  }
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 120ms ease-out, background-color 220ms ease-out;
+  }
+  .guide-card:active { transform: scale(.98); }
+  .guide-card:hover { background: var(--accent-soft); }
+  .guide-card .g-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .guide-card strong {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .guide-card .g-desc {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+
   .foot-note {
     text-align: center;
     font-size: 12px;
@@ -844,7 +914,7 @@
   }
 
   @media print {
-    header, .tabs, .no-print, details.faq, .faq-heading, .faq-note, .foot-note, .site-footer, .toast { display: none !important; }
+    header, .tabs, .no-print, details.faq, .faq-heading, .faq-note, .foot-note, .site-footer, .toast, .guide-section { display: none !important; }
     body { background: #FFFFFF; padding: 0; }
     .card { padding: 0; background: #FFFFFF; }
     .panel { display: none !important; }
@@ -1085,11 +1155,38 @@
     </div>
   </section>
 
+  <!-- 경조사 가이드 (AdSense-ready editorial content) -->
+  <section class="guide-section no-print" aria-labelledby="guide-heading">
+    <div class="guide-head">
+      <h2 id="guide-heading">경조사 가이드</h2>
+      <a href="guide/index.html">전체 보기 →</a>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" href="guide/wedding-money.html">
+        <span class="g-tag">결혼식</span>
+        <strong>결혼식 축의금 기준</strong>
+        <span class="g-desc">관계별 금액표·봉투 작성법</span>
+      </a>
+      <a class="guide-card" href="guide/funeral-etiquette.html">
+        <span class="g-tag">장례식</span>
+        <strong>조문 예절·절하는 법</strong>
+        <span class="g-desc">공수법·종교별 순서·조의금</span>
+      </a>
+      <a class="guide-card" href="guide/family-events.html">
+        <span class="g-tag">돌잔치·칠순·팔순</span>
+        <strong>축의금과 답례 문자</strong>
+        <span class="g-desc">금액 기준·카톡 답례 예시</span>
+      </a>
+    </div>
+  </section>
+
   <!-- AdSense Slot: 본문 하단 (승인 후 광고 코드 삽입) -->
   <!-- AdSense Slot END -->
 
   <footer class="site-footer">
     <nav class="footer-links" aria-label="약관 및 안내">
+      <a href="guide/index.html">경조사 가이드</a>
+      <span aria-hidden="true">·</span>
       <a href="privacy.html">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
       <a href="terms.html">이용약관</a>
