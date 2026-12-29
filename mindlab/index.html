@@ -9440,14 +9440,13 @@ function figuresMakeOptions(fig, rng) {
   used[fig.name] = true;
   const tryAdd = function (list) {
     const sh = shuffle(list, rand);
-    for (let i = 0; i < sh.length && picked.length < 2; i++) {
+    for (let i = 0; i < sh.length && picked.length < 3; i++) {
       if (!used[sh[i].name]) { used[sh[i].name] = true; picked.push(sh[i].name); }
     }
   };
   tryAdd(sameCat);
   tryAdd(others);
-  let opts = [fig.name].concat(picked);
-  while (opts.length < 4) opts.push('—');
+  const opts = [fig.name].concat(picked);
   return shuffle(opts, rand);
 }
 
