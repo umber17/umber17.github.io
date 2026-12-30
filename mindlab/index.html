@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
-<meta name="description" content="매일 한 판, 모이면 한 판. 두뇌 게임(눈치 경매 · 비밀 규칙 · 거짓말 레이더), 킬링타임 아케이드(블록 드롭 · 스타 슈터 · 숨은 물건 찾기 · 터보 드라이브), MT·모임 게임(위인 맞히기 · 초성 게임 · 사다리 타기) 열 가지 게임을 한 곳에 담은 마인드랩.">
+<meta name="description" content="매일 한 판, 모이면 한 판. 두뇌 게임(눈치 경매 · 비밀 규칙 · 거짓말 레이더 · 기억력 매치), 킬링타임 아케이드(블록 드롭 · 스타 슈터 · 숨은 물건 찾기 · 터보 드라이브), MT·모임 게임(위인 맞히기 · 초성 게임 · 사다리 타기), 전통놀이(화투 · 윷놀이 · 제기차기 · 비행기 날리기) 열다섯 가지 게임을 한 곳에 담은 마인드랩.">
 <title>마인드랩 — 매일 한 판, 모이면 한 판</title>
 <style>
 /*
@@ -82,6 +82,8 @@
   --cat-arcade-soft: rgba(139, 92, 246, .18);
   --cat-mt: #FB923C;
   --cat-mt-soft: rgba(249, 115, 22, .18);
+  --cat-trad: #FB7185;
+  --cat-trad-soft: rgba(244, 63, 94, .18);
   --cat-lead: #60A5FA;
   --cat-lead-soft: rgba(59, 130, 246, .18);
   --cat-science: #22D3EE;
@@ -160,6 +162,8 @@
     --cat-arcade-soft: rgba(124, 58, 237, .10);
     --cat-mt: #EA580C;
     --cat-mt-soft: rgba(234, 88, 12, .10);
+    --cat-trad: #E11D48;
+    --cat-trad-soft: rgba(225, 29, 72, .10);
     --cat-lead: #2563EB;
     --cat-lead-soft: rgba(37, 99, 235, .10);
     --cat-science: #0891B2;
@@ -370,6 +374,7 @@ svg { display: block; max-width: 100%; }
 .cat-dot-brain { background: var(--cat-brain); }
 .cat-dot-arcade { background: var(--cat-arcade); }
 .cat-dot-mt { background: var(--cat-mt); }
+.cat-dot-trad { background: var(--cat-trad); }
 
 /* ---------- Hub sections ---------- */
 .hub-section { margin-bottom: 24px; min-width: 0; }
@@ -390,6 +395,7 @@ svg { display: block; max-width: 100%; }
 .hub-section[data-cat="brain"] .hub-section-title::before { background: var(--cat-brain); }
 .hub-section[data-cat="arcade"] .hub-section-title::before { background: var(--cat-arcade); }
 .hub-section[data-cat="mt"] .hub-section-title::before { background: var(--cat-mt); }
+.hub-section[data-cat="trad"] .hub-section-title::before { background: var(--cat-trad); }
 .hub-section-sub { font-size: 13px; font-weight: 500; color: var(--muted); }
 .home-note { margin: 18px 4px 0; text-align: center; font-size: 13px; color: var(--faint); }
 
@@ -403,8 +409,12 @@ svg { display: block; max-width: 100%; }
 @media (min-width: 860px) {
   .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.game-grid-brain, .game-grid-arcade, .game-grid-mt { min-width: 0; }
-.game-card-brain, .game-card-arcade, .game-card-mt { min-width: 0; }
+.game-grid-brain, .game-grid-arcade, .game-grid-mt, .game-grid-trad { min-width: 0; }
+.game-card-brain, .game-card-arcade, .game-card-mt, .game-card-trad { min-width: 0; }
+@media (min-width: 860px) {
+  .game-grid-brain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-grid-trad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .game-card {
   position: relative;
   display: flex;
@@ -436,6 +446,7 @@ svg { display: block; max-width: 100%; }
 .em-brain { background: var(--cat-brain-soft); color: var(--cat-brain); }
 .em-arcade { background: var(--cat-arcade-soft); color: var(--cat-arcade); }
 .em-mt { background: var(--cat-mt-soft); color: var(--cat-mt); }
+.em-trad { background: var(--cat-trad-soft); color: var(--cat-trad); }
 .game-card-title { font-family: var(--font-body); font-weight: 800; font-size: 19px; line-height: 1.2; letter-spacing: -.025em; color: var(--text); }
 .game-tag { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
 .game-desc { font-size: 14px; line-height: 1.55; color: var(--muted); }
@@ -1688,6 +1699,240 @@ details > summary::-webkit-details-marker { color: var(--accent); }
 .ladder-arrow { color: var(--faint); font-size: 13px; }
 .ladder-result-out { font-weight: 800; text-align: right; color: var(--text); overflow-wrap: anywhere; }
 
+
+/* =====================================================================
+   마인드랩 v5 — 기억력 매치 · 전통놀이 4종 (화투 · 윷놀이 · 제기차기 · 비행기)
+   ===================================================================== */
+.brain-view, .trad-view { max-width: 560px; margin: 0 auto; }
+.hud-cell-wide { grid-column: span 2; }
+.hud-val-small { font-size: 12.5px; font-weight: 700; }
+.pill-btn { min-height: 44px; }
+
+/* ---------- 기억력 매치 ---------- */
+.memory-panel { align-items: stretch; }
+.mem-pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.memory-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.memory-best { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); font-family: var(--font-mono); }
+.memory-board-wrap { position: relative; min-height: 200px; }
+.memory-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.memory-board.mem-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.memory-board.mem-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.mem-size { min-width: 58px; }
+.mem-card {
+  position: relative; aspect-ratio: 3 / 4; min-height: 44px; padding: 0; border: 0;
+  background: transparent; perspective: 700px; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mem-card:active { transform: scale(.97); }
+.mem-inner {
+  position: absolute; inset: 0; display: block;
+  transform-style: preserve-3d; transition: transform .38s cubic-bezier(.2, .8, .2, 1);
+}
+.mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+.mem-face {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.mem-back {
+  background: linear-gradient(145deg, #1E3A8A, #312E81 55%, #4C1D95);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: rgba(191, 219, 254, .85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.mem-back svg { width: 62%; height: auto; }
+.mem-front {
+  transform: rotateY(180deg);
+  background: var(--surface-2); border: 1.5px solid var(--line-strong);
+}
+.mem-icon { width: 86%; height: auto; display: block; }
+.mem-card.matched .mem-front { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok-bg); }
+.mem-card.matched { cursor: default; }
+.memory-board-wrap .arcade-overlay { border-radius: 14px; }
+@media (prefers-color-scheme: light) {
+  .mem-front { background: #FFFFFF; }
+}
+
+/* ---------- 화투 ---------- */
+.hwatu-panel { align-items: stretch; gap: 10px; }
+.hwatu-hud { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: start; }
+.hwatu-side { min-width: 0; background: var(--field); border: 1px solid var(--field-border); border-radius: 12px; padding: 7px 8px; }
+.hwatu-side.ai { text-align: right; }
+.hwatu-who-row { display: flex; align-items: baseline; gap: 6px; }
+.hwatu-side.ai .hwatu-who-row { justify-content: flex-end; }
+.hwatu-who { font-size: 11px; font-weight: 800; color: var(--muted); }
+.hwatu-score { font-family: var(--font-mono); font-weight: 800; font-size: 15px; color: var(--text); }
+.hwatu-tray { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.hwatu-side.ai .hwatu-tray { justify-content: flex-end; }
+.hw-chip {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; background: var(--surface-2); color: var(--muted); white-space: nowrap;
+}
+.hw-chip b { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); }
+.hw-chip-gwang { background: rgba(245, 158, 11, .2); color: #B45309; }
+.hw-chip-yeol { background: rgba(37, 99, 235, .16); color: #1D4ED8; }
+.hw-chip-tti { background: rgba(5, 150, 105, .16); color: #047857; }
+.hw-chip-pi { background: var(--surface-2); }
+@media (prefers-color-scheme: dark) {
+  .hw-chip-gwang { color: #FCD34D; }
+  .hw-chip-yeol { color: #93C5FD; }
+  .hw-chip-tti { color: #6EE7B7; }
+}
+.hwatu-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px; }
+.hwatu-turn {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-strong); font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.hwatu-deck-info { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.hwatu-deck-info b { font-family: var(--font-mono); color: var(--text); }
+.hwatu-status {
+  text-align: center; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--text);
+  min-height: 38px; padding: 6px 10px; border-radius: 12px; background: var(--field); border: 1px solid var(--field-border);
+  overflow-wrap: anywhere;
+}
+.hwatu-breakdown { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; align-items: center; min-height: 22px; }
+.hw-break-total { font-family: var(--font-mono); font-weight: 800; font-size: 13px; color: var(--accent-strong); }
+.hw-break-item { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.hw-break-empty { font-size: 11.5px; color: var(--faint); }
+.hwatu-table { display: grid; grid-template-columns: minmax(0, 1fr) 58px; gap: 8px; align-items: start; }
+.hwatu-floor-wrap, .hwatu-hand-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hwatu-zone-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.hwatu-floor {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 5px; min-height: 74px;
+  padding: 6px; border-radius: 12px; background: var(--field); border: 1px solid var(--field-border); align-content: start;
+}
+.hwatu-deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hwatu-deck-pile { position: relative; width: 100%; border-radius: 8px; }
+.hwatu-deck-pile .hw-card-svg { display: block; width: 100%; height: auto; box-shadow: 2px 2px 0 rgba(0, 0, 0, .25), 4px 4px 0 rgba(0, 0, 0, .12); border-radius: 8px; }
+.hw-deck-count {
+  position: absolute; right: -4px; bottom: -4px; min-width: 22px; height: 22px; padding: 0 5px;
+  display: inline-grid; place-items: center; border-radius: 999px; background: var(--accent); color: #FFFFFF;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
+}
+.hwatu-hand {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; min-height: 74px;
+  padding: 6px; border-radius: 12px; background: var(--field); border: 1px solid var(--field-border); align-content: start;
+}
+.hw-card {
+  display: block; padding: 0; border: 0; background: transparent; border-radius: 8px; cursor: default;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; min-height: 44px;
+  transition: transform .12s ease, filter .12s ease;
+}
+.hw-card .hw-card-svg { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); }
+.hw-card.playable, .hw-card.pickable { cursor: pointer; }
+.hw-card.playable:active, .hw-card.pickable:active { transform: translateY(-3px) scale(.97); }
+.hw-card.pickable .hw-card-svg { outline: 3px solid #FBBF24; outline-offset: -1px; animation: hwPickPulse .9s ease-in-out infinite; }
+@keyframes hwPickPulse { 0%, 100% { outline-color: #FBBF24; } 50% { outline-color: #FEF08A; } }
+.hw-card[disabled] { opacity: .96; }
+.hw-card[disabled]:not(.playable):not(.pickable) { filter: saturate(.92); }
+.hw-empty { grid-column: 1 / -1; margin: 0; padding: 16px 4px; text-align: center; font-size: 12px; color: var(--faint); }
+.hwatu-hand-wrap .hw-card { width: 100%; }
+.hwatu-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.hwatu-actions .btn { flex: 1 1 140px; }
+.hwatu-panel .arcade-overlay { border-radius: var(--radius); }
+
+/* ---------- 윷놀이 ---------- */
+.yut-panel { align-items: stretch; gap: 10px; }
+.yut-opts { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; align-items: center; }
+.yut-opt-group { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.yut-opt-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 0 2px; }
+.yut-teams { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.yut-team {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+  background: var(--field); border: 1px solid var(--field-border); font-size: 12px; color: var(--muted);
+}
+.yut-team.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); color: var(--text); }
+.yut-team-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.yut-team-name { font-weight: 800; color: var(--text); }
+.yut-team-done { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.yut-status {
+  margin: 0; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--text);
+  padding: 6px 10px; border-radius: 12px; background: var(--field); border: 1px solid var(--field-border); overflow-wrap: anywhere;
+}
+.yut-board { width: 100%; max-width: 430px; margin: 0 auto; }
+.yut-board-svg { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); }
+.yut-piece circle { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.yut-roll-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.yut-sticks { display: inline-flex; gap: 5px; align-items: center; }
+.yut-stick {
+  display: inline-block; width: 13px; height: 34px; border-radius: 7px;
+  background: linear-gradient(180deg, #F5E6C8, #D6B98C); border: 1px solid #A16207;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .3);
+  transition: transform .2s ease, background .2s ease;
+}
+.yut-stick.round { background: linear-gradient(180deg, #92400E, #78350F); border-color: #451A03; }
+.yut-stick.marked::after { content: ""; display: block; width: 100%; height: 5px; margin-top: 13px; background: #DC2626; border-radius: 2px; }
+.yut-stick.round.marked::after { background: #FCA5A5; }
+.yut-result { font-size: 13px; font-weight: 800; color: var(--text); min-width: 110px; text-align: center; }
+.yut-throw-btn { min-height: 48px; padding: 8px 18px; }
+.yut-pieces { display: flex; flex-direction: column; gap: 6px; align-items: center; min-height: 8px; }
+.yut-ask { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: center; }
+.yut-choice-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.yut-piece-btn { min-height: 44px; }
+.yut-log { display: flex; flex-direction: column; gap: 2px; max-height: 96px; overflow: hidden; }
+.yut-log-line { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); text-align: center; overflow-wrap: anywhere; }
+.yut-log-line:first-child { color: var(--muted); font-weight: 700; }
+.yut-panel .arcade-overlay { border-radius: var(--radius); }
+
+/* ---------- 제기차기 ---------- */
+.jegi-panel { align-items: stretch; gap: 10px; }
+.jegi-hud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr); gap: 6px; }
+.jegi-stage { position: relative; width: 100%; max-width: min(400px, 56vh); margin: 0 auto; display: flex; justify-content: center; }
+#jegi-canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 360 / 520;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: #FDBA74;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35); touch-action: none;
+}
+.jegi-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.jegi-kick-btn { flex: 1 1 160px; min-height: 52px; font-size: 17px; font-weight: 800; }
+.jegi-controls .btn-secondary { flex: 0 1 120px; }
+
+/* ---------- 비행기 날리기 ---------- */
+.plane-panel { align-items: stretch; gap: 10px; }
+.plane-hud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr); gap: 6px; }
+.plane-status { margin: 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); min-height: 18px; }
+.plane-stage { position: relative; width: 100%; max-width: min(400px, 52vh); margin: 0 auto; display: flex; justify-content: center; }
+#plane-canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 360 / 520;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: #BAE6FD;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35); touch-action: none;
+}
+.plane-aim { display: flex; flex-direction: column; gap: 10px; }
+.plane-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.plane-card {
+  display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 9px 10px; min-height: 44px;
+  border-radius: 14px; border: 1.5px solid var(--line); background: var(--field); color: var(--text);
+  cursor: pointer; touch-action: manipulation; transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+  min-width: 0;
+}
+.plane-card:active { transform: scale(.98); }
+.plane-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); background: var(--surface-2); }
+.plane-card-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.plane-mini { width: 36px; height: 24px; flex: none; }
+.plane-card-name { font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.plane-card-best { margin-left: auto; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-strong); white-space: nowrap; }
+.plane-card-tag { font-size: 11px; font-weight: 700; color: var(--muted); }
+.plane-card-desc { display: none; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.plane-card.selected .plane-card-desc { display: block; }
+.plane-card-stats { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+.pstat { display: flex; align-items: center; gap: 5px; }
+.pstat-label { width: 24px; font-size: 10px; font-weight: 800; color: var(--muted); flex: none; }
+.pstat-bar { display: inline-flex; gap: 2px; flex: 1; }
+.pseg { display: inline-block; flex: 1; height: 5px; border-radius: 999px; background: var(--surface-2); }
+.pseg.on { background: var(--accent); }
+.plane-sliders { display: flex; flex-direction: column; gap: 8px; }
+.plane-slider-row { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.plane-slider-label { display: flex; justify-content: space-between; align-items: baseline; }
+.plane-slider-label b { font-family: var(--font-mono); font-size: 13.5px; color: var(--text); }
+.plane-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; margin: 0; touch-action: manipulation;
+}
+.plane-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--field-border); }
+.plane-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--accent); border: 2px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.plane-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--field-border); }
+.plane-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 2px solid #FFFFFF; }
+.plane-stage .arcade-overlay { border-radius: 14px; }
+
 @media (max-width: 359px) {
   .blocks-side { flex-basis: 76px; width: 76px; }
   .hud-val { font-size: 13px; }
@@ -1740,7 +1985,7 @@ details > summary::-webkit-details-marker { color: var(--accent); }
     <div class="hero">
       <div class="hero-copy">
         <h1 class="hero-title">마인드랩</h1>
-        <p class="hero-lead">두뇌 게임부터 아케이드, MT 모임 게임까지 — 한 곳에.</p>
+        <p class="hero-lead">두뇌 게임부터 아케이드, MT 모임 게임, 전통놀이까지 — 한 곳에.</p>
         <p class="hero-date" id="today-label"></p>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -1769,16 +2014,17 @@ details > summary::-webkit-details-marker { color: var(--accent); }
     </div>
 
     <div class="filter-pills" role="group" aria-label="게임 카테고리 필터">
-      <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">전체 <span class="filter-count">10</span></button>
-      <button class="filter-pill" type="button" data-filter="brain" aria-pressed="false"><span class="cat-dot cat-dot-brain" aria-hidden="true"></span>두뇌 게임 <span class="filter-count">3</span></button>
+      <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">전체 <span class="filter-count">15</span></button>
+      <button class="filter-pill" type="button" data-filter="brain" aria-pressed="false"><span class="cat-dot cat-dot-brain" aria-hidden="true"></span>두뇌 게임 <span class="filter-count">4</span></button>
       <button class="filter-pill" type="button" data-filter="arcade" aria-pressed="false"><span class="cat-dot cat-dot-arcade" aria-hidden="true"></span>킬링타임 <span class="filter-count">4</span></button>
       <button class="filter-pill" type="button" data-filter="mt" aria-pressed="false"><span class="cat-dot cat-dot-mt" aria-hidden="true"></span>MT·모임 <span class="filter-count">3</span></button>
+      <button class="filter-pill" type="button" data-filter="trad" aria-pressed="false"><span class="cat-dot cat-dot-trad" aria-hidden="true"></span>전통놀이 <span class="filter-count">4</span></button>
     </div>
 
     <div class="hub-section" data-cat="brain">
       <div class="section-head">
         <h2 class="hub-section-title">두뇌 게임</h2>
-        <p class="hub-section-sub">매일 한 판, 모이면 한 판 · 세 가지 생각 게임</p>
+        <p class="hub-section-sub">매일 한 판, 모이면 한 판 · 네 가지 생각 게임</p>
       </div>
       <div class="game-grid game-grid-brain">
       <article class="game-card game-card-brain" aria-labelledby="card-bid-title">
@@ -1858,6 +2104,31 @@ details > summary::-webkit-details-marker { color: var(--accent); }
         <div class="game-actions">
           <button class="btn btn-primary" type="button" data-open="liar" data-mode="solo" id="home-liar-btn">오늘의 1판</button>
           <button class="btn btn-secondary" type="button" data-open="liar" data-mode="party">모임 1폰 진행기</button>
+        </div>
+      </article>
+
+      <article class="game-card game-card-brain" aria-labelledby="card-memory-title">
+        <div class="game-card-head">
+          <span class="game-emblem-wrap em-brain" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="10" width="16" height="23" rx="3.5" transform="rotate(-8 14 21.5)"/>
+              <rect x="24" y="11" width="16" height="23" rx="3.5" transform="rotate(8 32 22.5)"/>
+              <circle cx="14" cy="21.5" r="2.6"/>
+              <circle cx="32" cy="22.5" r="2.6"/>
+              <path d="M22 39h6"/>
+            </svg>
+          </span>
+          <div>
+            <h2 class="game-card-title" id="card-memory-title">기억력 매치</h2>
+            <p class="game-tag">기억 · 짝맞추기</p>
+          </div>
+        </div>
+        <p class="game-desc">무작위로 섞인 카드를 한 장씩 뒤집어 같은 그림 두 장을 맞혀요. 20·30·40·50장, 콤보와 최고 기록까지.</p>
+        <div class="game-status">
+          <span class="arcade-best" id="home-memory-best">아직 기록 없음</span>
+        </div>
+        <div class="game-actions single">
+          <button class="btn btn-primary" type="button" data-open="memory" data-mode="solo" id="home-memory-btn">바로 시작</button>
         </div>
       </article>
       </div>
@@ -2045,6 +2316,105 @@ details > summary::-webkit-details-marker { color: var(--accent); }
           </div>
           <div class="game-actions single">
             <button class="btn btn-primary" type="button" data-open="ladder" data-mode="solo" id="home-ladder-btn">바로 시작</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="hub-section" data-cat="trad">
+      <div class="section-head">
+        <h2 class="hub-section-title">전통놀이</h2>
+        <p class="hub-section-sub">화투 · 윷놀이 · 제기차기 · 비행기 날리기 — 예부터 즐기던 네 가지 놀이</p>
+      </div>
+      <div class="game-grid game-grid-trad">
+        <article class="game-card game-card-trad" aria-labelledby="card-hwatu-title">
+          <div class="game-card-head">
+            <span class="game-emblem-wrap em-trad" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="10" width="15" height="23" rx="3.5" transform="rotate(-14 15.5 21.5)"/>
+                <rect x="25" y="10" width="15" height="23" rx="3.5" transform="rotate(14 32.5 21.5)"/>
+                <circle cx="15.5" cy="20" r="2.4"/>
+                <path d="M30 24l2.5-4.5L35 24l3 .6-2.2 2.1.5 3.1-2.8-1.5-2.8 1.5.5-3.1z"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="game-card-title" id="card-hwatu-title">화투</h2>
+              <p class="game-tag">맞고 · 승부</p>
+            </div>
+          </div>
+          <p class="game-desc">48장 화투 한 판을 AI와 맞고로! 같은 월을 맞춰 광·열끗·띠·피를 모으고 7점부터 고/스톱.</p>
+          <div class="game-status">
+            <span class="arcade-best" id="home-hwatu-best">아직 기록 없음</span>
+          </div>
+          <div class="game-actions single">
+            <button class="btn btn-primary" type="button" data-open="hwatu" data-mode="solo" id="home-hwatu-btn">한 판 두기</button>
+          </div>
+        </article>
+
+        <article class="game-card game-card-trad" aria-labelledby="card-yut-title">
+          <div class="game-card-head">
+            <span class="game-emblem-wrap em-trad" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="30" height="30" rx="8"/>
+                <path d="M14 24h20M24 14v20"/>
+                <path d="M17 36l4-8M24 37l3-7M31 36l3-6" opacity="0.55"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="game-card-title" id="card-yut-title">윷놀이</h2>
+              <p class="game-tag">윷 · 전략</p>
+            </div>
+          </div>
+          <p class="game-desc">윷가락 네 개를 던져 말을 옮겨요. 업기·잡기·빽도·지름길까지, 혼자 vs AI 또는 모임 2~4팀.</p>
+          <div class="game-status">
+            <span class="arcade-best" id="home-yut-best">아직 기록 없음</span>
+          </div>
+          <div class="game-actions single">
+            <button class="btn btn-primary" type="button" data-open="yut" data-mode="solo" id="home-yut-btn">윷 던지기</button>
+          </div>
+        </article>
+
+        <article class="game-card game-card-trad" aria-labelledby="card-jegi-title">
+          <div class="game-card-head">
+            <span class="game-emblem-wrap em-trad" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="16" r="7"/>
+                <path d="M24 23v5M19 24c-2 5-4 9-6 12M23 24c-1 5-1 10-1 14M28 24c1 5 2 9 3 12M33 23c1 4 2 7 4 10"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="game-card-title" id="card-jegi-title">제기차기</h2>
+              <p class="game-tag">타이밍 · 리듬</p>
+            </div>
+          </div>
+          <p class="game-desc">하늘로 뜬 제기가 타이밍 존에 들어올 때 탭! PERFECT로 높이 차며 콤보와 최고 기록에 도전.</p>
+          <div class="game-status">
+            <span class="arcade-best" id="home-jegi-best">아직 기록 없음</span>
+          </div>
+          <div class="game-actions single">
+            <button class="btn btn-primary" type="button" data-open="jegi" data-mode="solo" id="home-jegi-btn">바로 시작</button>
+          </div>
+        </article>
+
+        <article class="game-card game-card-trad" aria-labelledby="card-plane-title">
+          <div class="game-card-head">
+            <span class="game-emblem-wrap em-trad" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25 42 10 30 40l-6.5-13.5z"/>
+                <path d="M23.5 26.5 42 10"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="game-card-title" id="card-plane-title">비행기 날리기</h2>
+              <p class="game-tag">발사 · 활공</p>
+            </div>
+          </div>
+          <p class="game-desc">4종 종이비행기를 골라 각도와 파워로 발사! 바람·상승기류·골드 링을 타고 멀리 날아가요.</p>
+          <div class="game-status">
+            <span class="arcade-best" id="home-plane-best">아직 기록 없음</span>
+          </div>
+          <div class="game-actions single">
+            <button class="btn btn-primary" type="button" data-open="plane" data-mode="solo" id="home-plane-btn">날려 보기</button>
           </div>
         </article>
       </div>
@@ -2429,6 +2799,288 @@ details > summary::-webkit-details-marker { color: var(--accent); }
       </div>
     </div>
     <div id="ladder-root" class="mode-pane"></div>
+  </section>
+
+
+  <!-- ================= 기억력 매치 ================= -->
+  <section id="view-memory" class="view game-view brain-view" hidden aria-labelledby="game-memory-title">
+    <div class="game-head">
+      <button class="back-btn" type="button" data-back aria-label="허브로 돌아가기">← 허브</button>
+      <div class="game-head-main">
+        <span class="game-head-ic em-brain" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="10" width="16" height="23" rx="3.5" transform="rotate(-8 14 21.5)"/>
+            <rect x="24" y="11" width="16" height="23" rx="3.5" transform="rotate(8 32 22.5)"/>
+            <circle cx="14" cy="21.5" r="2.6"/>
+            <circle cx="32" cy="22.5" r="2.6"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="game-head-title" id="game-memory-title">기억력 매치</h2>
+          <p class="game-head-sub">무작위 카드를 뒤집어 같은 그림 짝을 맞혀요 · 20~50장</p>
+        </div>
+      </div>
+    </div>
+    <div class="arcade-panel memory-panel">
+      <div class="mem-pills" role="group" aria-label="난이도 선택">
+        <button class="pill-btn mem-size selected" type="button" data-mem-size="20" aria-pressed="true">20장</button>
+        <button class="pill-btn mem-size" type="button" data-mem-size="30" aria-pressed="false">30장</button>
+        <button class="pill-btn mem-size" type="button" data-mem-size="40" aria-pressed="false">40장</button>
+        <button class="pill-btn mem-size" type="button" data-mem-size="50" aria-pressed="false">50장</button>
+      </div>
+      <div class="memory-hud">
+        <div class="hud-cell"><span class="hud-label">짝</span><span class="hud-val" id="memory-pairs">0 / 10</span></div>
+        <div class="hud-cell"><span class="hud-label">뒤집기</span><span class="hud-val" id="memory-flips">0</span></div>
+        <div class="hud-cell"><span class="hud-label">시도</span><span class="hud-val" id="memory-moves">0</span></div>
+        <div class="hud-cell"><span class="hud-label">콤보</span><span class="hud-val" id="memory-combo">x0</span></div>
+        <div class="hud-cell"><span class="hud-label">시간</span><span class="hud-val" id="memory-time">00:00</span></div>
+      </div>
+      <p class="memory-best" id="memory-best">20장 최고 기록 · 아직 없음</p>
+      <div class="memory-board-wrap">
+        <div class="memory-board mem-cols-4" id="memory-board" aria-label="카드 판"></div>
+        <div class="arcade-overlay" id="memory-overlay" hidden>
+          <p class="ov-kicker" id="memory-ov-kicker"></p>
+          <p class="ov-title" id="memory-ov-title"></p>
+          <p class="ov-score" id="memory-ov-score"></p>
+          <p class="ov-best" id="memory-ov-best"></p>
+          <div class="ov-actions">
+            <button class="btn btn-primary btn-small" type="button" id="memory-ov-primary">한 번 더</button>
+          </div>
+        </div>
+      </div>
+      <div class="arcade-toolbar">
+        <button class="btn btn-secondary btn-small" type="button" id="memory-restart">새로 섞기</button>
+      </div>
+      <p class="arcade-hint">카드를 탭해 뒤집고, 같은 그림 두 장을 맞히세요 · 연속으로 맞히면 콤보!</p>
+    </div>
+  </section>
+
+  <!-- ================= 화투 ================= -->
+  <section id="view-hwatu" class="view game-view trad-view" hidden aria-labelledby="game-hwatu-title">
+    <div class="game-head">
+      <button class="back-btn" type="button" data-back aria-label="허브로 돌아가기">← 허브</button>
+      <div class="game-head-main">
+        <span class="game-head-ic em-trad" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="10" width="15" height="23" rx="3.5" transform="rotate(-14 15.5 21.5)"/>
+            <rect x="25" y="10" width="15" height="23" rx="3.5" transform="rotate(14 32.5 21.5)"/>
+            <circle cx="15.5" cy="20" r="2.4"/>
+            <path d="M30 24l2.5-4.5L35 24l3 .6-2.2 2.1.5 3.1-2.8-1.5-2.8 1.5.5-3.1z"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="game-head-title" id="game-hwatu-title">화투</h2>
+          <p class="game-head-sub">AI와 맞고 한 판 — 7점부터 고 / 스톱</p>
+        </div>
+      </div>
+    </div>
+    <div class="arcade-panel hwatu-panel">
+      <div class="hwatu-hud">
+        <div class="hwatu-side">
+          <div class="hwatu-who-row"><span class="hwatu-who">나</span><span class="hwatu-score" id="hwatu-score-player">0점</span></div>
+          <div class="hwatu-tray" id="hwatu-tray-player"></div>
+        </div>
+        <div class="hwatu-mid">
+          <span class="hwatu-turn" id="hwatu-turn">내 차례</span>
+          <span class="hwatu-deck-info">덱 <b id="hwatu-deck-count">28</b> · AI 손패 <b id="hwatu-ai-cards">7</b></span>
+        </div>
+        <div class="hwatu-side ai">
+          <div class="hwatu-who-row"><span class="hwatu-who">AI</span><span class="hwatu-score" id="hwatu-score-ai">0점</span></div>
+          <div class="hwatu-tray" id="hwatu-tray-ai"></div>
+        </div>
+      </div>
+      <p class="hwatu-status" id="hwatu-status">내 차례 — 손패에서 낼 카드를 골라요</p>
+      <div class="hwatu-breakdown" id="hwatu-breakdown"></div>
+      <div class="hwatu-table">
+        <div class="hwatu-floor-wrap">
+          <span class="hwatu-zone-label">바닥</span>
+          <div class="hwatu-floor" id="hwatu-floor"></div>
+        </div>
+        <div class="hwatu-deck-wrap">
+          <div class="hwatu-deck-pile" id="hwatu-deck" aria-hidden="true"></div>
+          <span class="hwatu-zone-label">덱</span>
+        </div>
+      </div>
+      <div class="hwatu-hand-wrap">
+        <span class="hwatu-zone-label">내 손패</span>
+        <div class="hwatu-hand" id="hwatu-hand"></div>
+      </div>
+      <div class="hwatu-actions" id="hwatu-actions" hidden>
+        <button class="btn btn-primary btn-small" type="button" id="hwatu-go">고! 계속하기</button>
+        <button class="btn btn-coral btn-small" type="button" id="hwatu-stop">스톱! 이 점수로 끝내기</button>
+      </div>
+      <div class="arcade-toolbar">
+        <button class="btn btn-secondary btn-small" type="button" id="hwatu-restart">새 판</button>
+      </div>
+      <div class="arcade-overlay" id="hwatu-overlay" hidden>
+        <p class="ov-kicker" id="hwatu-ov-kicker"></p>
+        <p class="ov-title" id="hwatu-ov-title"></p>
+        <p class="ov-score" id="hwatu-ov-score"></p>
+        <p class="ov-best" id="hwatu-ov-best"></p>
+        <div class="ov-actions">
+          <button class="btn btn-primary btn-small" type="button" id="hwatu-ov-primary">새 판</button>
+        </div>
+      </div>
+      <p class="arcade-hint">손패를 탭해 한 장 내고, 바닥에 같은 월이 2장 이상이면 가져올 카드를 고르세요 · 7점부터 고/스톱 · 덱이 비면 점수 비교</p>
+    </div>
+  </section>
+
+  <!-- ================= 윷놀이 ================= -->
+  <section id="view-yut" class="view game-view trad-view" hidden aria-labelledby="game-yut-title">
+    <div class="game-head">
+      <button class="back-btn" type="button" data-back aria-label="허브로 돌아가기">← 허브</button>
+      <div class="game-head-main">
+        <span class="game-head-ic em-trad" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="30" height="30" rx="8"/>
+            <path d="M14 24h20M24 14v20"/>
+            <path d="M17 36l4-8M24 37l3-7M31 36l3-6" opacity="0.55"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="game-head-title" id="game-yut-title">윷놀이</h2>
+          <p class="game-head-sub">29칸 판 · 업기 · 잡기 · 빽도 · 지름길</p>
+        </div>
+      </div>
+    </div>
+    <div class="arcade-panel yut-panel">
+      <div class="yut-opts">
+        <div class="yut-opt-group" role="group" aria-label="대전 모드">
+          <button class="pill-btn selected" type="button" data-yut-mode="solo" aria-pressed="true">혼자 vs AI</button>
+          <button class="pill-btn" type="button" data-yut-mode="party" aria-pressed="false">모임 2~4팀</button>
+        </div>
+        <div class="yut-opt-group" id="yut-party-opts" hidden>
+          <span class="yut-opt-label">팀</span>
+          <button class="pill-btn" type="button" data-yut-teams="2" aria-pressed="true">2팀</button>
+          <button class="pill-btn" type="button" data-yut-teams="3" aria-pressed="false">3팀</button>
+          <button class="pill-btn" type="button" data-yut-teams="4" aria-pressed="false">4팀</button>
+        </div>
+        <div class="yut-opt-group" role="group" aria-label="팀당 말 개수">
+          <span class="yut-opt-label">말</span>
+          <button class="pill-btn" type="button" data-yut-pieces="2" aria-pressed="true">2개</button>
+          <button class="pill-btn" type="button" data-yut-pieces="3" aria-pressed="false">3개</button>
+          <button class="pill-btn" type="button" data-yut-pieces="4" aria-pressed="false">4개</button>
+        </div>
+      </div>
+      <div class="yut-teams" id="yut-teams"></div>
+      <p class="yut-status" id="yut-status">윷을 던져 보세요!</p>
+      <div class="yut-board" id="yut-board"></div>
+      <div class="yut-roll-row">
+        <div class="yut-sticks" id="yut-sticks" aria-hidden="true"></div>
+        <div class="yut-result" id="yut-result">윷가락 4개를 던져요</div>
+        <button class="btn btn-primary yut-throw-btn" type="button" id="yut-throw-btn">윷 던지기</button>
+      </div>
+      <div class="yut-pieces" id="yut-pieces"></div>
+      <div class="yut-log" id="yut-log"></div>
+      <div class="arcade-toolbar">
+        <button class="btn btn-secondary btn-small" type="button" id="yut-restart">새 판</button>
+      </div>
+      <div class="arcade-overlay" id="yut-overlay" hidden>
+        <p class="ov-kicker" id="yut-ov-kicker"></p>
+        <p class="ov-title" id="yut-ov-title"></p>
+        <p class="ov-score" id="yut-ov-score"></p>
+        <p class="ov-best" id="yut-ov-best"></p>
+        <div class="ov-actions">
+          <button class="btn btn-primary btn-small" type="button" id="yut-ov-primary">한 판 더</button>
+        </div>
+      </div>
+      <p class="arcade-hint">윷/모 또는 상대 말을 잡으면 한 번 더! 모서리에 서면 바깥길↔지름길을 골라요 · 빽도는 출발점 말만 있으면 차례가 넘어가요</p>
+    </div>
+  </section>
+
+  <!-- ================= 제기차기 ================= -->
+  <section id="view-jegi" class="view game-view trad-view" hidden aria-labelledby="game-jegi-title">
+    <div class="game-head">
+      <button class="back-btn" type="button" data-back aria-label="허브로 돌아가기">← 허브</button>
+      <div class="game-head-main">
+        <span class="game-head-ic em-trad" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="16" r="7"/>
+            <path d="M24 23v5M19 24c-2 5-4 9-6 12M23 24c-1 5-1 10-1 14M28 24c1 5 2 9 3 12M33 23c1 4 2 7 4 10"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="game-head-title" id="game-jegi-title">제기차기</h2>
+          <p class="game-head-sub">타이밍 존에 들어오면 차라 — PERFECT로 콤보를 쌓아요</p>
+        </div>
+      </div>
+    </div>
+    <div class="arcade-panel jegi-panel">
+      <div class="jegi-hud">
+        <div class="hud-cell"><span class="hud-label">차기</span><span class="hud-val" id="jegi-kicks">0</span></div>
+        <div class="hud-cell"><span class="hud-label">콤보</span><span class="hud-val" id="jegi-combo">x0</span></div>
+        <div class="hud-cell hud-cell-wide"><span class="hud-label">기록</span><span class="hud-val hud-val-small" id="jegi-best">아직 기록 없음</span></div>
+      </div>
+      <div class="jegi-stage">
+        <canvas id="jegi-canvas" width="360" height="520" aria-label="제기차기 게임 화면"></canvas>
+        <div class="arcade-overlay" id="jegi-overlay" hidden>
+          <p class="ov-kicker" id="jegi-ov-kicker"></p>
+          <p class="ov-title" id="jegi-ov-title"></p>
+          <p class="ov-score" id="jegi-ov-score"></p>
+          <p class="ov-best" id="jegi-ov-best"></p>
+          <div class="ov-actions">
+            <button class="btn btn-primary btn-small" type="button" id="jegi-ov-primary">시작하기</button>
+          </div>
+        </div>
+      </div>
+      <div class="jegi-controls">
+        <button class="btn btn-primary jegi-kick-btn" type="button" id="jegi-kick-btn">차기!</button>
+        <button class="btn btn-secondary btn-small" type="button" id="jegi-restart">다시 시작</button>
+      </div>
+      <p class="arcade-hint">화면을 탭하거나 Space — 제기가 노란 타이밍 존에 들어오면 차세요! 너무 이르면 흔들, 늦거나 놓치면 아웃</p>
+    </div>
+  </section>
+
+  <!-- ================= 비행기 날리기 ================= -->
+  <section id="view-plane" class="view game-view trad-view" hidden aria-labelledby="game-plane-title">
+    <div class="game-head">
+      <button class="back-btn" type="button" data-back aria-label="허브로 돌아가기">← 허브</button>
+      <div class="game-head-main">
+        <span class="game-head-ic em-trad" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 25 42 10 30 40l-6.5-13.5z"/>
+            <path d="M23.5 26.5 42 10"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="game-head-title" id="game-plane-title">비행기 날리기</h2>
+          <p class="game-head-sub">4종 종이비행기 · 각도와 파워로 발사해 멀리 날려요</p>
+        </div>
+      </div>
+    </div>
+    <div class="arcade-panel plane-panel">
+      <div class="plane-hud">
+        <div class="hud-cell"><span class="hud-label">거리</span><span class="hud-val" id="plane-dist">0m</span></div>
+        <div class="hud-cell"><span class="hud-label">바람</span><span class="hud-val hud-val-small" id="plane-wind">▶ 0 바람</span></div>
+        <div class="hud-cell hud-cell-wide"><span class="hud-label">최고</span><span class="hud-val hud-val-small" id="plane-best">표준 화살표 최고 —</span></div>
+      </div>
+      <p class="plane-status" id="plane-status"></p>
+      <div class="plane-stage">
+        <canvas id="plane-canvas" width="360" height="520" aria-label="비행기 날리기 게임 화면"></canvas>
+        <div class="arcade-overlay" id="plane-overlay" hidden>
+          <p class="ov-kicker" id="plane-ov-kicker"></p>
+          <p class="ov-title" id="plane-ov-title"></p>
+          <p class="ov-score" id="plane-ov-score"></p>
+          <p class="ov-best" id="plane-ov-best"></p>
+          <div class="ov-actions">
+            <button class="btn btn-primary btn-small" type="button" id="plane-ov-primary">다시 날리기</button>
+            <button class="btn btn-secondary btn-small" type="button" id="plane-ov-change">비행기 바꾸기</button>
+          </div>
+        </div>
+      </div>
+      <div class="plane-aim" id="plane-aim">
+        <div class="plane-cards" id="plane-cards" role="group" aria-label="비행기 선택"></div>
+        <div class="plane-sliders">
+          <label class="plane-slider-row"><span class="plane-slider-label">발사 각도 <b id="plane-angle-val">32°</b></span><input class="plane-range" type="range" id="plane-angle" min="10" max="80" step="1" value="32" aria-label="발사 각도"></label>
+          <label class="plane-slider-row"><span class="plane-slider-label">파워 <b id="plane-power-val">80%</b></span><input class="plane-range" type="range" id="plane-power" min="25" max="100" step="5" value="80" aria-label="발사 파워"></label>
+          <button class="btn btn-primary btn-block" type="button" id="plane-launch">발사!</button>
+        </div>
+      </div>
+      <div class="arcade-toolbar">
+        <button class="btn btn-secondary btn-small" type="button" id="plane-restart">처음부터</button>
+      </div>
+      <p class="arcade-hint">각도와 파워를 정해 발사! 상승기류(노란 기둥)와 골드 링을 타면 더 멀리 날아요 · 비행기마다 최고 기록 저장</p>
+    </div>
   </section>
 
 </main>
@@ -3354,7 +4006,7 @@ function pauseAllTimers() {
 
 /* ---------- 내비게이션 ---------- */
 function switchView(name) {
-  ['home', 'bid', 'rule', 'liar', 'blocks', 'shooter', 'racing', 'hidden', 'figures', 'chosung', 'ladder'].forEach(function (v) {
+  ['home', 'bid', 'rule', 'liar', 'memory', 'blocks', 'shooter', 'racing', 'hidden', 'figures', 'chosung', 'ladder', 'hwatu', 'yut', 'jegi', 'plane'].forEach(function (v) {
     const el = document.getElementById('view-' + v);
     if (el) el.hidden = (v !== name);
   });
@@ -3448,6 +4100,16 @@ function renderGame(game) {
     if (typeof renderChosungView === 'function') renderChosungView();
   } else if (game === 'ladder') {
     if (typeof renderLadderView === 'function') renderLadderView();
+  } else if (game === 'memory') {
+    if (typeof renderMemoryView === 'function') renderMemoryView();
+  } else if (game === 'hwatu') {
+    if (typeof renderHwatuView === 'function') renderHwatuView();
+  } else if (game === 'yut') {
+    if (typeof renderYutView === 'function') renderYutView();
+  } else if (game === 'jegi') {
+    if (typeof renderJegiView === 'function') renderJegiView();
+  } else if (game === 'plane') {
+    if (typeof renderPlaneView === 'function') renderPlaneView();
   }
 }
 
@@ -3504,6 +4166,11 @@ function renderHome() {
   if (typeof renderFiguresHome === 'function') renderFiguresHome();
   if (typeof renderChosungHome === 'function') renderChosungHome();
   if (typeof renderLadderHome === 'function') renderLadderHome();
+  if (typeof renderMemoryHome === 'function') renderMemoryHome();
+  if (typeof renderHwatuHome === 'function') renderHwatuHome();
+  if (typeof renderYutHome === 'function') renderYutHome();
+  if (typeof renderJegiHome === 'function') renderJegiHome();
+  if (typeof renderPlaneHome === 'function') renderPlaneHome();
   if (typeof applyHubFilter === 'function') applyHubFilter();
 }
 
@@ -6566,6 +7233,385 @@ function renderLiarParty() {
   }
   pane.innerHTML = liarRevealHtml();
   bindLiarPartyReveal(pane);
+}
+
+
+/* =====================================================================
+   마인드랩 — 기억력 매치 (카드 뒤집기 짝 맞추기)
+   난이도 4종: 20장(4×5·10쌍) · 30장(5×6·15쌍) · 40장(5×8·20쌍) · 50장(5×10·25쌍)
+   25종의 오리지널 인라인 SVG 아이콘 — 실루엣·색이 저마다 달라 50장에서도 구분돼요
+   난이도별 최고 기록(최소 시도·최단 시간)을 localStorage에 저장
+   ===================================================================== */
+
+const MEMORY_SIZES = {
+  20: { cards: 20, pairs: 10, cols: 4, rows: 5 },
+  30: { cards: 30, pairs: 15, cols: 5, rows: 6 },
+  40: { cards: 40, pairs: 20, cols: 5, rows: 8 },
+  50: { cards: 50, pairs: 25, cols: 5, rows: 10 }
+};
+const MEMORY_SIZE_ORDER = [20, 30, 40, 50];
+
+/* 25종 아이콘: 서로 다른 실루엣 + 서로 다른 대표 색 */
+const MEMORY_ICONS = [
+  { id: 'sun', name: '해', color: '#F59E0B', svg: '<circle cx="20" cy="20" r="7.2"/><g stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M20 4.5v4M20 31.5v4M4.5 20h4M31.5 20h4M9 9l2.9 2.9M28.1 28.1 31 31M31 9l-2.9 2.9M11.9 28.1 9 31"/></g>' },
+  { id: 'moon', name: '달', color: '#6366F1', svg: '<path d="M25.4 6.2a14.5 14.5 0 1 0 8.4 22.8A12.2 12.2 0 0 1 25.4 6.2z"/>' },
+  { id: 'star', name: '별', color: '#EAB308', svg: '<path d="M20 4.6 24.7 14l10.3 1.5-7.5 7.3 1.8 10.3L20 28.2l-9.3 4.9 1.8-10.3L5 15.5 15.3 14z"/>' },
+  { id: 'heart', name: '하트', color: '#F43F5E', svg: '<path d="M20 33.4S7 25.6 7 15.9a7 7 0 0 1 13-3.7 7 7 0 0 1 13 3.7C33 25.6 20 33.4 20 33.4z"/>' },
+  { id: 'diamond', name: '보석', color: '#06B6D4', svg: '<path d="M12 8h16l6.2 8.6L20 34 5.8 16.6z"/><path d="M5.8 16.6h28.4M12 8l8 8 8-8M20 34l-8-17.4M20 34l8-17.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.55"/>' },
+  { id: 'clover', name: '클로버', color: '#16A34A', svg: '<circle cx="14.4" cy="14.4" r="6.4"/><circle cx="25.6" cy="14.4" r="6.4"/><circle cx="14.4" cy="25.6" r="6.4"/><circle cx="25.6" cy="25.6" r="6.4"/><path d="M20 24c1.8 4 1.8 8 3.4 11.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>' },
+  { id: 'leaf', name: '잎', color: '#10B981', svg: '<path d="M33.5 6.5C20 6.5 8 14 8 27.5c0 2.6.8 4.9 2 6.8C13.5 22.5 20 16.5 29.5 12.5 23 18 16.8 25.5 13.6 34.5c13.5 3.3 22.6-6.2 19.9-28z"/>' },
+  { id: 'apple', name: '사과', color: '#DC2626', svg: '<path d="M20 12.6c-2.5-2.4-7.4-2.6-10.2 1-3.2 4.8-1.2 13.4 3 18.6 2.6 3.1 5.3 3.1 7.2 2.2 1.9.9 4.6.9 7.2-2.2 4.2-5.2 6.2-13.8 3-18.6-2.8-3.6-7.7-3.4-10.2-1z"/><path d="M20 12.5c0-3.4 2.2-5.8 5.5-6.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' },
+  { id: 'cherry', name: '체리', color: '#EC4899', svg: '<circle cx="13.5" cy="27.6" r="6.6"/><circle cx="26.5" cy="29.2" r="6.6"/><path d="M13.5 27.2c2.2-7 5.6-12 10.4-15.4M26.5 28.8c-.6-7.2-1.8-12.6-2.6-17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M22 11.8c3.5-4 7.5-4.6 11-3.6-1.8 3.8-5.6 5.4-11 3.6z"/>' },
+  { id: 'mushroom', name: '버섯', color: '#B91C1C', svg: '<path d="M20 6.5c8.2 0 14.5 5.6 14.5 12.8 0 2.2-1.8 3.7-4 3.7H9.5c-2.2 0-4-1.5-4-3.7C5.5 12.1 11.8 6.5 20 6.5z"/><path d="M14 23h12v6.2c0 2.8-2.4 4.8-6 4.8s-6-2-6-4.8z" fill-opacity="0.55"/><circle cx="14" cy="14.5" r="2.5" fill="#FFFFFF" fill-opacity="0.85"/><circle cx="25" cy="12.8" r="3.1" fill="#FFFFFF" fill-opacity="0.85"/><circle cx="21.5" cy="19" r="2" fill="#FFFFFF" fill-opacity="0.85"/>' },
+  { id: 'bell', name: '종', color: '#D97706', svg: '<path d="M20 5.5a2.6 2.6 0 0 1 2.6 2.6v1.2c5.6 1.5 9.2 6.2 9.2 12.4 0 4.4 1.6 7.6 3.4 9.4H4.8c1.8-1.8 3.4-5 3.4-9.4 0-6.2 3.6-10.9 9.2-12.4V8.1A2.6 2.6 0 0 1 20 5.5z"/><path d="M16.4 33.2a3.8 3.8 0 0 0 7.2 0z"/>' },
+  { id: 'key', name: '열쇠', color: '#64748B', svg: '<circle cx="13" cy="20" r="7.2" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 20h15M29 20v5.2M34 20v4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' },
+  { id: 'crown', name: '왕관', color: '#7C3AED', svg: '<path d="M6 29.5 4 11l9 7.2L20 6.5l7 11.7 9-7.2-2 18.5z"/><rect x="6" y="31" width="28" height="3.6" rx="1.6"/>' },
+  { id: 'anchor', name: '닻', color: '#2563EB', svg: '<circle cx="20" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 13.2v21M11 18.5h18M8 25c1.2 6.2 5.6 9.5 12 9.5s10.8-3.3 12-9.5M6 24.6l2-2 2 2M30 24.6l2-2 2 2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { id: 'feather', name: '깃털', color: '#0D9488', svg: '<path d="M33.5 6.5c-9.5.8-17.6 5.6-22 14.5L6 32.5l5.8-2.2c9.5-3.4 15.4-9.6 21.7-23.8z"/><path d="M7.5 32.5 26 14M15.5 21.5l6 1.5M21 16l5.2 1.3" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.6" stroke-linecap="round"/>' },
+  { id: 'fish', name: '물고기', color: '#0EA5E9', svg: '<path d="M6 20c4.6-7.2 12.6-9.6 19.4-7.4 3.4 1.1 5.6 3.8 7.6 7.4-2 3.6-4.2 6.3-7.6 7.4C18.6 29.6 10.6 27.2 6 20z"/><path d="M33 20l5.5-6v12z"/><circle cx="14" cy="17.6" r="1.9" fill="#FFFFFF"/>' },
+  { id: 'cat', name: '고양이', color: '#F97316', svg: '<path d="M9 10.5 13 17c2.2-1 4.6-1.5 7-1.5s4.8.5 7 1.5l4-6.5 2 12.5c1 2.6 1.5 5 1.5 7C34.5 34.4 28 37 20 37S5.5 34.4 5.5 30c0-2 .5-4.4 1.5-7z"/><circle cx="14.5" cy="24" r="2" fill="#FFFFFF"/><circle cx="25.5" cy="24" r="2" fill="#FFFFFF"/><path d="M18 29.5h4M20 29.5v2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' },
+  { id: 'owl', name: '부엉이', color: '#92400E', svg: '<path d="M8 10l4 5.5h16L32 10l1.5 7.5C35 20 35 23 35 26c0 6-6.7 10-15 10S5 32 5 26c0-3 0-6 1.5-8.5z"/><circle cx="14" cy="21.5" r="5" fill="#FFFFFF" fill-opacity="0.9"/><circle cx="26" cy="21.5" r="5" fill="#FFFFFF" fill-opacity="0.9"/><circle cx="14" cy="21.5" r="2.2"/><circle cx="26" cy="21.5" r="2.2"/><path d="M18.4 26.5 20 29l1.6-2.5z"/>' },
+  { id: 'butterfly', name: '나비', color: '#D946EF', svg: '<path d="M19 20C16 11 8 5.5 3.5 7.5C.5 11 3 19 19 21.5zM21 20c3-9 11-14.5 15.5-12.5C39.5 11 37 19 21 21.5zM19 22C15 27 6.5 32.5 4 31c-1.5 3 4 8.5 15-6zM21 22c4 5 12.5 10.5 15 9 1.5 3-4 8.5-15-6z"/><ellipse cx="20" cy="21.5" rx="1.6" ry="7"/>' },
+  { id: 'rocket', name: '로켓', color: '#EF4444', svg: '<path d="M20 4c5.8 4 8.8 9.8 8.8 17l3.7 5.5-6.4-1.8L20 34l-6.1-9.3-6.4 1.8 3.7-5.5C11.2 13.8 14.2 8 20 4z"/><circle cx="20" cy="17.5" r="3.2" fill="#FFFFFF" fill-opacity="0.9"/><path d="M20 34c-1.4 2-2 3.2-2 4.6 0 1 .9 1.9 2 1.9s2-.9 2-1.9c0-1.4-.6-2.6-2-4.6z" fill-opacity="0.6"/>' },
+  { id: 'planet', name: '행성', color: '#8B5CF6', svg: '<circle cx="20" cy="20" r="9.2"/><ellipse cx="20" cy="20" rx="17" ry="5.4" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-22 20 20)"/>' },
+  { id: 'flower', name: '꽃', color: '#FB7185', svg: '<circle cx="20" cy="9.2" r="5.4"/><circle cx="29.8" cy="16.4" r="5.4"/><circle cx="26" cy="27.6" r="5.4"/><circle cx="14" cy="27.6" r="5.4"/><circle cx="10.2" cy="16.4" r="5.4"/><circle cx="20" cy="19.6" r="4.2" fill="#FDE68A"/>' },
+  { id: 'cloud', name: '구름', color: '#60A5FA', svg: '<path d="M11.5 30.5a7.5 7.5 0 0 1-1-14.9A10 10 0 0 1 29.7 15a8 8 0 0 1 1.8 15.5z"/>' },
+  { id: 'snowflake', name: '눈송이', color: '#38BDF8', svg: '<g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M20 4v32M5.5 12l29 16M34.5 12l-29 16"/><path d="M20 9.5 16.5 6.5M20 9.5l3.5-3M20 30.5l-3.5 3M20 30.5l3.5 3M10.2 17.5l-4.4-.8M12.6 19.5l-1-4.3M29.8 17.5l4.4-.8M27.4 19.5l1-4.3M10.2 22.5l-4.4.8M12.6 20.5l-1 4.3M29.8 22.5l4.4.8M27.4 20.5l1 4.3"/></g>' },
+  { id: 'lightning', name: '번개', color: '#FACC15', svg: '<path d="M23.5 3.5 9 22.5h9.4L15 36.5 31 16.5h-9.6z"/>' }
+];
+
+function memoryIconById(id) {
+  for (let i = 0; i < MEMORY_ICONS.length; i++) if (MEMORY_ICONS[i].id === id) return MEMORY_ICONS[i];
+  return MEMORY_ICONS[0];
+}
+function memoryIconSvg(id) {
+  const ic = memoryIconById(id);
+  return '<svg class="mem-icon" viewBox="0 0 40 40" aria-hidden="true" style="color:' + ic.color + '">' +
+    '<rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" fill-opacity="0.16"/>' +
+    '<g fill="currentColor" stroke="currentColor">' + ic.svg + '</g></svg>';
+}
+
+/* ---------- 덱 / 상태 ---------- */
+function memoryBuildDeck(size, rng) {
+  const spec = MEMORY_SIZES[size];
+  if (!spec) return [];
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  const cards = [];
+  for (let p = 0; p < spec.pairs; p++) {
+    const ic = MEMORY_ICONS[p % MEMORY_ICONS.length];
+    cards.push({ pair: p, icon: ic.id });
+    cards.push({ pair: p, icon: ic.id });
+  }
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    const tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+  }
+  return cards;
+}
+
+function memoryReadBest(size) {
+  const raw = storageGet('ml_memory_best_' + size, null);
+  if (!raw || typeof raw !== 'object') return { moves: 0, time: 0, combo: 0 };
+  return {
+    moves: Number(raw.moves) || 0,
+    time: Number(raw.time) || 0,
+    combo: Number(raw.combo) || 0
+  };
+}
+
+function memoryNewGame(size, rng) {
+  const n = MEMORY_SIZES[size] ? Number(size) : 20;
+  const spec = MEMORY_SIZES[n];
+  const deck = memoryBuildDeck(n, rng);
+  return {
+    size: n, cols: spec.cols, rows: spec.rows, pairs: spec.pairs,
+    cards: deck.map(function (c) { return { pair: c.pair, icon: c.icon, flipped: false, matched: false }; }),
+    first: -1, second: -1,
+    lock: false,
+    flips: 0, moves: 0, matched: 0,
+    combo: 0, bestCombo: 0,
+    startTs: 0, endTs: 0, elapsedMs: 0,
+    running: false, done: false, newBest: false,
+    best: memoryReadBest(n)
+  };
+}
+
+function memoryElapsed(st) {
+  if (!st) return 0;
+  if (st.done) return st.elapsedMs;
+  if (!st.running || !st.startTs) return 0;
+  return Math.max(0, Date.now() - st.startTs);
+}
+
+function memoryFmtTime(ms) {
+  const s = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return (m < 10 ? '0' + m : String(m)) + ':' + (r < 10 ? '0' + r : String(r));
+}
+
+/* 카드 한 장 뒤집기 — 결과: first | match | mismatch | invalid | locked */
+function memoryFlip(st, idx) {
+  if (!st || st.done) return { result: 'done' };
+  if (st.lock) return { result: 'locked' };
+  const card = st.cards[idx];
+  if (!card || card.matched || card.flipped) return { result: 'invalid' };
+  if (!st.running) {
+    st.running = true;
+    st.startTs = Date.now();
+  }
+  card.flipped = true;
+  st.flips++;
+  if (st.first === -1) {
+    st.first = idx;
+    return { result: 'first', idx: idx };
+  }
+  st.second = idx;
+  st.moves++;
+  const a = st.cards[st.first];
+  const b = st.cards[idx];
+  if (a.pair === b.pair) {
+    a.matched = true;
+    b.matched = true;
+    st.matched++;
+    st.combo++;
+    if (st.combo > st.bestCombo) st.bestCombo = st.combo;
+    st.first = -1;
+    st.second = -1;
+    let finished = false;
+    if (st.matched >= st.pairs) {
+      st.done = true;
+      st.running = false;
+      st.endTs = Date.now();
+      st.elapsedMs = Math.max(0, st.endTs - st.startTs);
+      st.newBest = memorySaveBest(st);
+      finished = true;
+    }
+    return { result: 'match', combo: st.combo, finished: finished, total: st.matched, pairs: st.pairs };
+  }
+  st.combo = 0;
+  st.lock = true;
+  return { result: 'mismatch', first: st.first, second: idx };
+}
+
+function memoryResolveMismatch(st) {
+  if (!st || !st.lock) return false;
+  const a = st.cards[st.first];
+  const b = st.cards[st.second];
+  if (a && !a.matched) a.flipped = false;
+  if (b && !b.matched) b.flipped = false;
+  st.first = -1;
+  st.second = -1;
+  st.lock = false;
+  return true;
+}
+
+/* 최고 기록: 시도(moves) 최소 → 같으면 시간 짧은 쪽 */
+function memorySaveBest(st) {
+  const prev = st.best || memoryReadBest(st.size);
+  const time = st.elapsedMs;
+  const better = prev.moves <= 0 || st.moves < prev.moves || (st.moves === prev.moves && time < prev.time);
+  if (better) {
+    st.best = { moves: st.moves, time: time, combo: st.bestCombo };
+    storageSet('ml_memory_best_' + st.size, st.best);
+    return true;
+  }
+  st.best = prev;
+  return false;
+}
+
+/* ---------- DOM / 뷰 ---------- */
+let memoryGame = null;
+let memoryTimerId = null;
+let memoryMismatchTimer = null;
+
+function memoryCardHtml(card, idx) {
+  const done = card.matched;
+  const cls = 'mem-card' + (card.flipped || done ? ' flipped' : '') + (done ? ' matched' : '');
+  return '<button class="' + cls + '" type="button" data-mem-card="' + idx + '" aria-label="카드 ' + (idx + 1) + (done ? ' 짝 맞춤' : (card.flipped ? ' 뒤집힘' : ' 뒤집기')) + '"' + (done ? ' disabled' : '') + '>' +
+    '<span class="mem-inner">' +
+      '<span class="mem-face mem-back" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M20 12l2.2 5 5.3.6-4 3.6 1.1 5.2-4.6-2.8-4.6 2.8 1.1-5.2-4-3.6 5.3-.6z" fill="currentColor" fill-opacity="0.55"/></svg></span>' +
+      '<span class="mem-face mem-front" aria-hidden="true">' + memoryIconSvg(card.icon) + '</span>' +
+    '</span>' +
+  '</button>';
+}
+
+function memoryBoardHtml(st) {
+  let h = '';
+  for (let i = 0; i < st.cards.length; i++) h += memoryCardHtml(st.cards[i], i);
+  return h;
+}
+
+function memoryBestText(st) {
+  const b = (st && st.best) || memoryReadBest(st ? st.size : 20);
+  if (!b || b.moves <= 0) return st.size + '장 최고 기록 · 아직 없음';
+  return st.size + '장 최고 기록 · 시도 ' + b.moves + '회 · ' + memoryFmtTime(b.time);
+}
+
+function memorySyncHud() {
+  const st = memoryGame;
+  if (!st) return;
+  blocksSetText('memory-pairs', st.matched + ' / ' + st.pairs);
+  blocksSetText('memory-flips', st.flips);
+  blocksSetText('memory-moves', st.moves);
+  blocksSetText('memory-combo', 'x' + st.combo);
+  blocksSetText('memory-time', memoryFmtTime(memoryElapsed(st)));
+  blocksSetText('memory-best', memoryBestText(st));
+  const board = document.getElementById('memory-board');
+  if (board) {
+    const cols = st.cols;
+    board.className = 'memory-board mem-cols-' + cols;
+    const cards = board.querySelectorAll('[data-mem-card]');
+    for (let i = 0; i < cards.length; i++) {
+      const c = st.cards[i];
+      const want = 'mem-card' + (c.flipped || c.matched ? ' flipped' : '') + (c.matched ? ' matched' : '');
+      if (cards[i].className !== want) cards[i].className = want;
+      if (c.matched) cards[i].setAttribute('disabled', ''); else cards[i].removeAttribute('disabled');
+    }
+  }
+  const pills = document.querySelectorAll('#view-memory [data-mem-size]');
+  for (let i = 0; i < pills.length; i++) {
+    const on = Number(pills[i].getAttribute('data-mem-size')) === st.size;
+    pills[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    pills[i].className = 'pill-btn mem-size' + (on ? ' selected' : '');
+  }
+}
+
+function memoryStopTimer() {
+  if (memoryTimerId !== null && memoryTimerId !== undefined) {
+    clearInterval(memoryTimerId);
+    memoryTimerId = null;
+  }
+}
+function memoryStopMismatch() {
+  if (memoryMismatchTimer !== null && memoryMismatchTimer !== undefined) {
+    clearTimeout(memoryMismatchTimer);
+    memoryMismatchTimer = null;
+  }
+}
+function memoryStartTimer() {
+  memoryStopTimer();
+  memoryTimerId = setInterval(function () {
+    const st = memoryGame;
+    if (!st) return;
+    blocksSetText('memory-time', memoryFmtTime(memoryElapsed(st)));
+  }, 250);
+}
+
+function memoryShowOverlay(done) {
+  const ov = document.getElementById('memory-overlay');
+  if (!ov) return;
+  ov.hidden = !done;
+  if (!done) return;
+  const st = memoryGame;
+  if (!st) return;
+  blocksSetText('memory-ov-kicker', st.newBest ? '최고 기록 갱신!' : '완성!');
+  blocksSetText('memory-ov-title', st.size + '장 짝맞추기 완료');
+  blocksSetText('memory-ov-score', '시도 ' + st.moves + '회 · 뒤집기 ' + st.flips + '번 · ' + memoryFmtTime(st.elapsedMs));
+  blocksSetText('memory-ov-best', '최고 콤보 x' + st.bestCombo + ' · ' + memoryBestText(st));
+}
+
+function memoryRenderBoard() {
+  const st = memoryGame;
+  if (!st) return;
+  const board = document.getElementById('memory-board');
+  if (board) {
+    board.className = 'memory-board mem-cols-' + st.cols;
+    board.innerHTML = memoryBoardHtml(st);
+    const btns = board.querySelectorAll('[data-mem-card]');
+    for (let i = 0; i < btns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          memoryHandleFlip(Number(btn.getAttribute('data-mem-card')));
+        });
+      })(btns[i]);
+    }
+  }
+  memoryShowOverlay(false);
+  memorySyncHud();
+}
+
+function memoryStartGame(size) {
+  memoryStopMismatch();
+  memoryStopTimer();
+  const n = MEMORY_SIZES[size] ? Number(size) : (memoryGame ? memoryGame.size : 20);
+  memoryGame = memoryNewGame(n);
+  memoryRenderBoard();
+  memoryStartTimer();
+}
+
+function memoryCloseView() {
+  memoryStopTimer();
+  memoryStopMismatch();
+  memoryGame = null;
+}
+
+function memoryHandleFlip(idx) {
+  const st = memoryGame;
+  if (!st || st.done) return;
+  const r = memoryFlip(st, idx);
+  if (r.result === 'first') {
+    Sound.tap();
+    memorySyncHud();
+  } else if (r.result === 'match') {
+    Sound.confirm();
+    if (r.combo >= 3) toast('콤보 x' + r.combo + '!');
+    memorySyncHud();
+    if (r.finished) {
+      Sound.win();
+      memoryShowOverlay(true);
+      memoryStopTimer();
+    }
+  } else if (r.result === 'mismatch') {
+    Sound.fail();
+    memorySyncHud();
+    memoryStopMismatch();
+    memoryMismatchTimer = setTimeout(function () {
+      memoryMismatchTimer = null;
+      const cur = memoryGame;
+      if (!cur || cur !== st) return;
+      if (memoryResolveMismatch(cur)) memorySyncHud();
+    }, 760);
+  }
+}
+
+function bindMemory() {
+  const pills = document.querySelectorAll('#view-memory [data-mem-size]');
+  for (let i = 0; i < pills.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        memoryStartGame(Number(btn.getAttribute('data-mem-size')));
+      });
+    })(pills[i]);
+  }
+  const restart = document.getElementById('memory-restart');
+  if (restart) restart.addEventListener('click', function () {
+    Sound.tap();
+    memoryStartGame(memoryGame ? memoryGame.size : 20);
+  });
+  const ovp = document.getElementById('memory-ov-primary');
+  if (ovp) ovp.addEventListener('click', function () {
+    Sound.tap();
+    memoryStartGame(memoryGame ? memoryGame.size : 20);
+  });
+}
+
+function renderMemoryView() {
+  if (!memoryGame) memoryStartGame(20);
+  else memorySyncHud();
+}
+
+function renderMemoryHome() {
+  let line = '아직 기록 없음';
+  const parts = [];
+  for (let i = 0; i < MEMORY_SIZE_ORDER.length; i++) {
+    const n = MEMORY_SIZE_ORDER[i];
+    const b = memoryReadBest(n);
+    if (b.moves > 0) parts.push(n + '장 ' + b.moves + '회');
+  }
+  if (parts.length) line = '최고 ' + parts.join(' · ');
+  blocksSetText('home-memory-best', line);
 }
 
 
@@ -10911,6 +11957,7 @@ function renderArcadeHome() {
     const rb = racingReadBest();
     blocksSetText('home-racing-best', rb.score > 0 ? '최고 ' + racingFmt(rb.score) + '점 · ' + racingFmt(rb.distance) + 'm' : '아직 기록 없음');
   }
+  if (typeof renderMemoryHome === 'function') renderMemoryHome();
 }
 
 /* ---------- 아케이드 공통 정리 ---------- */
@@ -10919,6 +11966,11 @@ function arcadeStopAll() {
   if (typeof shooterCloseView === 'function') shooterCloseView();
   if (typeof racingCloseView === 'function') racingCloseView();
   if (typeof hiddenCloseView === 'function') hiddenCloseView();
+  if (typeof memoryCloseView === 'function') memoryCloseView();
+  if (typeof hwatuCloseView === 'function') hwatuCloseView();
+  if (typeof yutCloseView === 'function') yutCloseView();
+  if (typeof jegiCloseView === 'function') jegiCloseView();
+  if (typeof planeCloseView === 'function') planeCloseView();
 }
 
 
@@ -10978,185 +12030,215 @@ const FIGURE_RAW = [
     id: 'sejong', name: '세종대왕', cat: 'lead', symbol: 'crown', country: '조선', era: '조선 전기', death: 1450,
     region: 'kr', eraGroup: 'joseon-early', distractors: ['jang-yeongsil', 'yi-hwang', 'heo-jun', 'sinsaimdang', 'yi-sunsin', 'jeong-yakyong'],
     hint1: '조선 제4대 왕 — 백성이 쉽게 글을 읽도록 새로운 문자를 만들었어요.',
-    hint2: '훈민정음 · 측우기 · 집현전 · 6진 개척'
+    hint2: '훈민정음 · 측우기 · 집현전 · 6진 개척',
+    hint3: '농사짓는 법을 담은 책을 펴내고, 궁중 음악과 역법을 새로 정비해 나라의 기틀을 다졌어요.'
   },
   {
     id: 'yi-sunsin', name: '이순신', cat: 'military', symbol: 'ship', country: '조선', era: '조선 중기', death: 1598,
     region: 'kr', eraGroup: 'joseon-mid', distractors: ['yu-gwansun', 'ahn-junggeun', 'gwanggaeto', 'sejong', 'heo-jun', 'sinsaimdang'],
     hint1: '임진왜란 때 바다를 지킨 장군 — 열두 척 배로 왜군을 크게 무찔렀어요.',
-    hint2: '거북선 · 한산도 대첩 · 명량 해전 · 충무공'
+    hint2: '거북선 · 한산도 대첩 · 명량 해전 · 충무공',
+    hint3: '전투마다 배와 병사를 아끼며 바다를 지켜, 나라의 물길을 끝까지 막아냈어요.'
   },
   {
     id: 'jang-yeongsil', name: '장영실', cat: 'science', symbol: 'clock', country: '조선', era: '조선 전기', death: 1454,
     region: 'kr', eraGroup: 'joseon-early', distractors: ['sejong', 'heo-jun', 'yi-hwang', 'sinsaimdang', 'kim-jeongho', 'jeong-yakyong'],
     hint1: '세종 때의 천재 발명가 — 물시계와 해시계를 만들었어요.',
-    hint2: '자격루 · 앙부일구 · 측우기 · 과학 기구'
+    hint2: '자격루 · 앙부일구 · 측우기 · 과학 기구',
+    hint3: '물의 흐름을 재는 시계와 그림자로 시간을 알려 주는 해시계를 손수 설계했어요.'
   },
   {
     id: 'jeong-yakyong', name: '정약용', cat: 'thought', symbol: 'scroll', country: '조선', era: '조선 후기', death: 1836,
     region: 'kr', eraGroup: 'joseon-late', distractors: ['kim-hongdo', 'kim-jeongho', 'yi-hwang', 'heo-jun', 'sinsaimdang', 'sejong'],
     hint1: '조선 후기 실학자 — 백성을 다스리는 방법을 정리한 책을 썼어요.',
-    hint2: '목민심서 · 다산 · 거중기 · 수원 화성'
+    hint2: '목민심서 · 다산 · 거중기 · 수원 화성',
+    hint3: '백성의 생활을 개선하는 여러 실용서를 짓고, 천문과 수학 계산에도 밝았어요.'
   },
   {
     id: 'sinsaimdang', name: '신사임당', cat: 'art', symbol: 'brush', country: '조선', era: '조선 중기', death: 1551,
     region: 'kr', eraGroup: 'joseon-mid', distractors: ['yi-hwang', 'heo-jun', 'yi-sunsin', 'jeong-yakyong', 'kim-hongdo', 'jang-yeongsil'],
     hint1: '조선의 여성 화가 — 풀과 벌레를 섬세하게 그렸어요.',
-    hint2: '초충도 · 율곡 이이의 어머니 · 시와 그림'
+    hint2: '초충도 · 율곡 이이의 어머니 · 시와 그림',
+    hint3: '풀·벌레·포도 같은 소재를 정갈한 필치로 그려, 조선 여성 예술의 본보기가 됐어요.'
   },
   {
     id: 'kim-hongdo', name: '김홍도', cat: 'art', symbol: 'palette', country: '조선', era: '조선 후기', death: 1806,
     region: 'kr', eraGroup: 'joseon-late', distractors: ['jeong-yakyong', 'kim-jeongho', 'sinsaimdang', 'yi-hwang', 'heo-jun', 'sejong'],
     hint1: '조선 후기 풍속화의 대가 — 사람들의 일상을 생생하게 그렸어요.',
-    hint2: '씨름 · 서당 · 단원 · 풍속화'
+    hint2: '씨름 · 서당 · 단원 · 풍속화',
+    hint3: '관청 화가로 궁궐을 그렸고, 평범한 백성의 삶을 생생한 화폭에 담았어요.'
   },
   {
     id: 'gwanggaeto', name: '광개토대왕', cat: 'lead', symbol: 'crown', country: '고구려', era: '고구려 전성기', death: 413,
     region: 'kr', eraGroup: 'ancient-kr', distractors: ['wonhyo', 'sejong', 'yi-sunsin', 'heo-jun', 'ahn-junggeun', 'jeong-yakyong'],
     hint1: '고구려를 크게 넓힌 정복 군주 — 영토를 사방으로 펼쳤어요.',
-    hint2: '고구려 제19대 왕 · 영락 · 비석에 새긴 업적'
+    hint2: '고구려 제19대 왕 · 영락 · 비석에 새긴 업적',
+    hint3: '재위 연호를 세우고, 수도와 성을 정비해 동북방까지 세력을 떨쳤어요.'
   },
   {
     id: 'wonhyo', name: '원효대사', cat: 'thought', symbol: 'lotus', country: '신라', era: '통일신라', death: 686,
     region: 'kr', eraGroup: 'ancient-kr', distractors: ['gwanggaeto', 'yi-hwang', 'sejong', 'heo-jun', 'jeong-yakyong', 'sinsaimdang'],
     hint1: '신라의 승려 — 어려운 불교를 쉬운 말로 풀어냈어요.',
-    hint2: '일심 · 화쟁사상 · 해골물 · 무애가'
+    hint2: '일심 · 화쟁사상 · 해골물 · 무애가',
+    hint3: '많은 종파의 가르침을 하나로 아우르며, 어려운 경전을 알기 쉽게 풀어냈어요.'
   },
   {
     id: 'heo-jun', name: '허준', cat: 'science', symbol: 'herb', country: '조선', era: '조선 중기', death: 1615,
     region: 'kr', eraGroup: 'joseon-mid', distractors: ['yi-hwang', 'sejong', 'sinsaimdang', 'yi-sunsin', 'jeong-yakyong', 'jang-yeongsil'],
     hint1: '조선의 명의 — 동의보감을 지어 의학을 집대성했어요.',
-    hint2: '동의보감 · 침구 · 선조의 어의'
+    hint2: '동의보감 · 침구 · 선조의 어의',
+    hint3: '어려운 병을 고치는 처방을 모아, 동아시아 의학의 고전이 된 백과서를 남겼어요.'
   },
   {
     id: 'ahn-junggeun', name: '안중근', cat: 'military', symbol: 'torch', country: '한국', era: '근대', death: 1910,
     region: 'kr', eraGroup: 'modern-kr', distractors: ['yu-gwansun', 'yun-dongju', 'yi-sunsin', 'gwanggaeto', 'sejong', 'jeong-yakyong'],
     hint1: '하얼빈에서 침략의 원흉을 처단한 독립운동가·의병장.',
-    hint2: '하얼빈 의거 · 이토 히로부미 · 동양평화론 · 단지동맹'
+    hint2: '하얼빈 의거 · 이토 히로부미 · 동양평화론 · 단지동맹',
+    hint3: '옥중에서도 동아시아 평화를 바라는 글을 쓰고, 감옥에서 순국했어요.'
   },
   {
     id: 'yu-gwansun', name: '유관순', cat: 'military', symbol: 'flag', country: '한국', era: '일제강점기', death: 1920,
     region: 'kr', eraGroup: 'modern-kr', distractors: ['ahn-junggeun', 'yun-dongju', 'yi-sunsin', 'sinsaimdang', 'jeong-yakyong', 'sejong'],
     hint1: '3·1 운동에 앞장선 여성 독립운동가 — 아우내 만세 운동을 이끌었어요.',
-    hint2: '아우내 장터 · 3·1 운동 · 천안 · 열사'
+    hint2: '아우내 장터 · 3·1 운동 · 천안 · 열사',
+    hint3: '열일곱의 나이에 감옥에서도 만세를 부르며 끝까지 독립을 외쳤어요.'
   },
   {
     id: 'yun-dongju', name: '윤동주', cat: 'literature', symbol: 'star', country: '한국', era: '일제강점기', death: 1945,
     region: 'kr', eraGroup: 'modern-kr', distractors: ['yu-gwansun', 'ahn-junggeun', 'jeong-yakyong', 'kim-hongdo', 'yi-hwang', 'sejong'],
     hint1: '일제강점기 시인 — 하늘과 별을 노래한 시를 남겼어요.',
-    hint2: '서시 · 별 헤는 밤 · 참회록 · 자화상'
+    hint2: '서시 · 별 헤는 밤 · 참회록 · 자화상',
+    hint3: '억압 속에서도 자기 성찰을 담은 시를 써, 오늘날까지 많은 이에게 사랑받고 있어요.'
   },
   {
     id: 'kim-jeongho', name: '김정호', cat: 'science', symbol: 'map', country: '조선', era: '조선 후기', death: 1866,
     region: 'kr', eraGroup: 'joseon-late', distractors: ['jeong-yakyong', 'kim-hongdo', 'sinsaimdang', 'heo-jun', 'yi-hwang', 'jang-yeongsil'],
     hint1: '조선 후기 지리학자 — 한반도 전체 지도를 완성했어요.',
-    hint2: '대동여지도 · 대동지지 · 고산자 · 목판 지도'
+    hint2: '대동여지도 · 대동지지 · 고산자 · 목판 지도',
+    hint3: '전국을 직접 돌아다니며 산과 강을 세밀히 측정해, 목판에 새긴 대형 지도를 완성했어요.'
   },
   {
     id: 'yi-hwang', name: '이황', cat: 'thought', symbol: 'book', country: '조선', era: '조선 중기', death: 1570,
     region: 'kr', eraGroup: 'joseon-mid', distractors: ['heo-jun', 'sinsaimdang', 'sejong', 'jeong-yakyong', 'yi-sunsin', 'wonhyo'],
     hint1: '조선 성리학의 거장 — 퇴계라 불린 학자.',
-    hint2: '퇴계 · 성학십도 · 주리론 · 도산서원'
+    hint2: '퇴계 · 성학십도 · 주리론 · 도산서원',
+    hint3: '제자들을 가르치며 성리학의 이론을 깊이 정리하고, 시와 편지도 많이 남겼어요.'
   },
   {
     id: 'leonardo', name: '레오나르도 다빈치', cat: 'art', symbol: 'compass', country: '이탈리아', era: '르네상스', death: 1519,
     region: 'west', eraGroup: 'west-arts', distractors: ['van-gogh', 'shakespeare', 'newton', 'galileo', 'mozart', 'beethoven'],
     hint1: '르네상스의 천재 — 그림과 발명, 해부학까지 넘나들었어요.',
-    hint2: '모나리자 · 최후의 만찬 · 비행기 설계도'
+    hint2: '모나리자 · 최후의 만찬 · 비행기 설계도',
+    hint3: '인체의 근육과 뼈를 정밀히 해부해 그린 노트를 남기고, 여러 기계 장치를 설계했어요.'
   },
   {
     id: 'newton', name: '아이작 뉴턴', cat: 'science', symbol: 'apple', country: '영국', era: '17세기', death: 1727,
     region: 'west', eraGroup: 'west-science', distractors: ['galileo', 'darwin', 'einstein', 'curie', 'edison', 'leonardo'],
     hint1: '사과에서 힌트를 얻었다는 과학자 — 운동 법칙을 세웠어요.',
-    hint2: '만유인력 · 프린키피아 · 미적분'
+    hint2: '만유인력 · 프린키피아 · 미적분',
+    hint3: '빛이 프리즘을 지나 색으로 나뉘는 것을 밝히고, 반사 망원경을 직접 만들었어요.'
   },
   {
     id: 'einstein', name: '알베르트 아인슈타인', cat: 'science', symbol: 'atom', country: '독일', era: '20세기', death: 1955,
     region: 'west', eraGroup: 'west-science', distractors: ['curie', 'edison', 'newton', 'darwin', 'galileo', 'lincoln'],
     hint1: '상대성 이론을 세운 20세기 물리학자.',
-    hint2: 'E=mc² · 특수 상대성 · 노벨 물리학상'
+    hint2: 'E=mc² · 특수 상대성 · 노벨 물리학상',
+    hint3: '빛의 속도가 일정하다는 생각에서 출발해, 시간과 공간이 늘어난다는 것을 밝혔어요.'
   },
   {
     id: 'edison', name: '토머스 에디슨', cat: 'science', symbol: 'bulb', country: '미국', era: '19~20세기', death: 1931,
     region: 'west', eraGroup: 'west-science', distractors: ['einstein', 'curie', 'newton', 'darwin', 'galileo', 'lincoln'],
     hint1: '수많은 발명품을 남긴 발명왕.',
-    hint2: '백열전구 · 축음기 · 필름 영화'
+    hint2: '백열전구 · 축음기 · 필름 영화',
+    hint3: '수천 번의 실험 끝에 오래 켜지는 전구 실을 찾아내어, 전기로 세상을 밝혔어요.'
   },
   {
     id: 'van-gogh', name: '빈센트 반 고흐', cat: 'art', symbol: 'palette', country: '네덜란드', era: '19세기', death: 1890,
     region: 'west', eraGroup: 'west-arts', distractors: ['leonardo', 'shakespeare', 'beethoven', 'mozart', 'curie', 'edison'],
     hint1: '강렬한 색과 붓터치로 밤하늘을 그린 화가.',
-    hint2: '별이 빛나는 밤 · 해바라기 · 귀'
+    hint2: '별이 빛나는 밤 · 해바라기 · 귀',
+    hint3: '동생에게 보낸 편지에 하루하루의 생각과 그림에 대한 열정을 남겼어요.'
   },
   {
     id: 'beethoven', name: '베토벤', cat: 'music', symbol: 'note', country: '독일', era: '18~19세기', death: 1827,
     region: 'west', eraGroup: 'west-music', distractors: ['mozart', 'napoleon', 'van-gogh', 'lincoln', 'darwin', 'edison'],
     hint1: '청각을 잃고도 위대한 교향곡을 남긴 작곡가.',
-    hint2: '운명 교향곡 · 합창 교향곡 · 월광 소나타'
+    hint2: '운명 교향곡 · 합창 교향곡 · 월광 소나타',
+    hint3: '아홉 번째 교향곡을 완성하며, 마지막 악장에 환희를 노래하는 합창을 넣었어요.'
   },
   {
     id: 'mozart', name: '모차르트', cat: 'music', symbol: 'note', country: '오스트리아', era: '18세기', death: 1791,
     region: 'west', eraGroup: 'west-music', distractors: ['beethoven', 'napoleon', 'van-gogh', 'lincoln', 'darwin', 'edison'],
     hint1: '어릴 때부터 천재로 불린 작곡가 — 오페라와 교향곡을 남겼어요.',
-    hint2: '피가로의 결혼 · 마술피리 · 아이네 클라이네'
+    hint2: '피가로의 결혼 · 마술피리 · 아이네 클라이네',
+    hint3: '다섯 살에 작곡을 시작해, 짧은 생 동안 600곡이 넘는 작품을 남겼어요.'
   },
   {
     id: 'napoleon', name: '나폴레옹', cat: 'lead', symbol: 'sword', country: '프랑스', era: '18~19세기', death: 1821,
     region: 'west', eraGroup: 'west-politics', distractors: ['lincoln', 'beethoven', 'mozart', 'van-gogh', 'darwin', 'edison'],
     hint1: '프랑스를 유럽의 강국으로 만든 황제 — 여러 전쟁을 이끌었어요.',
-    hint2: '워털루 전투 · 법전 · 코르시카'
+    hint2: '워털루 전투 · 법전 · 코르시카',
+    hint3: '혁명 뒤 혼란을 정리하고, 모든 시민에게 평등한 법을 만들었어요.'
   },
   {
     id: 'lincoln', name: '에이브러햄 링컨', cat: 'lead', symbol: 'hat', country: '미국', era: '19세기', death: 1865,
     region: 'west', eraGroup: 'west-politics', distractors: ['napoleon', 'beethoven', 'darwin', 'edison', 'curie', 'shakespeare'],
     hint1: '미국 남북전쟁을 이끌고 노예제를 폐지한 대통령.',
-    hint2: '게티즈버그 연설 · 노예해방선언 · 남북전쟁'
+    hint2: '게티즈버그 연설 · 노예해방선언 · 남북전쟁',
+    hint3: '불리한 전쟁을 끝까지 이끌어 연방을 하나로 지키고, 노예를 해방했어요.'
   },
   {
     id: 'darwin', name: '찰스 다윈', cat: 'science', symbol: 'tree', country: '영국', era: '19세기', death: 1882,
     region: 'west', eraGroup: 'west-science', distractors: ['newton', 'galileo', 'einstein', 'curie', 'edison', 'lincoln'],
     hint1: '진화론을 세운 생물학자 — 비글호 항해에서 영감을 받았어요.',
-    hint2: '종의 기원 · 자연선택 · 갈라파고스'
+    hint2: '종의 기원 · 자연선택 · 갈라파고스',
+    hint3: '수십 년 동안 생물을 관찰하고 기록해, 생명이 환경에 적응하며 변한다고 주장했어요.'
   },
   {
     id: 'galileo', name: '갈릴레오 갈릴레이', cat: 'science', symbol: 'telescope', country: '이탈리아', era: '16~17세기', death: 1642,
     region: 'west', eraGroup: 'west-science', distractors: ['newton', 'darwin', 'einstein', 'curie', 'edison', 'leonardo'],
     hint1: '망원경으로 하늘을 본 천문학자 — 지동설을 지지했어요.',
-    hint2: '목성의 위성 · 지동설 · 피사 탑'
+    hint2: '목성의 위성 · 지동설 · 피사 탑',
+    hint3: '낙하하는 물체의 법칙을 실험으로 확인하고, 망원경으로 달의 표면을 관찰했어요.'
   },
   {
     id: 'shakespeare', name: '셰익스피어', cat: 'literature', symbol: 'quill', country: '영국', era: '16~17세기', death: 1616,
     region: 'west', eraGroup: 'west-arts', distractors: ['leonardo', 'van-gogh', 'beethoven', 'mozart', 'curie', 'galileo'],
     hint1: '영국의 극작가 — 희비극과 소네트를 남겼어요.',
-    hint2: '햄릿 · 로미오와 줄리엣 · 맥베스'
+    hint2: '햄릿 · 로미오와 줄리엣 · 맥베스',
+    hint3: '런던의 극단에서 배우이자 작가로 활동하며, 사람 마음을 꿰뚫는 대사를 남겼어요.'
   },
   {
     id: 'cleopatra', name: '클레오파트라', cat: 'lead', symbol: 'pyramid', country: '이집트', era: '고대', death: -30,
     region: 'east', eraGroup: 'ancient-east', distractors: ['confucius', 'genghis', 'napoleon'],
     hint1: '고대 이집트의 마지막 여왕 — 두 로마의 권력자와 정치적으로 얽혔어요.',
-    hint2: '프톨레마이오스 왕조 · 알렉산드리아 · 나일강'
+    hint2: '프톨레마이오스 왕조 · 알렉산드리아 · 나일강',
+    hint3: '여러 언어를 읊고, 로마의 권력자들과 정치적 동맹을 맺으며 나라를 지키려 했어요.'
   },
   {
     id: 'curie', name: '마리 퀴리', cat: 'science', symbol: 'flask', country: '폴란드', era: '19~20세기', death: 1934,
     region: 'west', eraGroup: 'west-science', distractors: ['einstein', 'edison', 'newton', 'darwin', 'galileo', 'lincoln'],
     hint1: '방사능 연구로 노벨상을 두 번 받은 과학자.',
-    hint2: '라듐 · 폴로늄 · 방사능 · 노벨 화학상'
+    hint2: '라듐 · 폴로늄 · 방사능 · 노벨 화학상',
+    hint3: '방사성 원소를 직접 분리해 내고, 이동형 X선 장비를 만들어 전쟁 부상자를 도왔어요.'
   },
   {
     id: 'genghis', name: '칭기즈 칸', cat: 'lead', symbol: 'bow', country: '몽골', era: '12~13세기', death: 1227,
     region: 'east', eraGroup: 'east-medieval', distractors: ['cleopatra', 'confucius', 'gwanggaeto'],
     hint1: '몽골을 통일하고 거대한 제국을 세운 지도자.',
-    hint2: '몽골 제국 · 테무진 · 실크로드'
+    hint2: '몽골 제국 · 테무진 · 실크로드',
+    hint3: '유목 부족을 하나로 모아 군대를 정비하고, 역참 제도로 넓은 제국을 연결했어요.'
   },
   {
     id: 'confucius', name: '공자', cat: 'thought', symbol: 'column', country: '중국', era: '춘추시대', death: -479,
     region: 'east', eraGroup: 'ancient-east', distractors: ['cleopatra', 'genghis', 'wonhyo'],
     hint1: '중국의 사상가 — 인과 예를 가르친 유학의 시조.',
-    hint2: '논어 · 유교 · 제자백가'
+    hint2: '논어 · 유교 · 제자백가',
+    hint3: '제자들을 가르치며 사람다움과 예의를 강조했고, 그 말이 후대 학자들에 의해 정리됐어요.'
   }
 ];
 
-/* 초성(초성 힌트) 계산 — 유니코드 한글 분해 공식으로 100% 정확 */
+/* 초성 계산 (초성 게임·검증용) — 유니코드 한글 분해 공식으로 100% 정확 */
 function chosungOf(text) {
   const CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
   let out = '';
@@ -11172,14 +12254,14 @@ function chosungOf(text) {
 /* 초상화 파일이 없는 4인 — 엠블럼 카드로 표시 */
 const FIGURE_EMBLEM_ONLY = ['jang-yeongsil', 'gwanggaeto', 'kim-jeongho', 'yi-hwang'];
 
-/* FIGURES: hint3(초성)을 프로그램적으로 계산해 붙인다 */
+/* FIGURES: 위인별 힌트 3종(분야·업적 / 핵심 키워드 / 또 다른 업적)을 그대로 담는다 */
 const FIGURES = FIGURE_RAW.map(function (f) {
   return {
     id: f.id, name: f.name, cat: f.cat, symbol: f.symbol, country: f.country, era: f.era,
     death: f.death, region: f.region, eraGroup: f.eraGroup,
     distractors: (f.distractors || []).slice(),
     portrait: FIGURE_EMBLEM_ONLY.indexOf(f.id) === -1 ? ('portraits/' + f.id + '.jpg') : null,
-    hint1: f.hint1, hint2: f.hint2, hint3: chosungOf(f.name)
+    hint1: f.hint1, hint2: f.hint2, hint3: f.hint3
   };
 });
 FIGURES.forEach(function (f) {
@@ -11338,7 +12420,7 @@ function figuresSoloIntroHtml() {
   return '<div class="stack">' +
     '<div class="panel stack center">' +
       '<p class="panel-title">위인 맞히기 · 혼자 10문제</p>' +
-      '<p class="muted">힌트 1은 분야·업적, 힌트 2는 핵심 키워드, 힌트 3은 초성!<br>힌트를 아낄수록 점수가 높아요. (문제당 최대 100점)</p>' +
+      '<p class="muted">힌트 1은 분야·업적, 힌트 2는 핵심 키워드, 힌트 3은 또 다른 업적!<br>힌트를 아낄수록 점수가 높아요. (문제당 최대 100점)</p>' +
       '<p class="small-note">역사 속 인물 30인 · 별세 70년 이상 지난 퍼블릭 도메인 인물만 담았어요<br>초상화 26점은 퍼블릭 도메인(위키미디어 공용), 나머지 4인은 상징 엠블럼 카드예요</p>' +
       '<button class="btn btn-primary btn-block" type="button" data-action="fig-solo-start">10문제 시작하기</button>' +
     '</div>' +
@@ -11350,9 +12432,9 @@ function figuresHintRowsHtml(fig, shown, withAction) {
   let h = '<div class="hints-list">';
   for (let i = 1; i <= 3; i++) {
     const txt = i === 1 ? fig.hint1 : (i === 2 ? fig.hint2 : fig.hint3);
-    const label = '힌트 ' + i + (i === 3 ? ' · 초성' : '');
+    const label = '힌트 ' + i;
     if (i <= shown) {
-      h += '<div class="hint-btn revealed" data-hint-row="' + i + '"><span class="hint-label">' + label + '</span><span class="hint-text' + (i === 3 ? ' mono' : '') + '">' + esc(txt) + '</span></div>';
+      h += '<div class="hint-btn revealed" data-hint-row="' + i + '"><span class="hint-label">' + label + '</span><span class="hint-text">' + esc(txt) + '</span></div>';
     } else if (withAction) {
       const locked = i !== shown + 1;
       h += '<button class="hint-btn" type="button" data-action="fig-solo-hint" data-hint="' + i + '"' + (locked ? ' disabled' : '') + '><span class="hint-label">' + label + '</span><span class="hint-lock">' + (locked ? '앞 힌트를 먼저 열어 주세요' : '탭해서 보기') + '</span></button>';
@@ -11604,9 +12686,9 @@ function figuresPartyHtml() {
   h += '<div class="hints-list">';
   for (let i = 1; i <= 3; i++) {
     const txt = i === 1 ? fig.hint1 : (i === 2 ? fig.hint2 : fig.hint3);
-    const label = '힌트 ' + i + (i === 3 ? ' · 초성' : '');
+    const label = '힌트 ' + i;
     if (i <= st.hintsShown) {
-      h += '<div class="hint-btn revealed"><span class="hint-label">' + label + '</span><span class="hint-text' + (i === 3 ? ' mono' : '') + '">' + esc(txt) + '</span></div>';
+      h += '<div class="hint-btn revealed"><span class="hint-label">' + label + '</span><span class="hint-text">' + esc(txt) + '</span></div>';
     } else {
       h += '<div class="hint-btn mt-hint-locked"><span class="hint-label">' + label + '</span><span class="hint-lock">' + (i === st.hintsShown + 1 ? '아래 버튼으로 공개' : '아직 잠김') + '</span></div>';
     }
@@ -12700,6 +13782,2550 @@ function renderLadderHome() {
 
 
 /* =====================================================================
+   마인드랩 — 전통놀이 · 화투 한 판 (1인 vs AI 맞고)
+   오리지널 48장 스타일 SVG 화투 덱(1월 송학 ~ 12월 비, 월 배지 + 광/열끗/띠/피 칩)
+   간단 맞고 규칙: 손패 7 · 바닥 6 · 덱 28 → 손패가 비고 덱이 비면 판 종료
+   점수: 광 3장=3점(비광 포함 2점) · 4장=4점(비광 포함 3점) · 5장=15점
+         열끗 5장+=장수-4 · 띠 5장+=장수-4 · 피 10장+=장수-9 · 홍단/청단/초단 완성 +3
+   7점 이상이면 고 / 스톱 선택 · AI는 7점 이상에서 스톱
+   ===================================================================== */
+
+const HWATU_TYPE_NAME = { gwang: '광', yeol: '열끗', tti: '띠', pi: '피' };
+const HWATU_BANDS = {
+  hong: { name: '홍단', color: '#DC2626' },
+  cheong: { name: '청단', color: '#2563EB' },
+  cho: { name: '초단', color: '#059669' },
+  ddaro: { name: '따로', color: '#7C3AED' }
+};
+const HWATU_BAND_MONTHS = { hong: [1, 2, 3], cheong: [6, 9, 10], cho: [4, 5, 7] };
+
+const HWATU_MOTIFS = {
+  1: '<path d="M21 42l9-16 9 16zM25 48l5-9 5 9z" fill="#166534"/><rect x="28.5" y="48" width="3" height="10" fill="#78350F"/><circle cx="45" cy="30" r="3" fill="#DC2626"/>',
+  2: '<g fill="#DB2777"><circle cx="24" cy="34" r="4.5"/><circle cx="36" cy="28" r="4.5"/><circle cx="40" cy="42" r="4.5"/><circle cx="27" cy="46" r="4.5"/></g><circle cx="33" cy="37" r="3" fill="#FDE68A"/><path d="M14 56c10-4 20-12 32-24" stroke="#78350F" stroke-width="2.2" fill="none"/>',
+  3: '<g fill="#F472B6"><circle cx="24" cy="34" r="6"/><circle cx="38" cy="44" r="6"/></g><circle cx="24" cy="34" r="2" fill="#FEF3C7"/><circle cx="38" cy="44" r="2" fill="#FEF3C7"/><path d="M12 56c8-6 16-14 26-22" stroke="#9D174D" stroke-width="1.8" fill="none"/>',
+  4: '<path d="M18 24c4 6 8 10 12 12M30 24c2 8 4 14 8 18M42 24c0 8-2 14-6 20" stroke="#6D28D9" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M13 24h34" stroke="#4C1D95" stroke-width="2.4"/>',
+  5: '<path d="M20 58c4-14 10-22 18-28M28 58c2-10 6-18 14-24M22 40c-4-4-6-8-6-12M34 34c4-2 8-2 12 0" stroke="#15803D" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="30" cy="30" r="3.4" fill="#FBBF24"/>',
+  6: '<g fill="#BE185D"><circle cx="30" cy="36" r="9"/><circle cx="21" cy="40" r="5"/><circle cx="39" cy="40" r="5"/><circle cx="30" cy="47" r="5"/></g><circle cx="30" cy="35" r="3.5" fill="#FDE68A"/>',
+  7: '<path d="M16 56c8-6 14-14 18-24M26 56c6-6 10-14 12-22M36 56c3-6 6-12 8-18" stroke="#B91C1C" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#DC2626"><circle cx="34" cy="28" r="3"/><circle cx="39" cy="30" r="3"/><circle cx="46" cy="31" r="3"/></g>',
+  8: '<circle cx="35" cy="33" r="11" fill="#F59E0B"/><path d="M8 60c8-8 14-12 22-14 8 2 14 6 22 14z" fill="#334155"/>',
+  9: '<circle cx="30" cy="36" r="10" fill="#CA8A04"/><circle cx="30" cy="36" r="4" fill="#FDE68A"/><g stroke="#CA8A04" stroke-width="2.4" stroke-linecap="round"><path d="M30 21v-5M30 51v6M15 36H9M51 36h-6"/></g>',
+  10: '<path d="M30 21l4 7 7-2-3 7 6 4-7 2 2 8-9-4-9 4 2-8-7-2 6-4-3-7 7 2z" fill="#C2410C"/><path d="M30 43v13" stroke="#7C2D12" stroke-width="2.2"/>',
+  11: '<path d="M14 34c6-6 12-8 16-8s10 2 16 8M20 44c4-4 7-6 10-6s6 2 10 6M26 56h8" stroke="#7E22CE" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="26" r="4" fill="#A855F7"/>',
+  12: '<path d="M18 26l-4 10M28 24l-4 12M38 26l-4 10M46 30l-3 8M22 44l-3 9M34 44l-3 9M44 48l-3 8" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>'
+};
+
+/* ---------- 48장 덱 구성 (12개월 × 4장) ---------- */
+const HWATU_DEFS = [
+  { m: 1, name: '송학', cards: [{ type: 'gwang' }, { type: 'tti', band: 'hong' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 2, name: '매화', cards: [{ type: 'yeol' }, { type: 'tti', band: 'hong' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 3, name: '벚꽃', cards: [{ type: 'gwang' }, { type: 'tti', band: 'hong' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 4, name: '흑싸리', cards: [{ type: 'yeol' }, { type: 'tti', band: 'cho' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 5, name: '난초', cards: [{ type: 'yeol' }, { type: 'tti', band: 'cho' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 6, name: '모란', cards: [{ type: 'yeol' }, { type: 'tti', band: 'cheong' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 7, name: '홍싸리', cards: [{ type: 'yeol' }, { type: 'tti', band: 'cho' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 8, name: '공산명월', cards: [{ type: 'gwang' }, { type: 'yeol' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 9, name: '국화', cards: [{ type: 'yeol' }, { type: 'tti', band: 'cheong' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 10, name: '단풍', cards: [{ type: 'yeol' }, { type: 'tti', band: 'cheong' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 11, name: '오동', cards: [{ type: 'gwang' }, { type: 'tti', band: 'ddaro' }, { type: 'pi' }, { type: 'pi' }] },
+  { m: 12, name: '비', cards: [{ type: 'gwang', bigwang: true }, { type: 'yeol' }, { type: 'pi' }, { type: 'pi' }] }
+];
+
+const HWATU_DECK = (function () {
+  const out = [];
+  HWATU_DEFS.forEach(function (d) {
+    d.cards.forEach(function (c, i) {
+      const id = 'hw' + d.m + '-' + i;
+      out.push({
+        id: id, month: d.m, monthName: d.name, type: c.type,
+        band: c.band || null, bigwang: !!c.bigwang,
+        label: d.m + '월 ' + d.name + ' ' + HWATU_TYPE_NAME[c.type]
+      });
+    });
+  });
+  return out;
+})();
+const HWATU_BY_ID = {};
+HWATU_DECK.forEach(function (c) { HWATU_BY_ID[c.id] = c; });
+const HWATU_CARD_BACKS = HWATU_DECK.map(function (c) { return c.id; });
+
+function hwatuCard(id) { return HWATU_BY_ID[id] || null; }
+function hwatuMonthCards(cards, month) {
+  return cards.filter(function (id) { const c = HWATU_BY_ID[id]; return c && c.month === month; });
+}
+function hwatuCardValue(c) {
+  if (!c) return 0;
+  if (c.type === 'gwang') return 4;
+  if (c.type === 'yeol') return 3;
+  if (c.type === 'tti') return 2;
+  return 1;
+}
+function hwatuPickBestId(ids) {
+  let best = ids[0], bv = -1;
+  for (let i = 0; i < ids.length; i++) {
+    const c = hwatuCard(ids[i]);
+    const v = hwatuCardValue(c) * 10 - c.month;
+    if (v > bv) { bv = v; best = ids[i]; }
+  }
+  return best;
+}
+
+function hwatuEmptyTray() { return { gwang: [], yeol: [], tti: [], pi: [] }; }
+function hwatuTrayAdd(tray, card) {
+  if (!card || !tray || !tray[card.type]) return;
+  tray[card.type].push(card);
+}
+function hwatuTrayCount(tray) {
+  return tray.gwang.length + tray.yeol.length + tray.tti.length + tray.pi.length;
+}
+
+/* ---------- 점수 계산 ---------- */
+function hwatuScore(tray) {
+  const t = tray || hwatuEmptyTray();
+  const g = t.gwang.length, y = t.yeol.length, tti = t.tti.length, p = t.pi.length;
+  const hasBig = t.gwang.some(function (c) { return c.bigwang; });
+  const breakdown = [];
+  let total = 0;
+  if (g >= 3) {
+    let pts;
+    if (g >= 5) pts = 15;
+    else if (g === 4) pts = hasBig ? 3 : 4;
+    else pts = hasBig ? 2 : 3;
+    breakdown.push({ key: 'gwang', label: '광 ' + g + '장' + (hasBig && g < 5 ? ' (비광)' : ''), pts: pts });
+    total += pts;
+  }
+  if (y >= 5) { const pts = y - 4; breakdown.push({ key: 'yeol', label: '열끗 ' + y + '장', pts: pts }); total += pts; }
+  if (tti >= 5) { const pts = tti - 4; breakdown.push({ key: 'tti', label: '띠 ' + tti + '장', pts: pts }); total += pts; }
+  if (p >= 10) { const pts = p - 9; breakdown.push({ key: 'pi', label: '피 ' + p + '장', pts: pts }); total += pts; }
+  Object.keys(HWATU_BAND_MONTHS).forEach(function (band) {
+    const need = HWATU_BAND_MONTHS[band];
+    const have = t.tti.filter(function (c) { return c.band === band; }).length;
+    if (have >= need.length) {
+      breakdown.push({ key: 'band-' + band, label: HWATU_BANDS[band].name + ' 완성', pts: 3 });
+      total += 3;
+    }
+  });
+  return { total: total, breakdown: breakdown };
+}
+
+function hwatuReadStat() {
+  const raw = storageGet('ml_hwatu_stat', null);
+  if (!raw || typeof raw !== 'object') return { wins: 0, losses: 0, draws: 0, best: 0, plays: 0 };
+  return {
+    wins: Number(raw.wins) || 0, losses: Number(raw.losses) || 0,
+    draws: Number(raw.draws) || 0, best: Number(raw.best) || 0, plays: Number(raw.plays) || 0
+  };
+}
+function hwatuSaveStat(winner, score) {
+  const s = hwatuReadStat();
+  s.plays++;
+  if (winner === 'player') { s.wins++; if (score > s.best) s.best = score; }
+  else if (winner === 'ai') s.losses++;
+  else s.draws++;
+  storageSet('ml_hwatu_stat', s);
+  return s;
+}
+
+/* ---------- 게임 상태 ---------- */
+function hwatuNewGame(rng) {
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  const deck = shuffle(HWATU_CARD_BACKS, rand).slice();
+  return {
+    playerHand: deck.slice(0, 7),
+    aiHand: deck.slice(7, 14),
+    floor: deck.slice(14, 20),
+    deck: deck.slice(20),
+    playerTray: hwatuEmptyTray(),
+    aiTray: hwatuEmptyTray(),
+    turn: 'player',
+    phase: 'play',        /* play | selectFloor | goStop | over */
+    pending: null,
+    goCount: 0,
+    threshold: 7,
+    handsPlayed: 0,
+    lastMsg: '내 차례 — 손패에서 낼 카드를 골라요',
+    lastFlip: null,
+    result: null,
+    stat: hwatuReadStat()
+  };
+}
+
+function hwatuEndRound(st, winner, reason, score) {
+  st.phase = 'over';
+  st.result = { winner: winner, reason: reason, score: score };
+  if (winner === 'player' || winner === 'ai' || winner === 'draw') {
+    st.stat = hwatuSaveStat(winner, winner === 'player' ? score : 0);
+  }
+  if (winner === 'player') st.lastMsg = '스톱! 내가 ' + score + '점으로 이겼어요!';
+  else if (winner === 'ai') st.lastMsg = 'AI가 ' + score + '점으로 스톱 — 아쉬워요!';
+  else st.lastMsg = '무승부!';
+}
+
+function hwatuEndByCompare(st) {
+  const ps = hwatuScore(st.playerTray).total;
+  const as = hwatuScore(st.aiTray).total;
+  st.phase = 'over';
+  let winner = 'draw';
+  if (ps > as) winner = 'player'; else if (as > ps) winner = 'ai';
+  st.result = { winner: winner, reason: '덱 소진', score: Math.max(ps, as), playerScore: ps, aiScore: as };
+  st.stat = hwatuSaveStat(winner, winner === 'player' ? ps : 0);
+  st.lastMsg = winner === 'player' ? ('덱 소진 — ' + ps + ' 대 ' + as + ', 내 승리!')
+    : (winner === 'ai' ? ('덱 소진 — ' + ps + ' 대 ' + as + ', AI 승리') : ('덱 소진 — ' + ps + ' 대 ' + as + ', 무승부'));
+}
+
+function hwatuFinishTurn(st) {
+  if (!st.playerHand.length && !st.aiHand.length) { hwatuEndByCompare(st); return; }
+  if (st.turn === 'player') {
+    const sc = hwatuScore(st.playerTray);
+    if (sc.total >= st.threshold) {
+      st.phase = 'goStop';
+      st.lastMsg += ' — ' + sc.total + '점! 고 할까요, 스톱할까요?';
+      return;
+    }
+    st.phase = 'play';
+    st.turn = 'ai';
+  } else {
+    const sc = hwatuScore(st.aiTray);
+    if (sc.total >= 7) {
+      hwatuEndRound(st, 'ai', '스톱', sc.total);
+      return;
+    }
+    if (!st.playerHand.length) { hwatuEndByCompare(st); return; }
+    st.phase = 'play';
+    st.turn = 'player';
+    st.lastMsg = '내 차례 — 손패에서 낼 카드를 골라요';
+  }
+}
+
+/* ---------- 덱 뒤집기 (따닥/쪽 포함) ---------- */
+function hwatuFlipDeck(st, who, ctx) {
+  ctx = ctx || {};
+  if (!st.deck.length) return null;
+  const id = st.deck.shift();
+  const card = hwatuCard(id);
+  const tray = who === 'player' ? st.playerTray : st.aiTray;
+  const matches = hwatuMonthCards(st.floor, card.month);
+  if (ctx.handCaptured && ctx.handMonth === card.month) {
+    hwatuTrayAdd(tray, card);
+    const extra = matches.slice();
+    extra.forEach(function (mid) {
+      st.floor.splice(st.floor.indexOf(mid), 1);
+      hwatuTrayAdd(tray, hwatuCard(mid));
+    });
+    return { card: id, type: 'ttadak', captured: extra.concat([id]), msg: '따닥! ' + card.month + '월 ' + card.monthName + '까지 획득!' };
+  }
+  if (matches.length === 0) {
+    st.floor.push(id);
+    return { card: id, type: 'floor', captured: [], msg: '뒤집은 ' + card.month + '월 ' + card.monthName + ' — 바닥에 놓임' };
+  }
+  if (matches.length === 1) {
+    st.floor.splice(st.floor.indexOf(matches[0]), 1);
+    hwatuTrayAdd(tray, hwatuCard(matches[0]));
+    hwatuTrayAdd(tray, card);
+    return { card: id, type: 'capture', captured: [matches[0], id], msg: '뒤집은 ' + card.month + '월 — ' + hwatuCard(matches[0]).label + ' 획득!' };
+  }
+  const best = hwatuPickBestId(matches);
+  st.floor.splice(st.floor.indexOf(best), 1);
+  hwatuTrayAdd(tray, hwatuCard(best));
+  hwatuTrayAdd(tray, card);
+  return { card: id, type: 'capture', captured: [best, id], msg: '뒤집은 ' + card.month + '월 — ' + hwatuCard(best).label + ' 획득!' };
+}
+
+function hwatuAfterHand(st, card, bomb, captured) {
+  st.handsPlayed++;
+  const flip = hwatuFlipDeck(st, 'player', { handMonth: card.month, handCaptured: captured });
+  st.lastFlip = flip;
+  if (flip && flip.msg) st.lastMsg = (st.lastMsg ? st.lastMsg + ' · ' : '') + flip.msg;
+  hwatuFinishTurn(st);
+  return { ok: true, flip: flip, phase: st.phase, result: st.result };
+}
+
+/* ---------- 플레이어 행동 ---------- */
+function hwatuPlayHand(st, cardId) {
+  if (!st || st.phase !== 'play' || st.turn !== 'player') return { ok: false, reason: 'not-your-turn' };
+  const i = st.playerHand.indexOf(cardId);
+  if (i < 0) return { ok: false, reason: 'not-in-hand' };
+  const card = hwatuCard(cardId);
+  st.playerHand.splice(i, 1);
+  const sameInHand = st.playerHand.filter(function (id) { return hwatuCard(id).month === card.month; });
+  if (sameInHand.length >= 2) {
+    /* 폭탄: 같은 월 3장을 손에 들고 있으면 바닥의 같은 월을 모두 쓸어요 */
+    sameInHand.forEach(function (id) {
+      st.playerHand.splice(st.playerHand.indexOf(id), 1);
+      hwatuTrayAdd(st.playerTray, hwatuCard(id));
+    });
+    const fl = hwatuMonthCards(st.floor, card.month);
+    fl.forEach(function (id) {
+      st.floor.splice(st.floor.indexOf(id), 1);
+      hwatuTrayAdd(st.playerTray, hwatuCard(id));
+    });
+    hwatuTrayAdd(st.playerTray, card);
+    st.lastMsg = '폭탄! ' + card.month + '월 ' + card.monthName + ' 3장을 한꺼번에 터뜨렸어요!';
+    return hwatuAfterHand(st, card, true, true);
+  }
+  const matches = hwatuMonthCards(st.floor, card.month);
+  if (matches.length === 0) {
+    st.floor.push(cardId);
+    st.lastMsg = card.month + '월 ' + card.monthName + ' — 바닥에 놓았어요';
+    return hwatuAfterHand(st, card, false, false);
+  }
+  if (matches.length === 1) {
+    st.floor.splice(st.floor.indexOf(matches[0]), 1);
+    hwatuTrayAdd(st.playerTray, hwatuCard(matches[0]));
+    hwatuTrayAdd(st.playerTray, card);
+    st.lastMsg = card.month + '월 ' + card.monthName + ' — ' + hwatuCard(matches[0]).label + ' 획득!';
+    return hwatuAfterHand(st, card, false, true);
+  }
+  st.pending = { handCard: cardId, month: card.month, matches: matches.slice() };
+  st.phase = 'selectFloor';
+  st.lastMsg = card.month + '월이 바닥에 ' + matches.length + '장! 가져올 카드를 골라요';
+  return { ok: true, needFloorPick: true, matches: matches.slice() };
+}
+
+function hwatuPickFloor(st, floorCardId) {
+  if (!st || st.phase !== 'selectFloor' || !st.pending) return { ok: false, reason: 'not-selecting' };
+  if (st.pending.matches.indexOf(floorCardId) < 0) return { ok: false, reason: 'not-matching' };
+  const card = hwatuCard(st.pending.handCard);
+  st.floor.splice(st.floor.indexOf(floorCardId), 1);
+  hwatuTrayAdd(st.playerTray, hwatuCard(floorCardId));
+  hwatuTrayAdd(st.playerTray, card);
+  st.pending = null;
+  st.phase = 'play';
+  st.lastMsg = card.month + '월 — ' + hwatuCard(floorCardId).label + ' 획득!';
+  return hwatuAfterHand(st, card, false, true);
+}
+
+function hwatuChooseGo(st) {
+  if (!st || st.phase !== 'goStop') return false;
+  const sc = hwatuScore(st.playerTray).total;
+  st.goCount++;
+  st.threshold = sc + 1;
+  st.phase = 'play';
+  st.turn = 'ai';
+  st.lastMsg = '고! ' + sc + '점에서 계속 — ' + st.threshold + '점이 되면 다시 결정해요';
+  return true;
+}
+function hwatuChooseStop(st) {
+  if (!st || st.phase !== 'goStop') return false;
+  const sc = hwatuScore(st.playerTray).total;
+  hwatuEndRound(st, 'player', '스톱', sc);
+  return true;
+}
+
+/* ---------- AI 한 차례 ---------- */
+function hwatuAiPlay(st, rng) {
+  if (!st || st.phase !== 'play' || st.turn !== 'ai') return { ok: false, reason: 'not-ai-turn' };
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  let pick = null;
+  let bestGain = -1;
+  for (let i = 0; i < st.aiHand.length; i++) {
+    const c = hwatuCard(st.aiHand[i]);
+    const ms = hwatuMonthCards(st.floor, c.month);
+    if (ms.length > 0) {
+      const top = hwatuCard(hwatuPickBestId(ms));
+      const gain = hwatuCardValue(top) * 10 + hwatuCardValue(c);
+      if (gain > bestGain) { bestGain = gain; pick = st.aiHand[i]; }
+    }
+  }
+  if (pick === null) {
+    let lv = 99;
+    for (let j = 0; j < st.aiHand.length; j++) {
+      const c = hwatuCard(st.aiHand[j]);
+      const v = hwatuCardValue(c) + rand() * 0.2;
+      if (v < lv) { lv = v; pick = st.aiHand[j]; }
+    }
+  }
+  st.aiHand.splice(st.aiHand.indexOf(pick), 1);
+  const card = hwatuCard(pick);
+  const matches = hwatuMonthCards(st.floor, card.month);
+  let captured = false;
+  if (matches.length === 0) {
+    st.floor.push(pick);
+    st.lastMsg = 'AI: ' + card.month + '월 ' + card.monthName + ' — 바닥에 놓음';
+  } else {
+    const take = hwatuPickBestId(matches);
+    st.floor.splice(st.floor.indexOf(take), 1);
+    hwatuTrayAdd(st.aiTray, hwatuCard(take));
+    hwatuTrayAdd(st.aiTray, card);
+    captured = true;
+    st.lastMsg = 'AI: ' + card.month + '월 — ' + hwatuCard(take).label + ' 획득';
+  }
+  st.handsPlayed++;
+  const flip = hwatuFlipDeck(st, 'ai', { handMonth: card.month, handCaptured: captured });
+  st.lastFlip = flip;
+  if (flip && flip.msg) st.lastMsg += ' · ' + flip.msg;
+  if (!st.aiHand.length && !st.playerHand.length) {
+    hwatuEndByCompare(st);
+    return { ok: true, card: pick, flip: flip, ended: true, result: st.result };
+  }
+  hwatuFinishTurn(st);
+  return { ok: true, card: pick, flip: flip, phase: st.phase, result: st.result };
+}
+
+/* ---------- 카드 SVG ---------- */
+function hwatuCardBackSvg() {
+  return '<svg class="hw-card-svg" viewBox="0 0 60 84" aria-hidden="true">' +
+    '<rect x="1" y="1" width="58" height="82" rx="8" fill="#7F1D1D" stroke="#450A0A" stroke-width="1.6"/>' +
+    '<rect x="5" y="5" width="50" height="74" rx="5" fill="none" stroke="#FCA5A5" stroke-opacity="0.5" stroke-dasharray="3 3"/>' +
+    '<circle cx="30" cy="42" r="11" fill="none" stroke="#FCA5A5" stroke-opacity="0.7" stroke-width="2"/>' +
+    '<path d="M30 33l2.4 5.4 5.8.6-4.3 3.9 1.2 5.7-5.1-3-5.1 3 1.2-5.7-4.3-3.9 5.8-.6z" fill="#FCA5A5" fill-opacity="0.6"/>' +
+    '</svg>';
+}
+
+function hwatuCardSvg(card) {
+  if (!card) return '';
+  const typeName = HWATU_TYPE_NAME[card.type];
+  const chip = card.type === 'gwang' ? ['#FDE68A', '#92400E']
+    : card.type === 'yeol' ? ['#DBEAFE', '#1D4ED8']
+    : card.type === 'tti' ? ['#D1FAE5', '#047857'] : ['#E2E8F0', '#475569'];
+  let h = '<svg class="hw-card-svg" viewBox="0 0 60 84" aria-hidden="true">';
+  h += '<rect x="1" y="1" width="58" height="82" rx="8" fill="#FBF3DF" stroke="#9F1239" stroke-width="1.6"/>';
+  h += '<rect x="4" y="4" width="52" height="76" rx="5.5" fill="none" stroke="#9F1239" stroke-opacity="0.25" stroke-width="1"/>';
+  if (card.type === 'gwang') {
+    h += '<circle cx="44" cy="20" r="12" fill="#F59E0B" fill-opacity="0.28"/>';
+    h += '<g stroke="#D97706" stroke-width="1.6" stroke-linecap="round"><path d="M44 5v4M44 31v3M29 20h4M55 20h3M34 10l3 3M51 27l3 3M54 10l-3 3M37 27l-3 3"/></g>';
+  }
+  h += '<g>' + (HWATU_MOTIFS[card.month] || '') + '</g>';
+  if (card.type === 'tti') {
+    const band = HWATU_BANDS[card.band] || { color: '#047857' };
+    h += '<path d="M7 63 L53 25" stroke="' + band.color + '" stroke-width="7" stroke-linecap="round" stroke-opacity="0.92"/>';
+    h += '<path d="M7 63 L53 25" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="2 3" stroke-opacity="0.55"/>';
+  }
+  h += '<rect x="4.5" y="4.5" width="20" height="15" rx="4.5" fill="#9F1239"/>';
+  h += '<text x="14.5" y="15.4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFF7ED" font-family="Pretendard, sans-serif">' + card.month + '월</text>';
+  h += '<rect x="36.5" y="65" width="19.5" height="14" rx="4.5" fill="' + chip[0] + '"/>';
+  h += '<text x="46.3" y="75.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + chip[1] + '" font-family="Pretendard, sans-serif">' + typeName + '</text>';
+  h += '</svg>';
+  return h;
+}
+
+/* ---------- DOM / 뷰 ---------- */
+let hwatuGame = null;
+let hwatuAiTimer = null;
+
+function hwatuTrayChipsHtml(tray) {
+  const items = [
+    { k: 'gwang', label: '광', n: tray.gwang.length },
+    { k: 'yeol', label: '열끗', n: tray.yeol.length },
+    { k: 'tti', label: '띠', n: tray.tti.length },
+    { k: 'pi', label: '피', n: tray.pi.length }
+  ];
+  let h = '';
+  for (let i = 0; i < items.length; i++) {
+    h += '<span class="hw-chip hw-chip-' + items[i].k + '">' + items[i].label + ' <b>' + items[i].n + '</b></span>';
+  }
+  return h;
+}
+
+function hwatuBreakdownHtml(tray) {
+  const sc = hwatuScore(tray);
+  if (!sc.breakdown.length) return '<span class="hw-break-empty">점수 없음 — 광 3장 · 열끗/띠 5장 · 피 10장부터</span>';
+  let h = '<span class="hw-break-total">' + sc.total + '점</span>';
+  for (let i = 0; i < sc.breakdown.length; i++) {
+    h += '<span class="hw-break-item">' + esc(sc.breakdown[i].label) + ' +' + sc.breakdown[i].pts + '</span>';
+  }
+  return h;
+}
+
+function hwatuOverlayUpdate() {
+  const ov = document.getElementById('hwatu-overlay');
+  if (!ov) return;
+  const st = hwatuGame;
+  if (!st || !st.result) { ov.hidden = true; return; }
+  ov.hidden = false;
+  const r = st.result;
+  const ps = hwatuScore(st.playerTray).total;
+  const as = hwatuScore(st.aiTray).total;
+  let kicker = '무승부';
+  if (r.winner === 'player') kicker = r.reason === '스톱' ? '스톱 승리!' : '승리!';
+  else if (r.winner === 'ai') kicker = '아쉬운 패배';
+  blocksSetText('hwatu-ov-kicker', kicker);
+  blocksSetText('hwatu-ov-title', r.winner === 'player' ? '한 판 이겼어요' : (r.winner === 'ai' ? 'AI가 한 수 위였어요' : '비겼어요'));
+  blocksSetText('hwatu-ov-score', '내 점수 ' + ps + '점 · AI ' + as + '점 · ' + r.reason + (st.goCount ? ' · 고 ' + st.goCount + '번' : ''));
+  const stat = st.stat || hwatuReadStat();
+  blocksSetText('hwatu-ov-best', '전적 ' + stat.wins + '승 ' + stat.losses + '패 ' + stat.draws + '무 · 최고 ' + stat.best + '점');
+}
+
+function hwatuRenderFloor() {
+  const st = hwatuGame;
+  const el = document.getElementById('hwatu-floor');
+  if (!el || !st) return;
+  let h = '';
+  const selectable = st.phase === 'selectFloor' && st.pending ? st.pending.matches : [];
+  for (let i = 0; i < st.floor.length; i++) {
+    const id = st.floor[i];
+    const c = hwatuCard(id);
+    const canPick = selectable.indexOf(id) >= 0;
+    h += '<button class="hw-card' + (canPick ? ' pickable' : '') + '" type="button" data-hwatu-floor="' + id + '" aria-label="' + esc(c.label) + '"' + (canPick ? '' : ' disabled') + '>' + hwatuCardSvg(c) + '</button>';
+  }
+  if (!st.floor.length) h = '<p class="hw-empty">바닥이 비었어요</p>';
+  el.innerHTML = h;
+  const btns = el.querySelectorAll('[data-hwatu-floor]');
+  for (let k = 0; k < btns.length; k++) {
+    (function (btn) {
+      if (btn.hasAttribute('disabled')) return;
+      btn.addEventListener('click', function () {
+        hwatuHandleFloor(btn.getAttribute('data-hwatu-floor'));
+      });
+    })(btns[k]);
+  }
+}
+
+function hwatuRenderHand() {
+  const st = hwatuGame;
+  const el = document.getElementById('hwatu-hand');
+  if (!el || !st) return;
+  const canPlay = st.phase === 'play' && st.turn === 'player';
+  let h = '';
+  for (let i = 0; i < st.playerHand.length; i++) {
+    const id = st.playerHand[i];
+    const c = hwatuCard(id);
+    h += '<button class="hw-card hw-hand-card' + (canPlay ? ' playable' : '') + '" type="button" data-hwatu-hand="' + id + '" aria-label="' + esc(c.label) + ' 내기"' + (canPlay ? '' : ' disabled') + '>' + hwatuCardSvg(c) + '</button>';
+  }
+  if (!st.playerHand.length) h = '<p class="hw-empty">손패를 다 냈어요</p>';
+  el.innerHTML = h;
+  const btns = el.querySelectorAll('[data-hwatu-hand]');
+  for (let k = 0; k < btns.length; k++) {
+    (function (btn) {
+      if (btn.hasAttribute('disabled')) return;
+      btn.addEventListener('click', function () {
+        hwatuHandleHand(btn.getAttribute('data-hwatu-hand'));
+      });
+    })(btns[k]);
+  }
+}
+
+function hwatuSync() {
+  const st = hwatuGame;
+  if (!st) return;
+  const pScore = hwatuScore(st.playerTray);
+  const aScore = hwatuScore(st.aiTray);
+  const turnText = st.result ? '판 종료' : (st.phase === 'goStop' ? '고 / 스톱 결정!' : (st.turn === 'player' ? '내 차례' : 'AI 차례…'));
+  blocksSetText('hwatu-turn', turnText);
+  blocksSetText('hwatu-score-player', pScore.total + '점');
+  blocksSetText('hwatu-score-ai', aScore.total + '점');
+  blocksSetText('hwatu-deck-count', st.deck.length);
+  blocksSetText('hwatu-status', st.lastMsg || '');
+  blocksSetText('hwatu-ai-cards', st.aiHand.length);
+  const pt = document.getElementById('hwatu-tray-player');
+  if (pt) pt.innerHTML = hwatuTrayChipsHtml(st.playerTray);
+  const at = document.getElementById('hwatu-tray-ai');
+  if (at) at.innerHTML = hwatuTrayChipsHtml(st.aiTray);
+  const bd = document.getElementById('hwatu-breakdown');
+  if (bd) bd.innerHTML = hwatuBreakdownHtml(st.playerTray);
+  hwatuRenderFloor();
+  hwatuRenderHand();
+  const actions = document.getElementById('hwatu-actions');
+  if (actions) actions.hidden = !(st.phase === 'goStop' && !st.result);
+  const deckPile = document.getElementById('hwatu-deck');
+  if (deckPile) {
+    deckPile.innerHTML = hwatuCardBackSvg() + '<span class="hw-deck-count">' + st.deck.length + '</span>';
+  }
+  hwatuOverlayUpdate();
+}
+
+function hwatuStopAi() {
+  if (hwatuAiTimer !== null && hwatuAiTimer !== undefined) {
+    clearTimeout(hwatuAiTimer);
+    hwatuAiTimer = null;
+  }
+}
+
+function hwatuScheduleAi() {
+  const st = hwatuGame;
+  if (!st || st.result || st.turn !== 'ai' || st.phase !== 'play') return;
+  hwatuStopAi();
+  hwatuAiTimer = setTimeout(function () {
+    hwatuAiTimer = null;
+    const cur = hwatuGame;
+    if (!cur || cur !== st || cur.phase !== 'play' || cur.turn !== 'ai') return;
+    hwatuAiPlay(cur);
+    if (cur.result) Sound.fail(); else Sound.tap();
+    hwatuSync();
+  }, 720);
+}
+
+function hwatuStartGame() {
+  hwatuStopAi();
+  hwatuGame = hwatuNewGame();
+  hwatuSync();
+}
+
+function hwatuCloseView() {
+  hwatuStopAi();
+  hwatuGame = null;
+}
+
+function hwatuHandleHand(cardId) {
+  const st = hwatuGame;
+  if (!st) return;
+  const r = hwatuPlayHand(st, cardId);
+  if (!r.ok) return;
+  Sound.tap();
+  hwatuSync();
+  if (st.result) { Sound.win(); return; }
+  if (st.phase === 'goStop') { Sound.confirm(); return; }
+  if (st.turn === 'ai') hwatuScheduleAi();
+}
+
+function hwatuHandleFloor(cardId) {
+  const st = hwatuGame;
+  if (!st || st.phase !== 'selectFloor') return;
+  const r = hwatuPickFloor(st, cardId);
+  if (!r.ok) return;
+  Sound.confirm();
+  hwatuSync();
+  if (st.result) { Sound.win(); return; }
+  if (st.turn === 'ai') hwatuScheduleAi();
+}
+
+function bindHwatu() {
+  const goBtn = document.getElementById('hwatu-go');
+  if (goBtn) goBtn.addEventListener('click', function () {
+    const st = hwatuGame;
+    if (!st || !hwatuChooseGo(st)) return;
+    Sound.confirm();
+    hwatuSync();
+    hwatuScheduleAi();
+  });
+  const stopBtn = document.getElementById('hwatu-stop');
+  if (stopBtn) stopBtn.addEventListener('click', function () {
+    const st = hwatuGame;
+    if (!st || !hwatuChooseStop(st)) return;
+    Sound.win();
+    hwatuSync();
+  });
+  const restart = document.getElementById('hwatu-restart');
+  if (restart) restart.addEventListener('click', function () { Sound.tap(); hwatuStartGame(); });
+  const ovp = document.getElementById('hwatu-ov-primary');
+  if (ovp) ovp.addEventListener('click', function () { Sound.tap(); hwatuStartGame(); });
+}
+
+function renderHwatuView() {
+  if (!hwatuGame) hwatuStartGame();
+  else hwatuSync();
+}
+
+function renderHwatuHome() {
+  const s = hwatuReadStat();
+  blocksSetText('home-hwatu-best', s.plays > 0 ? s.wins + '승 ' + s.losses + '패 · 최고 ' + s.best + '점' : '아직 기록 없음');
+}
+
+
+/* =====================================================================
+   마인드랩 — 전통놀이 · 윷놀이 (혼자 vs AI / 모임 2~4팀)
+   29노드 판: 외곽 20 + 방(중심) 1 + 대각선 8 (모서리 ↔ 방 ↔ 반대 모서리 지름길)
+   윷가락 4개: 도 3/16 · 빽도 1/16 · 개 6/16 · 걸 4/16 · 윷 1/16 · 모 1/16
+   규칙: 업기(같은 칸 말 묶음 이동) · 잡기(상대 말 출발점으로 + 한 번 더) ·
+         윷/모 한 번 더 · 빽도(뒤로 1칸, 출발점 말은 불가) · 모든 말 완주 시 승리
+   ===================================================================== */
+
+const YUT_NODE_COUNT = 29;
+const YUT_OUTER_COUNT = 20;
+const YUT_CENTER = 20;
+const YUT_CORNERS = [0, 5, 10, 15];
+const YUT_CHAINS = {
+  A: [5, 21, 22, 20, 23, 24, 15],
+  B: [0, 25, 26, 20, 27, 28, 10],
+  C: [15, 24, 23, 20, 22, 21, 5],
+  D: [10, 28, 27, 20, 26, 25, 0]
+};
+const YUT_CORNER_CHAIN = { 0: 'B', 5: 'A', 10: 'D', 15: 'C' };
+const YUT_TEAM_COLORS = ['#3B82F6', '#F43F5E', '#10B981', '#F59E0B'];
+
+const YUT_NODE_XY = (function () {
+  const xy = [];
+  const lo = 36, hi = 324, step = (hi - lo) / 5;
+  xy[0] = { x: hi, y: hi };
+  for (let i = 1; i <= 4; i++) xy[i] = { x: hi - i * step, y: hi };
+  xy[5] = { x: lo, y: hi };
+  for (let i = 1; i <= 4; i++) xy[5 + i] = { x: lo, y: hi - i * step };
+  xy[10] = { x: lo, y: lo };
+  for (let i = 1; i <= 4; i++) xy[10 + i] = { x: lo + i * step, y: lo };
+  xy[15] = { x: hi, y: lo };
+  for (let i = 1; i <= 4; i++) xy[15 + i] = { x: hi, y: lo + i * step };
+  xy[20] = { x: 180, y: 180 };
+  const lp = function (a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; };
+  xy[21] = lp(xy[5], xy[20], 1 / 3); xy[22] = lp(xy[5], xy[20], 2 / 3);
+  xy[23] = lp(xy[20], xy[15], 1 / 3); xy[24] = lp(xy[20], xy[15], 2 / 3);
+  xy[25] = lp(xy[0], xy[20], 1 / 3); xy[26] = lp(xy[0], xy[20], 2 / 3);
+  xy[27] = lp(xy[20], xy[10], 1 / 3); xy[28] = lp(xy[20], xy[10], 2 / 3);
+  return xy;
+})();
+
+function yutNodePos(node) { return YUT_NODE_XY[node] || YUT_NODE_XY[0]; }
+function yutChainFromCorner(corner) { return YUT_CORNER_CHAIN[corner] || null; }
+
+/* ---------- 윷가락 결과 (sticks[i] === true → 배가 위로) ---------- */
+function yutRollOutcome(sticks) {
+  let flat = 0, flatIdx = -1;
+  for (let i = 0; i < 4; i++) if (sticks[i]) { flat++; flatIdx = i; }
+  if (flat === 0) return { name: '모', steps: 5, extra: true, back: false };
+  if (flat === 1) {
+    if (flatIdx === 0) return { name: '빽도', steps: -1, extra: false, back: true };
+    return { name: '도', steps: 1, extra: false, back: false };
+  }
+  if (flat === 2) return { name: '개', steps: 2, extra: false, back: false };
+  if (flat === 3) return { name: '걸', steps: 3, extra: false, back: false };
+  return { name: '윷', steps: 4, extra: true, back: false };
+}
+
+function yutRollSticks(rng) {
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  return [rand() < 0.5, rand() < 0.5, rand() < 0.5, rand() < 0.5];
+}
+
+/* ---------- 이동 계산 ---------- */
+function yutStepForward(node, chain) {
+  if (chain) {
+    const seq = YUT_CHAINS[chain];
+    const i = seq.indexOf(node);
+    if (i >= 0 && i < seq.length - 1) {
+      const nn = seq[i + 1];
+      if (i + 1 === seq.length - 1) {
+        if (nn === 0) return { node: 0, chain: null, done: true };
+        return { node: nn, chain: null, done: false };
+      }
+      return { node: nn, chain: chain, done: false };
+    }
+    chain = null;
+  }
+  if (node >= 0 && node < YUT_OUTER_COUNT) {
+    if (node === YUT_OUTER_COUNT - 1) return { node: 0, chain: null, done: true };
+    return { node: node + 1, chain: null, done: false };
+  }
+  return { node: 0, chain: null, done: true };
+}
+
+function yutComputeMove(piece, steps, route) {
+  let node = piece.node;
+  let chain = piece.chain;
+  if (!chain && route === 'diag') {
+    const c = yutChainFromCorner(node);
+    if (c) chain = c;
+  }
+  const path = [];
+  let done = false;
+  for (let s = 0; s < steps; s++) {
+    const r = yutStepForward(node, chain);
+    node = r.node; chain = r.chain;
+    if (r.done) { done = true; path.push({ node: 0, chain: null, done: true }); break; }
+    path.push({ node: node, chain: chain, done: false });
+  }
+  return { path: path, node: node, chain: chain, done: done };
+}
+
+function yutComputeBack(piece) {
+  if (!piece || piece.done) return { blocked: true };
+  if (piece.chain) {
+    const seq = YUT_CHAINS[piece.chain];
+    const i = seq.indexOf(piece.node);
+    if (i > 0) {
+      return { blocked: false, node: seq[i - 1], chain: (i - 1 === 0) ? null : piece.chain };
+    }
+  }
+  if (piece.node === 0) return { blocked: true };
+  if (piece.node >= 0 && piece.node < YUT_OUTER_COUNT) {
+    const prev = (piece.node - 1 + YUT_OUTER_COUNT) % YUT_OUTER_COUNT;
+    return { blocked: false, node: prev, chain: null };
+  }
+  return { blocked: true };
+}
+
+function yutRouteOptions(piece) {
+  if (!piece || piece.done) return [];
+  if (piece.chain) return ['outer'];
+  if (yutChainFromCorner(piece.node)) return ['outer', 'diag'];
+  return ['outer'];
+}
+
+function yutGroupOf(st, teamId, pieceIndex) {
+  const team = st.teams[teamId];
+  if (!team) return [];
+  const piece = team.pieces[pieceIndex];
+  if (!piece || piece.done) return [];
+  if (piece.node === 0) return [piece];
+  return team.pieces.filter(function (p) { return !p.done && p.node === piece.node; });
+}
+
+function yutAllDone(team) {
+  for (let i = 0; i < team.pieces.length; i++) if (!team.pieces[i].done) return false;
+  return true;
+}
+function yutTeamDoneCount(team) {
+  let n = 0;
+  for (let i = 0; i < team.pieces.length; i++) if (team.pieces[i].done) n++;
+  return n;
+}
+
+function yutMovableIndexes(st, teamId, steps) {
+  const team = st.teams[teamId];
+  if (!team) return [];
+  const out = [];
+  const seenNode = {};
+  for (let i = 0; i < team.pieces.length; i++) {
+    const p = team.pieces[i];
+    if (p.done) continue;
+    if (steps < 0 && p.node === 0 && !p.chain) continue;
+    if (p.node !== 0) {
+      if (seenNode[p.node]) continue;
+      seenNode[p.node] = true;
+    }
+    out.push(i);
+  }
+  return out;
+}
+
+function yutPreviewMove(st, teamId, pieceIndex, steps, route) {
+  const team = st.teams[teamId];
+  if (!team) return { blocked: true };
+  const piece = team.pieces[pieceIndex];
+  if (!piece || piece.done) return { blocked: true };
+  const group = yutGroupOf(st, teamId, pieceIndex);
+  let node, chain, done = false;
+  if (steps < 0) {
+    const back = yutComputeBack(piece);
+    if (back.blocked) return { blocked: true };
+    node = back.node; chain = back.chain;
+  } else {
+    const calc = yutComputeMove(piece, steps, route || 'outer');
+    node = calc.node; chain = calc.chain; done = calc.done;
+  }
+  let captures = 0, stacks = false;
+  if (!done && node !== 0) {
+    for (let t = 0; t < st.teams.length; t++) {
+      const other = st.teams[t];
+      if (other.id === teamId) continue;
+      for (let i = 0; i < other.pieces.length; i++) {
+        const op = other.pieces[i];
+        if (!op.done && op.node === node) captures++;
+      }
+    }
+    for (let j = 0; j < team.pieces.length; j++) {
+      const mp = team.pieces[j];
+      if (mp.done || group.indexOf(mp) >= 0) continue;
+      if (mp.node === node) stacks = true;
+    }
+  }
+  return { blocked: false, node: node, chain: chain, done: done, captures: captures, stacks: stacks };
+}
+
+function yutEvaluateMove(st, teamId, pieceIndex, steps, route) {
+  const pv = yutPreviewMove(st, teamId, pieceIndex, steps, route);
+  if (pv.blocked) return -1e9;
+  let s = 0;
+  if (pv.done) {
+    const team = st.teams[teamId];
+    const group = yutGroupOf(st, teamId, pieceIndex).length;
+    const remaining = team.pieces.filter(function (p) { return !p.done; }).length - group;
+    s += (remaining <= 0 ? 5000 : 600) * group;
+  } else {
+    s += pv.captures * 800;
+    if (pv.stacks) s += 120;
+    s += steps * 4;
+  }
+  return s;
+}
+
+function yutApplyLanding(st, team, movingPieces, landNode, landChain, landDone) {
+  if (landDone) {
+    for (let i = 0; i < movingPieces.length; i++) {
+      movingPieces[i].done = true; movingPieces[i].node = 0; movingPieces[i].chain = null;
+    }
+    return { captured: [], finished: true, stacked: false };
+  }
+  for (let i = 0; i < movingPieces.length; i++) {
+    movingPieces[i].node = landNode; movingPieces[i].chain = landChain;
+  }
+  const captured = [];
+  if (landNode !== 0) {
+    for (let t = 0; t < st.teams.length; t++) {
+      const other = st.teams[t];
+      if (other.id === team.id) continue;
+      for (let i = 0; i < other.pieces.length; i++) {
+        const op = other.pieces[i];
+        if (!op.done && op.node === landNode) {
+          op.node = 0; op.chain = null; op.done = false;
+          captured.push(op);
+        }
+      }
+    }
+  }
+  let stacked = false;
+  if (landNode !== 0) {
+    for (let j = 0; j < team.pieces.length; j++) {
+      const mp = team.pieces[j];
+      if (mp.done || movingPieces.indexOf(mp) >= 0) continue;
+      if (mp.node === landNode) { mp.chain = landChain; stacked = true; }
+    }
+  }
+  return { captured: captured, finished: false, stacked: stacked };
+}
+
+/* ---------- 기록 ---------- */
+function yutReadStat() {
+  const raw = storageGet('ml_yut_stat', null);
+  if (!raw || typeof raw !== 'object') return { wins: 0, losses: 0, plays: 0 };
+  return { wins: Number(raw.wins) || 0, losses: Number(raw.losses) || 0, plays: Number(raw.plays) || 0 };
+}
+function yutSaveStat(st) {
+  const s = yutReadStat();
+  s.plays++;
+  if (st.mode === 'solo') {
+    if (st.winner === 0) s.wins++;
+    else if (st.winner === 1) s.losses++;
+  }
+  storageSet('ml_yut_stat', s);
+  return s;
+}
+
+/* ---------- 게임 상태 ---------- */
+function yutNewGame(opts) {
+  opts = opts || {};
+  const mode = opts.mode === 'party' ? 'party' : 'solo';
+  const teamCount = mode === 'party' ? clamp(toIntSafe(opts.teams, 2), 2, 4) : 2;
+  const piecesPer = clamp(toIntSafe(opts.pieces, 2), 2, 4);
+  const teams = [];
+  for (let i = 0; i < teamCount; i++) {
+    const isAI = mode === 'solo' && i === 1;
+    const name = mode === 'solo' ? (i === 0 ? '나' : 'AI') : ((i + 1) + '팀');
+    const pieces = [];
+    for (let p = 0; p < piecesPer; p++) {
+      pieces.push({ id: 't' + i + 'p' + p, team: i, index: p, node: 0, chain: null, done: false });
+    }
+    teams.push({ id: i, name: name, isAI: isAI, color: YUT_TEAM_COLORS[i], pieces: pieces });
+  }
+  return {
+    mode: mode, teamCount: teamCount, piecesPer: piecesPer, teams: teams,
+    turnTeam: 0, phase: 'idle', lastThrow: null, lastSticks: null, lastMove: null,
+    throwSeq: 0, moveSeq: 0, lastMsg: '윷을 던져 보세요!', log: [],
+    winner: null, result: null, stat: yutReadStat()
+  };
+}
+
+function yutPushLog(st, text) {
+  st.log.unshift(text);
+  if (st.log.length > 5) st.log.length = 5;
+}
+
+function yutAfterMove(st, res, bonus) {
+  const team = st.teams[st.turnTeam];
+  if (yutAllDone(team)) {
+    st.phase = 'over';
+    st.winner = team.id;
+    st.result = { winner: team.id, winnerName: team.name, turns: st.throwSeq };
+    st.stat = yutSaveStat(st);
+    st.lastMsg = team.name + ' 승리! 모든 말이 완주했어요';
+    yutPushLog(st, '🏆 ' + team.name + ' 승리!');
+    return;
+  }
+  st.phase = 'idle';
+  if (bonus) {
+    st.lastThrow = null;
+    st.lastMsg = team.name + ' — 한 번 더 던져요!';
+    yutPushLog(st, team.name + ' 한 번 더');
+    return;
+  }
+  st.lastThrow = null;
+  st.turnTeam = (st.turnTeam + 1) % st.teams.length;
+  const next = st.teams[st.turnTeam];
+  st.lastMsg = next.isAI ? 'AI 차례…' : (st.mode === 'party' ? next.name + ' 차례 — 윷을 던져요' : '내 차례 — 윷을 던져요');
+}
+
+function yutMove(st, teamId, pieceIndex, steps, route) {
+  if (!st || st.phase !== 'awaitMove') return { ok: false, reason: 'not-awaiting-move' };
+  if (teamId !== st.turnTeam) return { ok: false, reason: 'not-your-turn' };
+  const team = st.teams[teamId];
+  if (!team) return { ok: false, reason: 'no-team' };
+  const piece = team.pieces[pieceIndex];
+  if (!piece || piece.done) return { ok: false, reason: 'invalid-piece' };
+  const group = yutGroupOf(st, teamId, pieceIndex);
+  const extra = !!(st.lastThrow && st.lastThrow.extra);
+
+  if (steps < 0) {
+    const back = yutComputeBack(piece);
+    if (back.blocked) return { ok: false, reason: 'back-blocked' };
+    const from = piece.node;
+    const land = yutApplyLanding(st, team, group, back.node, back.chain, false);
+    st.moveSeq++;
+    const res = {
+      ok: true, team: teamId, pieceIndex: pieceIndex, moved: group.length, steps: -1,
+      from: from, to: back.node, chain: back.chain, done: false, route: 'back',
+      captured: land.captured, stacked: !!land.stacked, won: false, bonus: false
+    };
+    st.lastMove = res;
+    res.bonus = !!(extra || land.captured.length > 0) && !yutAllDone(team);
+    const bits = [];
+    bits.push(piece.id + ' 빽도 → ' + back.node + '칸');
+    if (land.captured.length) bits.push('상대 말 ' + land.captured.length + '개 잡음!');
+    if (res.bonus) bits.push('한 번 더');
+    yutPushLog(st, team.name + ' ' + bits.join(' · '));
+    yutAfterMove(st, res, res.bonus);
+    res.won = !!st.result && st.result.winner === teamId;
+    return res;
+  }
+
+  if (!(steps >= 1)) return { ok: false, reason: 'bad-steps' };
+  const r = route || 'outer';
+  const opts = yutRouteOptions(piece);
+  if (opts.indexOf(r) < 0) return { ok: false, reason: 'bad-route' };
+  const from = piece.node;
+  const calc = yutComputeMove(piece, steps, r);
+  const land = yutApplyLanding(st, team, group, calc.node, calc.chain, calc.done);
+  st.moveSeq++;
+  const res = {
+    ok: true, team: teamId, pieceIndex: pieceIndex, moved: group.length, steps: steps,
+    from: from, to: calc.done ? 0 : calc.node, chain: calc.chain, done: calc.done,
+    route: r, path: calc.path, captured: land.captured, stacked: !!land.stacked,
+    won: false, bonus: false
+  };
+  st.lastMove = res;
+  res.bonus = !!(extra || land.captured.length > 0) && !yutAllDone(team);
+  const bits = [];
+  bits.push(piece.id + ' ' + steps + '칸' + (r === 'diag' ? ' (지름길)' : '') + (calc.done ? ' → 완주!' : ' → ' + res.to));
+  if (land.captured.length) bits.push('상대 말 ' + land.captured.length + '개 잡음!');
+  if (land.stacked) bits.push('업기');
+  if (res.bonus) bits.push('한 번 더');
+  yutPushLog(st, team.name + ' ' + bits.join(' · '));
+  yutAfterMove(st, res, res.bonus);
+  res.won = !!st.result && st.result.winner === teamId;
+  return res;
+}
+
+function yutThrow(st, rng) {
+  if (!st || st.phase !== 'idle' || st.result) return { ok: false, reason: 'not-idle' };
+  const sticks = yutRollSticks(rng);
+  const outcome = yutRollOutcome(sticks);
+  st.throwSeq++;
+  st.lastSticks = sticks;
+  st.lastThrow = outcome;
+  st.phase = 'awaitMove';
+  const team = st.teams[st.turnTeam];
+  if (outcome.steps < 0 && yutMovableIndexes(st, st.turnTeam, -1).length === 0) {
+    st.lastThrow = null;
+    st.phase = 'idle';
+    st.lastMsg = '빽도! 출발점에 있는 말은 뒤로 갈 수 없어 차례가 넘어가요';
+    yutPushLog(st, team.name + ' 빽도 — 출발점 말만 있어 차례 넘김');
+    st.turnTeam = (st.turnTeam + 1) % st.teams.length;
+    return { ok: true, outcome: outcome, sticks: sticks, autoPassed: true };
+  }
+  st.lastMsg = team.name + ' — ' + outcome.name + (outcome.steps < 0 ? ' (뒤로 1칸)' : ' (' + outcome.steps + '칸)') + (outcome.extra ? ' · 한 번 더!' : '');
+  return { ok: true, outcome: outcome, sticks: sticks, autoPassed: false };
+}
+
+/* AI 한 차례: 던지고 → 가장 좋은 수로 이동 */
+function yutAiTurn(st, rng) {
+  if (!st || st.phase !== 'idle' || st.result) return null;
+  const team = st.teams[st.turnTeam];
+  if (!team || !team.isAI) return null;
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  const tr = yutThrow(st, rand);
+  if (!tr.ok) return null;
+  if (tr.autoPassed) return { throw: tr, move: null };
+  const steps = tr.outcome.steps;
+  const cands = yutMovableIndexes(st, st.turnTeam, steps);
+  if (!cands.length) {
+    st.phase = 'idle'; st.lastThrow = null;
+    st.turnTeam = (st.turnTeam + 1) % st.teams.length;
+    return { throw: tr, move: null };
+  }
+  let best = null, bestScore = -1e9;
+  for (let c = 0; c < cands.length; c++) {
+    const idx = cands[c];
+    const piece = team.pieces[idx];
+    const routes = steps < 0 ? ['back'] : yutRouteOptions(piece);
+    for (let r = 0; r < routes.length; r++) {
+      const sc = yutEvaluateMove(st, st.turnTeam, idx, steps, routes[r]) + rand() * 0.01;
+      if (sc > bestScore) { bestScore = sc; best = { idx: idx, route: routes[r] }; }
+    }
+  }
+  const mv = yutMove(st, st.turnTeam, best.idx, steps, best.route === 'back' ? 'outer' : best.route);
+  return { throw: tr, move: mv };
+}
+
+/* ---------- 판 SVG ---------- */
+function yutPieceOccupancy(st) {
+  const occ = {};
+  for (let t = 0; t < st.teams.length; t++) {
+    const team = st.teams[t];
+    for (let i = 0; i < team.pieces.length; i++) {
+      const p = team.pieces[i];
+      if (p.done) continue;
+      if (!occ[p.node]) occ[p.node] = [];
+      let g = null;
+      for (let k = 0; k < occ[p.node].length; k++) if (occ[p.node][k].team === team.id) g = occ[p.node][k];
+      if (!g) { g = { team: team.id, color: team.color, count: 0 }; occ[p.node].push(g); }
+      g.count++;
+    }
+  }
+  return occ;
+}
+
+const YUT_GROUP_OFFSETS = [
+  [[0, 0]],
+  [[-11, 0], [11, 0]],
+  [[-13, -8], [13, -8], [0, 11]],
+  [[-12, -11], [12, -11], [-12, 11], [12, 11]]
+];
+
+function yutBoardSvg(st, highlightNodes) {
+  let h = '<svg class="yut-board-svg" viewBox="0 0 360 360" role="img" aria-label="윷놀이 판">';
+  h += '<rect x="8" y="8" width="344" height="344" rx="24" fill="#FBF3DF" stroke="#D6B98C" stroke-width="2"/>';
+  const xy = YUT_NODE_XY;
+  let ring = 'M' + xy[0].x + ' ' + xy[0].y;
+  for (let i = 1; i < 20; i++) ring += ' L' + xy[i].x + ' ' + xy[i].y;
+  ring += ' Z';
+  h += '<path d="' + ring + '" fill="none" stroke="#B08968" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+  h += '<path d="M' + xy[5].x + ' ' + xy[5].y + ' L' + xy[21].x + ' ' + xy[21].y + ' L' + xy[22].x + ' ' + xy[22].y + ' L' + xy[20].x + ' ' + xy[20].y + ' L' + xy[23].x + ' ' + xy[23].y + ' L' + xy[24].x + ' ' + xy[24].y + ' L' + xy[15].x + ' ' + xy[15].y + '" fill="none" stroke="#B08968" stroke-width="3.4" stroke-linejoin="round"/>';
+  h += '<path d="M' + xy[0].x + ' ' + xy[0].y + ' L' + xy[25].x + ' ' + xy[25].y + ' L' + xy[26].x + ' ' + xy[26].y + ' L' + xy[20].x + ' ' + xy[20].y + ' L' + xy[27].x + ' ' + xy[27].y + ' L' + xy[28].x + ' ' + xy[28].y + ' L' + xy[10].x + ' ' + xy[10].y + '" fill="none" stroke="#B08968" stroke-width="3.4" stroke-linejoin="round"/>';
+  const hi = highlightNodes || [];
+  for (let n = 0; n < YUT_NODE_COUNT; n++) {
+    const p = xy[n];
+    const isCorner = YUT_CORNERS.indexOf(n) >= 0;
+    const r = n === 20 ? 11 : (isCorner ? 8 : 6);
+    if (hi.indexOf(n) >= 0) {
+      h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (r + 7) + '" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-dasharray="4 3"/>';
+    }
+    h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + (n === 20 ? '#FDE68A' : '#FFFFFF') + '" stroke="#A16207" stroke-width="2"/>';
+  }
+  h += '<text x="' + (xy[0].x - 2) + '" y="' + (xy[0].y + 24) + '" text-anchor="end" font-size="12" font-weight="800" fill="#9F1239" font-family="Pretendard, sans-serif">출발</text>';
+  h += '<text x="180" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E" font-family="Pretendard, sans-serif">방</text>';
+  const occ = yutPieceOccupancy(st);
+  Object.keys(occ).forEach(function (key) {
+    const node = Number(key);
+    const p = xy[node];
+    const groups = occ[key];
+    const offs = YUT_GROUP_OFFSETS[Math.min(groups.length, 4) - 1];
+    for (let g = 0; g < groups.length; g++) {
+      const o = offs[g] || [0, 0];
+      const cx = p.x + o[0];
+      const cy = p.y + o[1];
+      h += '<g class="yut-piece" data-yut-token="' + node + '">';
+      h += '<circle cx="' + cx + '" cy="' + cy + '" r="10.5" fill="' + groups[g].color + '" stroke="#FFFFFF" stroke-width="2.2"/>';
+      if (groups[g].count > 1) {
+        h += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF" font-family="Pretendard, sans-serif">' + groups[g].count + '</text>';
+      }
+      h += '</g>';
+    }
+  });
+  h += '</svg>';
+  return h;
+}
+
+function yutSticksHtml(sticks) {
+  let h = '';
+  for (let i = 0; i < 4; i++) {
+    let cls = 'yut-stick';
+    if (sticks) cls += sticks[i] ? ' flat' : ' round';
+    if (i === 0) cls += ' marked';
+    h += '<span class="' + cls + '" aria-hidden="true"></span>';
+  }
+  return h;
+}
+
+/* ---------- DOM / 뷰 ---------- */
+let yutGame = null;
+let yutAiTimer = null;
+let yutOptions = { mode: 'solo', teams: 2, pieces: 2 };
+let yutAwaitRoute = null;
+
+function yutStopAi() {
+  if (yutAiTimer !== null && yutAiTimer !== undefined) {
+    clearTimeout(yutAiTimer);
+    yutAiTimer = null;
+  }
+}
+
+function yutTeamCardsHtml(st) {
+  let h = '';
+  for (let t = 0; t < st.teams.length; t++) {
+    const team = st.teams[t];
+    const done = yutTeamDoneCount(team);
+    const active = st.turnTeam === t && !st.result;
+    h += '<div class="yut-team' + (active ? ' active' : '') + '" data-yut-team="' + t + '">' +
+      '<span class="yut-team-dot" style="background:' + team.color + '"></span>' +
+      '<span class="yut-team-name">' + esc(team.name) + '</span>' +
+      '<span class="yut-team-done">' + done + ' / ' + team.pieces.length + ' 완주</span>' +
+      '</div>';
+  }
+  return h;
+}
+
+function yutPiecesHtml(st) {
+  if (!st || st.phase !== 'awaitMove' || !st.lastThrow) return '';
+  const team = st.teams[st.turnTeam];
+  if (!team || team.isAI) return '';
+  const steps = st.lastThrow.steps;
+  if (yutAwaitRoute !== null) {
+    const piece = team.pieces[yutAwaitRoute];
+    let h = '<p class="yut-ask">' + (yutAwaitRoute + 1) + '번 말이 모서리에 있어요 — 어느 길로 갈까요?</p>';
+    h += '<div class="yut-choice-row">';
+    h += '<button class="btn btn-secondary btn-small" type="button" data-yut-route="outer">바깥길</button>';
+    h += '<button class="btn btn-primary btn-small" type="button" data-yut-route="diag">지름길</button>';
+    h += '</div>';
+    return h;
+  }
+  const idxs = yutMovableIndexes(st, st.turnTeam, steps);
+  if (!idxs.length) return '<p class="yut-ask">움직일 수 있는 말이 없어요</p>';
+  let h = '<p class="yut-ask">움직일 말을 골라요' + (steps < 0 ? ' (빽도 — 뒤로 1칸)' : ' (' + steps + '칸)') + '</p><div class="yut-choice-row">';
+  for (let i = 0; i < idxs.length; i++) {
+    const idx = idxs[i];
+    const piece = team.pieces[idx];
+    const group = yutGroupOf(st, st.turnTeam, idx);
+    const atStart = piece.node === 0;
+    const label = (idx + 1) + '번 말' + (atStart ? ' (출발)' : '') + (group.length > 1 ? ' ×' + group.length : '');
+    h += '<button class="btn btn-secondary btn-small yut-piece-btn" type="button" data-yut-piece="' + idx + '">' + label + '</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function yutSync() {
+  const st = yutGame;
+  if (!st) return;
+  const team = st.teams[st.turnTeam];
+  blocksSetText('yut-status', st.result ? (st.result.winnerName + ' 승리!') : st.lastMsg);
+  const teamsEl = document.getElementById('yut-teams');
+  if (teamsEl) teamsEl.innerHTML = yutTeamCardsHtml(st);
+  // highlight movable nodes
+  let hi = [];
+  if (st.phase === 'awaitMove' && team && !team.isAI && st.lastThrow) {
+    const idxs = yutMovableIndexes(st, st.turnTeam, st.lastThrow.steps);
+    for (let i = 0; i < idxs.length; i++) {
+      const p = team.pieces[idxs[i]];
+      if (hi.indexOf(p.node) < 0) hi.push(p.node);
+    }
+  }
+  const boardEl = document.getElementById('yut-board');
+  if (boardEl) boardEl.innerHTML = yutBoardSvg(st, hi);
+  const sticksEl = document.getElementById('yut-sticks');
+  if (sticksEl) sticksEl.innerHTML = yutSticksHtml(st.lastSticks);
+  blocksSetText('yut-result', st.lastThrow ? st.lastThrow.name + (st.lastThrow.steps > 0 ? ' · ' + st.lastThrow.steps + '칸' : ' · 뒤로 1칸') : '윷가락 4개를 던져요');
+  const piecesEl = document.getElementById('yut-pieces');
+  if (piecesEl) {
+    piecesEl.innerHTML = yutPiecesHtml(st);
+    const pbtns = piecesEl.querySelectorAll('[data-yut-piece]');
+    for (let b = 0; b < pbtns.length; b++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { yutHandlePiece(Number(btn.getAttribute('data-yut-piece'))); });
+      })(pbtns[b]);
+    }
+    const rbtns = piecesEl.querySelectorAll('[data-yut-route]');
+    for (let r = 0; r < rbtns.length; r++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          if (yutAwaitRoute === null) return;
+          yutApplyMove(yutAwaitRoute, btn.getAttribute('data-yut-route'));
+        });
+      })(rbtns[r]);
+    }
+  }
+  const logEl = document.getElementById('yut-log');
+  if (logEl) logEl.innerHTML = st.log.map(function (t) { return '<p class="yut-log-line">' + esc(t) + '</p>'; }).join('');
+  const throwBtn = document.getElementById('yut-throw-btn');
+  if (throwBtn) {
+    const humanTurn = !st.result && st.phase === 'idle' && team && !team.isAI;
+    throwBtn.disabled = !humanTurn;
+    throwBtn.textContent = st.result ? '판 종료' : (team && team.isAI ? 'AI가 던지는 중…' : '윷 던지기');
+  }
+  const ov = document.getElementById('yut-overlay');
+  if (ov) {
+    if (!st.result) ov.hidden = true;
+    else {
+      ov.hidden = false;
+      blocksSetText('yut-ov-kicker', st.mode === 'solo' ? (st.winner === 0 ? '승리!' : '아쉬운 패배') : '게임 끝');
+      blocksSetText('yut-ov-title', st.result.winnerName + ' 승리!');
+      blocksSetText('yut-ov-score', '모든 말 완주 · 총 ' + st.throwSeq + '번 던짐');
+      const stat = st.stat || yutReadStat();
+      blocksSetText('yut-ov-best', st.mode === 'solo' ? ('전적 ' + stat.wins + '승 ' + stat.losses + '패') : '모임 모드 · 다음 판도 한 번에!');
+    }
+  }
+  const modeBtns = document.querySelectorAll('#view-yut [data-yut-mode]');
+  for (let i = 0; i < modeBtns.length; i++) {
+    const on = modeBtns[i].getAttribute('data-yut-mode') === st.mode;
+    modeBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    modeBtns[i].className = 'pill-btn' + (on ? ' selected' : '');
+  }
+  const teamBtns = document.querySelectorAll('#view-yut [data-yut-teams]');
+  for (let i = 0; i < teamBtns.length; i++) {
+    const on = Number(teamBtns[i].getAttribute('data-yut-teams')) === st.teamCount;
+    teamBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    teamBtns[i].className = 'pill-btn' + (on ? ' selected' : '');
+  }
+  const pieceBtns = document.querySelectorAll('#view-yut [data-yut-pieces]');
+  for (let i = 0; i < pieceBtns.length; i++) {
+    const on = Number(pieceBtns[i].getAttribute('data-yut-pieces')) === st.piecesPer;
+    pieceBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    pieceBtns[i].className = 'pill-btn' + (on ? ' selected' : '');
+  }
+  const partyRow = document.getElementById('yut-party-opts');
+  if (partyRow) partyRow.hidden = st.mode !== 'party';
+}
+
+function yutScheduleAi() {
+  const st = yutGame;
+  if (!st || st.result) return;
+  const team = st.teams[st.turnTeam];
+  if (!team || !team.isAI || st.phase !== 'idle') return;
+  yutStopAi();
+  yutAiTimer = setTimeout(function () {
+    yutAiTimer = null;
+    const cur = yutGame;
+    if (!cur || cur !== st || cur.result) return;
+    const t = cur.teams[cur.turnTeam];
+    if (!t || !t.isAI || cur.phase !== 'idle') return;
+    yutAiTurn(cur);
+    if (cur.result) Sound.fail(); else Sound.tap();
+    yutSync();
+    if (!cur.result && cur.phase === 'awaitMove') {
+      // 안전장치: AI가 이동을 남겼다면 차례를 넘긴다
+      cur.phase = 'idle'; cur.lastThrow = null;
+      cur.turnTeam = (cur.turnTeam + 1) % cur.teams.length;
+      yutSync();
+    }
+    if (!cur.result && cur.phase === 'idle' && cur.teams[cur.turnTeam].isAI) yutScheduleAi();
+  }, 680);
+}
+
+function yutStartGame() {
+  yutStopAi();
+  yutAwaitRoute = null;
+  yutGame = yutNewGame(yutOptions);
+  yutSync();
+}
+
+function yutCloseView() {
+  yutStopAi();
+  yutAwaitRoute = null;
+  yutGame = null;
+}
+
+function yutHandleThrow() {
+  const st = yutGame;
+  if (!st || st.phase !== 'idle' || st.result) return;
+  const team = st.teams[st.turnTeam];
+  if (!team || team.isAI) return;
+  const r = yutThrow(st, Math.random);
+  if (!r.ok) return;
+  Sound.tap();
+  yutSync();
+  if (r.autoPassed && !st.result && st.phase === 'idle' && st.teams[st.turnTeam].isAI) yutScheduleAi();
+}
+
+function yutApplyMove(idx, route) {
+  const st = yutGame;
+  if (!st || st.phase !== 'awaitMove' || !st.lastThrow) return;
+  const steps = st.lastThrow.steps;
+  const res = yutMove(st, st.turnTeam, idx, steps, route);
+  if (!res.ok) return;
+  yutAwaitRoute = null;
+  if (res.captured.length) Sound.confirm(); else Sound.tap();
+  if (st.result) Sound.win();
+  yutSync();
+  if (!st.result && st.phase === 'idle' && st.teams[st.turnTeam].isAI) yutScheduleAi();
+}
+
+function yutHandlePiece(idx) {
+  const st = yutGame;
+  if (!st || st.phase !== 'awaitMove') return;
+  const team = st.teams[st.turnTeam];
+  if (!team || team.isAI) return;
+  const piece = team.pieces[idx];
+  if (!piece || piece.done) return;
+  const opts = st.lastThrow && st.lastThrow.steps < 0 ? ['back'] : yutRouteOptions(piece);
+  if (opts.length > 1) {
+    yutAwaitRoute = idx;
+    yutSync();
+    return;
+  }
+  yutApplyMove(idx, 'outer');
+}
+
+function bindYut() {
+  const throwBtn = document.getElementById('yut-throw-btn');
+  if (throwBtn) throwBtn.addEventListener('click', yutHandleThrow);
+  const modeBtns = document.querySelectorAll('#view-yut [data-yut-mode]');
+  for (let i = 0; i < modeBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        const m = btn.getAttribute('data-yut-mode');
+        if (yutOptions.mode === m && yutGame && yutGame.mode === m) return;
+        Sound.tap();
+        yutOptions.mode = m;
+        if (yutOptions.mode === 'party' && yutOptions.teams < 2) yutOptions.teams = 2;
+        yutStartGame();
+      });
+    })(modeBtns[i]);
+  }
+  const teamBtns = document.querySelectorAll('#view-yut [data-yut-teams]');
+  for (let i = 0; i < teamBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        yutOptions.teams = clamp(Number(btn.getAttribute('data-yut-teams')) || 2, 2, 4);
+        yutOptions.mode = 'party';
+        yutStartGame();
+      });
+    })(teamBtns[i]);
+  }
+  const pieceBtns = document.querySelectorAll('#view-yut [data-yut-pieces]');
+  for (let i = 0; i < pieceBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        yutOptions.pieces = clamp(Number(btn.getAttribute('data-yut-pieces')) || 2, 2, 4);
+        yutStartGame();
+      });
+    })(pieceBtns[i]);
+  }
+  const restart = document.getElementById('yut-restart');
+  if (restart) restart.addEventListener('click', function () { Sound.tap(); yutStartGame(); });
+  const ovp = document.getElementById('yut-ov-primary');
+  if (ovp) ovp.addEventListener('click', function () { Sound.tap(); yutStartGame(); });
+}
+
+function renderYutView() {
+  if (!yutGame) yutStartGame();
+  else yutSync();
+}
+
+function renderYutHome() {
+  const s = yutReadStat();
+  blocksSetText('home-yut-best', s.plays > 0 ? s.wins + '승 ' + s.losses + '패' : '아직 기록 없음');
+}
+
+
+/* =====================================================================
+   마인드랩 — 전통놀이 · 제기차기 (타이밍 액션 Canvas)
+   제기가 떨어질 때 타이밍 존에서 탭/Space → PERFECT(높이 튀김 + 금빛 불꽃 + 콤보) / GOOD
+   너무 이르면 흔들림(약한 튀김·콤보 리셋), 늦거나 놓치면 땅에 떨어져 아웃
+   콤보가 오르면 좌우 흔들림과 회전이 커지고, 최고 기록(차기 수·최고 콤보)은 localStorage 저장
+   ===================================================================== */
+
+const JEGI_W = 360;
+const JEGI_H = 520;
+const JEGI_GRAVITY = 1400;
+const JEGI_KICK_Y = 392;
+const JEGI_MISS_Y = 452;
+const JEGI_PERFECT_TOP = 378;
+const JEGI_PERFECT_BOT = 406;
+const JEGI_GOOD_TOP = 352;
+const JEGI_GOOD_BOT = 430;
+const JEGI_X_MIN = 54;
+const JEGI_X_MAX = 306;
+const JEGI_TASSEL_COLORS = ['#DC2626', '#F59E0B', '#16A34A', '#2563EB', '#DB2777', '#7C3AED'];
+
+function jegiReadBest() {
+  const raw = storageGet('ml_jegi_best', null);
+  if (!raw || typeof raw !== 'object') return { kicks: 0, combo: 0 };
+  return { kicks: Number(raw.kicks) || 0, combo: Number(raw.combo) || 0 };
+}
+
+function jegiSaveBest(st) {
+  const prev = jegiReadBest();
+  const better = st.kicks > prev.kicks || (st.kicks === prev.kicks && st.bestCombo > prev.combo && st.kicks > 0);
+  if (better) {
+    const next = { kicks: st.kicks, combo: st.bestCombo };
+    storageSet('ml_jegi_best', next);
+    return true;
+  }
+  return false;
+}
+
+function jegiGoodImpulse(combo) { return Math.min(890, 720 + Math.min(combo, 20) * 7); }
+function jegiPerfectImpulse(combo) { return Math.min(1040, 860 + Math.min(combo, 20) * 9); }
+function jegiDriftFor(combo) { return Math.min(125, 16 + Math.max(0, combo) * 5.5); }
+
+function jegiNewGame(rng) {
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  return {
+    rng: rand,
+    phase: 'ready',   /* ready | playing | over */
+    x: JEGI_W / 2, y: JEGI_KICK_Y, vx: 0, vy: 0,
+    rot: 0, spin: 0, t: 0,
+    combo: 0, bestCombo: 0, kicks: 0, perfects: 0, wobbles: 0, score: 0,
+    lastResult: '', popup: null, particles: [],
+    best: jegiReadBest(), newBest: false
+  };
+}
+
+function jegiStart(st) {
+  if (!st) return;
+  st.phase = 'playing';
+  st.x = JEGI_W / 2;
+  st.y = JEGI_KICK_Y;
+  st.vx = 0;
+  st.vy = -jegiGoodImpulse(0);
+  st.rot = 0; st.spin = 0; st.t = 0;
+  st.combo = 0; st.bestCombo = 0; st.kicks = 0; st.perfects = 0; st.wobbles = 0; st.score = 0;
+  st.lastResult = ''; st.popup = null; st.particles = [];
+  st.newBest = false;
+  st.best = jegiReadBest();
+}
+
+/* 지금 탭하면 어떤 판정인가 */
+function jegiTimingAt(st) {
+  if (!st) return null;
+  if (st.vy <= 0) return 'early';
+  if (st.y >= JEGI_PERFECT_TOP && st.y <= JEGI_PERFECT_BOT) return 'perfect';
+  if (st.y >= JEGI_GOOD_TOP && st.y <= JEGI_GOOD_BOT) return 'good';
+  if (st.y < JEGI_GOOD_TOP) return 'early';
+  return 'late';
+}
+
+function jegiSpawnParticles(st, x, y, count, color, speed) {
+  const rand = st.rng || Math.random;
+  for (let i = 0; i < count; i++) {
+    const a = rand() * Math.PI * 2;
+    const v = speed * (0.35 + rand() * 0.85);
+    st.particles.push({
+      x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60,
+      t: 0, life: 380 + rand() * 320, color: color, size: 2 + rand() * 2.6
+    });
+  }
+  if (st.particles.length > 80) st.particles.splice(0, st.particles.length - 80);
+}
+
+function jegiMiss(st, why) {
+  if (!st || st.phase !== 'playing') return { result: 'none' };
+  st.phase = 'over';
+  st.combo = 0;
+  st.lastResult = 'miss';
+  st.newBest = jegiSaveBest(st);
+  st.best = jegiReadBest();
+  st.popup = { text: 'OUT!', kind: 'miss', t: 0 };
+  return { result: 'miss', why: why, kicks: st.kicks, bestCombo: st.bestCombo, newBest: st.newBest };
+}
+
+function jegiKick(st) {
+  if (!st || st.phase !== 'playing') return { result: 'none' };
+  const timing = jegiTimingAt(st);
+  const rand = st.rng || Math.random;
+  if (timing === 'perfect') {
+    st.combo++;
+    if (st.combo > st.bestCombo) st.bestCombo = st.combo;
+    st.kicks++; st.perfects++; st.score += 2;
+    st.vy = -jegiPerfectImpulse(st.combo);
+    const drift = jegiDriftFor(st.combo);
+    st.vx = (rand() * 2 - 1) * drift;
+    st.spin = (rand() * 2 - 1) * (3 + Math.min(st.combo, 15) * 0.35);
+    st.popup = { text: 'PERFECT!', kind: 'perfect', t: 0 };
+    st.lastResult = 'perfect';
+    jegiSpawnParticles(st, st.x, st.y - 6, 12, '#F59E0B', 210);
+    return { result: 'perfect', combo: st.combo, kicks: st.kicks, score: st.score };
+  }
+  if (timing === 'good') {
+    st.combo++;
+    if (st.combo > st.bestCombo) st.bestCombo = st.combo;
+    st.kicks++; st.score += 1;
+    st.vy = -jegiGoodImpulse(st.combo);
+    const drift = jegiDriftFor(st.combo);
+    st.vx = (rand() * 2 - 1) * drift;
+    st.spin = (rand() * 2 - 1) * (2 + Math.min(st.combo, 15) * 0.25);
+    st.popup = { text: 'GOOD', kind: 'good', t: 0 };
+    st.lastResult = 'good';
+    jegiSpawnParticles(st, st.x, st.y - 4, 6, '#FFF7ED', 140);
+    return { result: 'good', combo: st.combo, kicks: st.kicks, score: st.score };
+  }
+  if (timing === 'early') {
+    st.wobbles++;
+    st.combo = 0;
+    st.vy = -jegiGoodImpulse(0) * 0.62;
+    st.vx = (rand() * 2 - 1) * 170;
+    st.spin = (rand() * 2 - 1) * 8;
+    st.popup = { text: '흔들!', kind: 'wobble', t: 0 };
+    st.lastResult = 'wobble';
+    return { result: 'wobble', combo: 0, kicks: st.kicks };
+  }
+  return jegiMiss(st, 'late');
+}
+
+function jegiUpdate(st, dt) {
+  if (!st || st.phase !== 'playing') return;
+  const ms = clamp(Number(dt) || 0, 0, 50);
+  const ds = ms / 1000;
+  st.t += ms;
+  st.vy += JEGI_GRAVITY * ds;
+  st.x += st.vx * ds;
+  st.y += st.vy * ds;
+  st.rot += st.spin * ds;
+  if (st.x < JEGI_X_MIN) { st.x = JEGI_X_MIN; st.vx = Math.abs(st.vx) * 0.6; }
+  if (st.x > JEGI_X_MAX) { st.x = JEGI_X_MAX; st.vx = -Math.abs(st.vx) * 0.6; }
+  if (st.popup) { st.popup.t += ms; if (st.popup.t > 720) st.popup = null; }
+  for (let i = st.particles.length - 1; i >= 0; i--) {
+    const p = st.particles[i];
+    p.t += ms;
+    p.x += p.vx * ds;
+    p.y += p.vy * ds;
+    p.vy += 340 * ds;
+    if (p.t > p.life) st.particles.splice(i, 1);
+  }
+  if (st.y > JEGI_MISS_Y && st.vy > 0) jegiMiss(st, 'drop');
+}
+
+/* ---------- 그리기 ---------- */
+function jegiDrawSky(ctx) {
+  const sky = ctx.createLinearGradient(0, 0, 0, JEGI_H);
+  sky.addColorStop(0, '#FDE68A');
+  sky.addColorStop(0.45, '#FDBA74');
+  sky.addColorStop(0.8, '#E98B6B');
+  sky.addColorStop(1, '#B45309');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, JEGI_W, JEGI_H);
+  /* 해 */
+  ctx.fillStyle = 'rgba(255, 251, 235, 0.85)';
+  ctx.beginPath(); ctx.arc(292, 74, 34, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(253, 224, 71, 0.55)';
+  ctx.beginPath(); ctx.arc(292, 74, 48, 0, Math.PI * 2); ctx.fill();
+  /* 구름 */
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.beginPath(); ctx.arc(84, 96, 24, 0, Math.PI * 2); ctx.arc(112, 88, 30, 0, Math.PI * 2); ctx.arc(142, 98, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(232, 150, 18, 0, Math.PI * 2); ctx.arc(252, 144, 22, 0, Math.PI * 2); ctx.arc(272, 152, 16, 0, Math.PI * 2); ctx.fill();
+  /* 산과 담장 실루엣 */
+  ctx.fillStyle = 'rgba(120, 53, 15, 0.30)';
+  ctx.beginPath();
+  ctx.moveTo(0, 330); ctx.lineTo(70, 250); ctx.lineTo(140, 318); ctx.lineTo(210, 238); ctx.lineTo(290, 312); ctx.lineTo(360, 260); ctx.lineTo(360, 420); ctx.lineTo(0, 420); ctx.closePath(); ctx.fill();
+  /* 기와지붕 한옥 */
+  ctx.fillStyle = 'rgba(68, 64, 60, 0.55)';
+  ctx.beginPath(); ctx.moveTo(24, 400); ctx.quadraticCurveTo(70, 368, 120, 400); ctx.lineTo(120, 412); ctx.lineTo(24, 412); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(240, 404); ctx.quadraticCurveTo(288, 374, 336, 404); ctx.lineTo(336, 416); ctx.lineTo(240, 416); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(254, 243, 199, 0.5)';
+  ctx.fillRect(40, 412, 64, 30);
+  ctx.fillRect(256, 416, 64, 28);
+  /* 잔디밭 */
+  const grass = ctx.createLinearGradient(0, 440, 0, JEGI_H);
+  grass.addColorStop(0, '#4D7C0F');
+  grass.addColorStop(1, '#1A2E05');
+  ctx.fillStyle = grass;
+  ctx.beginPath();
+  ctx.moveTo(0, 448);
+  ctx.quadraticCurveTo(180, 436, 360, 448);
+  ctx.lineTo(360, JEGI_H); ctx.lineTo(0, JEGI_H); ctx.closePath();
+  ctx.fill();
+}
+
+function jegiDrawZone(ctx, st) {
+  /* 타이밍 존 */
+  const near = st && st.phase === 'playing' && st.vy > 0 && st.y >= JEGI_GOOD_TOP && st.y <= JEGI_GOOD_BOT;
+  ctx.save();
+  ctx.fillStyle = near ? 'rgba(255, 251, 235, 0.42)' : 'rgba(255, 251, 235, 0.22)';
+  ctx.strokeStyle = near ? 'rgba(255, 251, 235, 0.95)' : 'rgba(255, 251, 235, 0.5)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(52, JEGI_GOOD_TOP, JEGI_W - 104, JEGI_GOOD_BOT - JEGI_GOOD_TOP, 16) : ctx.rect(52, JEGI_GOOD_TOP, JEGI_W - 104, JEGI_GOOD_BOT - JEGI_GOOD_TOP);
+  ctx.fill();
+  ctx.stroke();
+  /* 퍼펙트 존 */
+  const gold = ctx.createLinearGradient(0, JEGI_PERFECT_TOP, 0, JEGI_PERFECT_BOT);
+  gold.addColorStop(0, 'rgba(253, 224, 71, 0.15)');
+  gold.addColorStop(0.5, 'rgba(253, 224, 71, 0.66)');
+  gold.addColorStop(1, 'rgba(253, 224, 71, 0.15)');
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(72, JEGI_PERFECT_TOP, JEGI_W - 144, JEGI_PERFECT_BOT - JEGI_PERFECT_TOP, 10) : ctx.rect(72, JEGI_PERFECT_TOP, JEGI_W - 144, JEGI_PERFECT_BOT - JEGI_PERFECT_TOP);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(254, 240, 138, 0.95)';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(72, JEGI_PERFECT_TOP + (JEGI_PERFECT_BOT - JEGI_PERFECT_TOP) / 2);
+  ctx.lineTo(JEGI_W - 72, JEGI_PERFECT_TOP + (JEGI_PERFECT_BOT - JEGI_PERFECT_TOP) / 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+  ctx.fillStyle = 'rgba(254, 249, 195, 0.9)';
+  ctx.font = '800 11px Pretendard, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('타이밍 존', 58, JEGI_GOOD_TOP - 10);
+}
+
+function jegiDrawFoot(ctx, st) {
+  /* 발/신발 아크 */
+  const fx = 180;
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+  ctx.beginPath(); ctx.ellipse(fx, 474, 66, 12, 0, 0, Math.PI * 2); ctx.fill();
+  /* 다리(바지) */
+  ctx.fillStyle = '#1E293B';
+  ctx.beginPath();
+  ctx.moveTo(fx - 26, JEGI_H); ctx.lineTo(fx - 20, 462); ctx.lineTo(fx + 20, 462); ctx.lineTo(fx + 26, JEGI_H); ctx.closePath(); ctx.fill();
+  /* 신발 */
+  ctx.fillStyle = '#F8FAFC';
+  ctx.beginPath();
+  ctx.moveTo(fx - 44, 466);
+  ctx.quadraticCurveTo(fx - 40, 434, fx, 432);
+  ctx.quadraticCurveTo(fx + 40, 434, fx + 44, 466);
+  ctx.quadraticCurveTo(fx + 30, 476, fx, 476);
+  ctx.quadraticCurveTo(fx - 30, 476, fx - 44, 466);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#DC2626';
+  ctx.beginPath();
+  ctx.moveTo(fx - 40, 460); ctx.quadraticCurveTo(fx, 446, fx + 40, 460); ctx.lineTo(fx + 36, 468); ctx.quadraticCurveTo(fx, 456, fx - 36, 468); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function jegiDrawJegi(ctx, st) {
+  const x = st.x, y = st.y;
+  const speed = Math.sqrt(st.vx * st.vx + st.vy * st.vy);
+  const flutter = st.t / 110;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(st.rot);
+  /* 한지 꼬리 (속도에 따라 흩날림) */
+  const n = 6;
+  for (let i = 0; i < n; i++) {
+    const ang = Math.PI / 2 + (i - (n - 1) / 2) * 0.30 + Math.sin(flutter + i * 1.7) * 0.16;
+    const len = 26 + Math.min(22, speed / 40) + Math.sin(flutter * 1.3 + i) * 3;
+    ctx.strokeStyle = JEGI_TASSEL_COLORS[i % JEGI_TASSEL_COLORS.length];
+    ctx.lineWidth = 3.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ang) * 8, Math.sin(ang) * 8);
+    ctx.quadraticCurveTo(Math.cos(ang) * len * 0.6 + Math.sin(flutter + i) * 5, Math.sin(ang) * len * 0.6, Math.cos(ang) * len, Math.sin(ang) * len);
+    ctx.stroke();
+    /* 한지 조각 */
+    ctx.fillStyle = JEGI_TASSEL_COLORS[(i + 3) % JEGI_TASSEL_COLORS.length];
+    ctx.fillRect(Math.cos(ang) * len - 3, Math.sin(ang) * len - 3, 6, 6);
+  }
+  /* 동전(엽전) */
+  const coin = ctx.createRadialGradient(-5, -6, 2, 0, 0, 17);
+  coin.addColorStop(0, '#FDE68A');
+  coin.addColorStop(0.55, '#F59E0B');
+  coin.addColorStop(1, '#92400E');
+  ctx.fillStyle = coin;
+  ctx.beginPath(); ctx.arc(0, 0, 15.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#78350F';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, 0, 15.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 10.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#FFFBEB';
+  ctx.fillRect(-3.6, -3.6, 7.2, 7.2);
+  ctx.restore();
+}
+
+function jegiDraw(st) {
+  const canvas = document.getElementById('jegi-canvas');
+  if (!canvas) return;
+  const ctx = blocksCtx(canvas);
+  if (!ctx) return;
+  ctx.clearRect(0, 0, JEGI_W, JEGI_H);
+  jegiDrawSky(ctx);
+  jegiDrawZone(ctx, st);
+  jegiDrawFoot(ctx, st);
+  if (st) {
+    /* 파티클 */
+    for (let i = 0; i < st.particles.length; i++) {
+      const p = st.particles[i];
+      ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    /* 제기 그림자 */
+    const sh = clamp(1 - (JEGI_MISS_Y - st.y) / 320, 0.15, 1);
+    ctx.fillStyle = 'rgba(15, 23, 42, ' + (0.22 * sh) + ')';
+    ctx.beginPath(); ctx.ellipse(st.x, JEGI_MISS_Y + 6, 18 * sh + 6, 5 * sh + 2, 0, 0, Math.PI * 2); ctx.fill();
+    if (st.phase !== 'over' || st.y < JEGI_MISS_Y + 20) jegiDrawJegi(ctx, st);
+    /* 판정 팝업 */
+    if (st.popup) {
+      const k = st.popup.t / 720;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - k);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 24px Pretendard, sans-serif';
+      ctx.fillStyle = st.popup.kind === 'perfect' ? '#FDE047' : (st.popup.kind === 'good' ? '#FFFFFF' : (st.popup.kind === 'miss' ? '#FCA5A5' : '#FDBA74'));
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.lineWidth = 4;
+      ctx.strokeText(st.popup.text, st.x, st.y - 44 - k * 34);
+      ctx.fillText(st.popup.text, st.x, st.y - 44 - k * 34);
+      ctx.restore();
+    }
+    /* 콤보 */
+    if (st.phase === 'playing' && st.combo >= 2) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.font = '800 15px Pretendard, sans-serif';
+      ctx.fillStyle = 'rgba(255, 247, 237, 0.92)';
+      ctx.fillText('콤보 x' + st.combo, 66, 36);
+      ctx.restore();
+    }
+  }
+}
+
+/* ---------- 루프 / 뷰 ---------- */
+let jegiGame = null;
+let jegiRafId = null;
+
+function jegiCancelRaf() {
+  if (jegiRafId !== null && jegiRafId !== undefined) {
+    if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(jegiRafId);
+    else clearTimeout(jegiRafId);
+    jegiRafId = null;
+  }
+}
+
+function jegiSyncHud() {
+  const st = jegiGame;
+  if (!st) return;
+  blocksSetText('jegi-kicks', st.kicks);
+  blocksSetText('jegi-combo', 'x' + st.combo);
+  const b = st.best || jegiReadBest();
+  blocksSetText('jegi-best', b.kicks > 0 ? ('최고 ' + b.kicks + '회 · 콤보 x' + b.combo) : '아직 기록 없음');
+}
+
+function jegiOverlayUpdate() {
+  const ov = document.getElementById('jegi-overlay');
+  const st = jegiGame;
+  if (!ov || !st) return;
+  if (st.phase === 'playing') { ov.hidden = true; return; }
+  ov.hidden = false;
+  const kicker = document.getElementById('jegi-ov-kicker');
+  const title = document.getElementById('jegi-ov-title');
+  const score = document.getElementById('jegi-ov-score');
+  const best = document.getElementById('jegi-ov-best');
+  const primary = document.getElementById('jegi-ov-primary');
+  if (st.phase === 'ready') {
+    if (kicker) kicker.textContent = '제기차기';
+    if (title) title.textContent = '제기를 땅에 떨어뜨리지 마세요';
+    if (score) score.textContent = '제기가 노란 타이밍 존에 들어오면 탭!';
+    if (best) best.textContent = 'PERFECT는 높이 튀고 금빛 불꽃 · 콤보가 쌓여요';
+    if (primary) primary.textContent = '시작하기';
+  } else {
+    if (kicker) kicker.textContent = st.newBest ? '최고 기록 갱신!' : '아웃!';
+    if (title) title.textContent = st.kicks >= 20 ? '제기 고수!' : (st.kicks >= 8 ? '제법인걸요!' : '한 번 더!');
+    if (score) score.textContent = '이번 판 ' + st.kicks + '회 · PERFECT ' + st.perfects + '번 · 최고 콤보 x' + st.bestCombo;
+    if (best) best.textContent = '최고 ' + st.best.kicks + '회 · 콤보 x' + st.best.combo;
+    if (primary) primary.textContent = '다시 도전';
+  }
+}
+
+function jegiStartLoop() {
+  jegiCancelRaf();
+  const raf = (typeof requestAnimationFrame === 'function')
+    ? requestAnimationFrame
+    : function (fn) { return setTimeout(function () { fn(Date.now()); }, 16); };
+  let last = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  let first = true;
+  function frame(ts) {
+    jegiRafId = null;
+    if (!jegiGame) return;
+    const now = (typeof ts === 'number') ? ts : Date.now();
+    let dt = first ? 16 : (now - last);
+    first = false;
+    last = now;
+    if (!(dt > 0) || dt > 200) dt = 16;
+    const st = jegiGame;
+    const wasPlaying = st.phase === 'playing';
+    if (st.phase === 'playing') jegiUpdate(st, dt);
+    jegiDraw(st);
+    jegiSyncHud();
+    if (wasPlaying && st.phase !== 'playing') {
+      Sound.fail();
+      jegiOverlayUpdate();
+    }
+    jegiRafId = raf(frame);
+  }
+  jegiRafId = raf(frame);
+}
+
+function jegiStartGame() {
+  jegiGame = jegiNewGame();
+  jegiDraw(jegiGame);
+  jegiSyncHud();
+  jegiOverlayUpdate();
+  jegiStartLoop();
+}
+
+function jegiBeginPlay() {
+  const st = jegiGame;
+  if (!st) return;
+  jegiStart(st);
+  Sound.confirm();
+  jegiOverlayUpdate();
+  jegiSyncHud();
+}
+
+function jegiCloseView() {
+  jegiCancelRaf();
+  jegiGame = null;
+}
+
+function jegiSfx(result) {
+  if (result === 'perfect') {
+    Sound.tone(880, 0.06, 'square', 0.034);
+    Sound.tone(1320, 0.09, 'square', 0.03, 0.055);
+  } else if (result === 'good') {
+    Sound.tone(600, 0.07, 'triangle', 0.04);
+    Sound.tone(780, 0.06, 'triangle', 0.03, 0.05);
+  } else if (result === 'wobble') {
+    Sound.tone(250, 0.11, 'sawtooth', 0.028);
+  }
+}
+
+function jegiHandleTap() {
+  const st = jegiGame;
+  if (!st) return;
+  if (st.phase === 'ready') { jegiBeginPlay(); return; }
+  if (st.phase === 'over') { Sound.tap(); jegiGame = jegiNewGame(); jegiBeginPlay(); return; }
+  const r = jegiKick(st);
+  if (r.result === 'perfect' || r.result === 'good' || r.result === 'wobble') jegiSfx(r.result);
+  if (r.result === 'miss') { Sound.fail(); jegiOverlayUpdate(); }
+  jegiSyncHud();
+}
+
+function bindJegi() {
+  const cv = document.getElementById('jegi-canvas');
+  if (cv) cv.addEventListener('pointerdown', function (ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (currentGame !== 'jegi') return;
+    jegiHandleTap();
+  });
+  const kickBtn = document.getElementById('jegi-kick-btn');
+  if (kickBtn) kickBtn.addEventListener('click', function () {
+    if (currentGame !== 'jegi') return;
+    jegiHandleTap();
+  });
+  const ovp = document.getElementById('jegi-ov-primary');
+  if (ovp) ovp.addEventListener('click', function () {
+    const st = jegiGame;
+    if (!st) return;
+    if (st.phase === 'ready') { Sound.tap(); jegiBeginPlay(); }
+    else { Sound.tap(); jegiGame = jegiNewGame(); jegiBeginPlay(); }
+  });
+  const restart = document.getElementById('jegi-restart');
+  if (restart) restart.addEventListener('click', function () {
+    Sound.tap();
+    jegiGame = jegiNewGame();
+    jegiBeginPlay();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (currentGame !== 'jegi' || !jegiGame) return;
+    const k = ev.key || '';
+    if (k === ' ' || k === 'Spacebar' || k === 'Enter') {
+      if (!ev.repeat) jegiHandleTap();
+      if (ev.preventDefault) ev.preventDefault();
+    }
+  });
+}
+
+function renderJegiView() {
+  if (!jegiGame) jegiStartGame();
+  else { jegiOverlayUpdate(); jegiSyncHud(); }
+}
+
+function renderJegiHome() {
+  const b = jegiReadBest();
+  blocksSetText('home-jegi-best', b.kicks > 0 ? ('최고 ' + b.kicks + '회 · 콤보 x' + b.combo) : '아직 기록 없음');
+}
+
+
+/* =====================================================================
+   마인드랩 — 전통놀이 · 비행기 날리기 (비행기 선택 + 발사 물리 Canvas)
+   4종 오리지널 종이비행기: 표준 화살표(균형) · 롱 글라이더(양력·활공) ·
+     스피드 다트(초속·직선) · 부메랑 윙(상승기류 보너스·부드러운 착지)
+   각도(10~80°)·파워(25~100%)를 정하고 발사 → 바람 · 상승기류 · 골드 링을 타고
+   활공해 착지한 거리(m)를 겨루고, 비행기별 최고 기록을 localStorage에 저장
+   ===================================================================== */
+
+const PLANE_W = 360;
+const PLANE_H = 520;
+const PLANE_GROUND_Y = 430;
+const PLANE_LAUNCH_X = 46;
+const PLANE_LAUNCH_Y = 352;
+const PLANE_PX_PER_M = 12;
+const PLANE_GRAVITY = 360;
+const PLANE_CAM_X = 96;
+
+const PLANE_SPECS = [
+  {
+    id: 'arrow', name: '표준 화살표', tag: '균형형', desc: '어디에 던져도 안정적인 기본기. 각도와 파워대로 곧게 날아요.',
+    color: '#3B82F6', accent: '#93C5FD', dark: '#1D4ED8',
+    speed: 1.0, lift: 1.0, glide: 1.0, stability: 1.0, thermal: 1.0,
+    stats: { speed: 3, lift: 3, stability: 4 }
+  },
+  {
+    id: 'glider', name: '롱 글라이더', tag: '장거리 활공', desc: '높은 양력과 긴 활공으로 멀리까지 미끄러져요.',
+    color: '#10B981', accent: '#A7F3D0', dark: '#047857',
+    speed: 0.92, lift: 1.38, glide: 1.45, stability: 1.05, thermal: 1.0,
+    stats: { speed: 2, lift: 5, stability: 4 }
+  },
+  {
+    id: 'dart', name: '스피드 다트', tag: '직선 돌파', desc: '빠른 초속으로 단숨에 치고 나가지만 활공은 짧아요.',
+    color: '#EF4444', accent: '#FCA5A5', dark: '#B91C1C',
+    speed: 1.3, lift: 0.7, glide: 0.82, stability: 0.85, thermal: 0.9,
+    stats: { speed: 5, lift: 2, stability: 3 }
+  },
+  {
+    id: 'boomerang', name: '부메랑 윙', tag: '상승기류 보너스', desc: '넓은 날개로 상승기류를 타면 크게 솟구치고 착지가 부드러워요.',
+    color: '#8B5CF6', accent: '#DDD6FE', dark: '#6D28D9',
+    speed: 0.96, lift: 1.1, glide: 1.12, stability: 1.2, thermal: 1.7,
+    stats: { speed: 3, lift: 4, stability: 5 }
+  }
+];
+
+function planeById(id) {
+  for (let i = 0; i < PLANE_SPECS.length; i++) if (PLANE_SPECS[i].id === id) return PLANE_SPECS[i];
+  return PLANE_SPECS[0];
+}
+
+function planeReadBest(id) {
+  return Math.max(0, Number(storageGet('ml_plane_best_' + id, 0)) || 0);
+}
+function planeSaveBest(st) {
+  const prev = planeReadBest(st.planeId);
+  const m = Math.floor(st.meters);
+  if (m > prev) {
+    storageSet('ml_plane_best_' + st.planeId, m);
+    return true;
+  }
+  return false;
+}
+
+function planeBuildCourse(rng) {
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  const clouds = [];
+  for (let i = 0; i < 16; i++) clouds.push({ x: 80 + i * 300 + rand() * 160, y: 34 + rand() * 150, s: 0.7 + rand() * 0.8 });
+  const thermals = [
+    { x: 640, w: 120, top: 30, bottom: PLANE_GROUND_Y, strength: 900 },
+    { x: 1500, w: 120, top: 30, bottom: PLANE_GROUND_Y, strength: 900 },
+    { x: 2360, w: 130, top: 30, bottom: PLANE_GROUND_Y, strength: 950 }
+  ];
+  const ringXs = [420, 1020, 1780, 2560, 3300, 4100];
+  const rings = [];
+  for (let i = 0; i < ringXs.length; i++) rings.push({ x: ringXs[i], y: Math.round(80 + rand() * 200), r: 30, got: false });
+  const wind = { base: 22 + rand() * 18, phase: rand() * Math.PI * 2 };
+  return { clouds: clouds, thermals: thermals, rings: rings, wind: wind };
+}
+
+function planeNewGame(planeId, rng) {
+  const spec = planeById(planeId);
+  return {
+    planeId: spec.id, spec: spec,
+    phase: 'aim',           /* aim | flying | landed */
+    angle: 32, power: 0.8,
+    x: 0, y: PLANE_LAUNCH_Y, vx: 0, vy: 0, rot: 0,
+    t: 0, distPx: 0, meters: 0,
+    bounces: 0, ringsGot: 0, thermalHits: 0,
+    trail: [],
+    course: planeBuildCourse(rng || Math.random),
+    best: planeReadBest(spec.id), newBest: false, result: null
+  };
+}
+
+function planeSetAim(st, angle, power) {
+  if (!st) return;
+  st.angle = clamp(Number(angle) || 32, 10, 80);
+  st.power = clamp(Number(power) || 0.8, 0.25, 1);
+}
+
+function planeLaunch(st, angle, power) {
+  if (!st || st.phase !== 'aim') return { ok: false, reason: 'not-aiming' };
+  const spec = st.spec;
+  planeSetAim(st, angle == null ? st.angle : angle, power == null ? st.power : power);
+  const v0 = (230 + 400 * st.power) * spec.speed;
+  const rad = st.angle * Math.PI / 180;
+  st.vx = Math.cos(rad) * v0;
+  st.vy = -Math.sin(rad) * v0;
+  st.x = 0; st.y = PLANE_LAUNCH_Y; st.rot = Math.atan2(st.vy, st.vx);
+  st.t = 0; st.bounces = 0; st.ringsGot = 0; st.thermalHits = 0; st.trail = [];
+  st.distPx = 0; st.meters = 0;
+  st.newBest = false; st.result = null;
+  st.phase = 'flying';
+  return { ok: true, v0: v0, vx: st.vx, vy: st.vy };
+}
+
+function planeWindAt(st, x) {
+  const w = st.course.wind;
+  return w.base * Math.sin(x / 260 + w.phase);
+}
+
+function planeUpdate(st, dtMs) {
+  if (!st || st.phase !== 'flying') return;
+  let remaining = clamp(Number(dtMs) || 0, 0, 50);
+  const spec = st.spec, course = st.course;
+  while (remaining > 0 && st.phase === 'flying') {
+    const dt = Math.min(remaining, 8) / 1000;
+    remaining -= dt * 1000;
+    st.t += dt;
+    st.vy += PLANE_GRAVITY * dt;
+    const lf = Math.max(st.vx, 0) / 520;
+    let lift = spec.lift * 300 * lf * lf;
+    const cap = PLANE_GRAVITY * 0.88;
+    if (lift > cap) lift = cap;
+    st.vy -= lift * dt;
+    st.vx -= st.vx * (0.28 / spec.glide) * dt;
+    st.vx += planeWindAt(st, st.x) * (1.5 - 0.45 * spec.stability) * dt;
+    for (let i = 0; i < course.thermals.length; i++) {
+      const tm = course.thermals[i];
+      if (Math.abs(st.x - tm.x) <= tm.w / 2 && st.y >= tm.top && st.y <= tm.bottom) {
+        st.vy -= tm.strength * spec.thermal * dt;
+        if (st.vy < -420) st.vy = -420;
+        st.vx += 40 * dt;
+        st.thermalHits++;
+      }
+    }
+    for (let j = 0; j < course.rings.length; j++) {
+      const rg = course.rings[j];
+      if (!rg.got && Math.abs(st.x - rg.x) < 20 && Math.abs(st.y - rg.y) < rg.r) {
+        rg.got = true; st.ringsGot++;
+        st.vx += 110; st.vy *= 0.85;
+      }
+    }
+    st.x += st.vx * dt;
+    st.y += st.vy * dt;
+    if (st.y < 14) { st.y = 14; st.vy = Math.abs(st.vy) * 0.25; }
+    if (st.trail.length === 0 || Math.abs(st.x - st.trail[st.trail.length - 1].x) > 26) {
+      st.trail.push({ x: st.x, y: st.y });
+      if (st.trail.length > 46) st.trail.shift();
+    }
+    if (st.y >= PLANE_GROUND_Y) {
+      st.y = PLANE_GROUND_Y;
+      if (st.vy > 120 && st.bounces < 4) {
+        st.vy = -st.vy * 0.25;
+        st.bounces++;
+      } else {
+        st.vy = 0;
+        st.vx *= (1 - 2.6 * dt);
+        if (st.vx < 14) {
+          st.vx = 0;
+          st.distPx = st.x;
+          st.meters = st.x / PLANE_PX_PER_M;
+          st.phase = 'landed';
+          st.newBest = planeSaveBest(st);
+          st.best = planeReadBest(st.planeId);
+          st.result = { meters: Math.floor(st.meters), bounces: st.bounces, rings: st.ringsGot, newBest: st.newBest };
+        }
+      }
+    }
+  }
+  st.rot = Math.atan2(st.vy, Math.max(st.vx, 30));
+  st.distPx = st.x;
+  st.meters = st.x / PLANE_PX_PER_M;
+}
+
+/* 조준 미리보기 궤적 (바람·기류 없이 순수 비행 모양) */
+function planePreviewPath(spec, angle, power, steps) {
+  const v0 = (230 + 400 * power) * spec.speed;
+  const rad = angle * Math.PI / 180;
+  let x = 0, y = PLANE_LAUNCH_Y, vx = Math.cos(rad) * v0, vy = -Math.sin(rad) * v0;
+  const pts = [{ x: x, y: y }];
+  const n = steps || 90;
+  const dt = 0.03;
+  for (let i = 0; i < n; i++) {
+    vy += PLANE_GRAVITY * dt;
+    const lf = Math.max(vx, 0) / 520;
+    let lift = spec.lift * 300 * lf * lf;
+    const cap = PLANE_GRAVITY * 0.88;
+    if (lift > cap) lift = cap;
+    vy -= lift * dt;
+    vx -= vx * (0.28 / spec.glide) * dt;
+    x += vx * dt; y += vy * dt;
+    if (y < 14) y = 14;
+    if (y >= PLANE_GROUND_Y) { pts.push({ x: x, y: PLANE_GROUND_Y }); break; }
+    if (i % 3 === 0) pts.push({ x: x, y: y });
+  }
+  return pts;
+}
+
+/* ---------- 그리기 ---------- */
+function planeDrawPaper(ctx, x, y, rot, spec, scale) {
+  const s = scale || 1;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot || 0);
+  ctx.scale(s, s);
+  /* 아래 날개 */
+  ctx.fillStyle = spec.dark;
+  ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, 10); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fill();
+  /* 위 날개 */
+  ctx.fillStyle = spec.color;
+  ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, -10); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fill();
+  /* 접힌 선 */
+  ctx.strokeStyle = spec.accent;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-4, 0); ctx.stroke();
+  ctx.restore();
+}
+
+function planeDrawCloud(ctx, c, camX) {
+  const x = c.x - camX * 0.35;
+  if (x < -120 || x > PLANE_W + 120) return;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+  ctx.beginPath();
+  ctx.arc(x, c.y, 20 * c.s, 0, Math.PI * 2);
+  ctx.arc(x + 24 * c.s, c.y - 8 * c.s, 26 * c.s, 0, Math.PI * 2);
+  ctx.arc(x + 52 * c.s, c.y, 19 * c.s, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function planeDrawScene(ctx, st) {
+  const camX = st.phase === 'aim' ? 0 : Math.max(0, st.x - PLANE_CAM_X);
+  const course = st.course;
+  /* 하늘 */
+  const sky = ctx.createLinearGradient(0, 0, 0, PLANE_GROUND_Y);
+  sky.addColorStop(0, '#38BDF8');
+  sky.addColorStop(0.55, '#BAE6FD');
+  sky.addColorStop(1, '#FEF3C7');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, PLANE_W, PLANE_H);
+  /* 해 */
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+  ctx.beginPath(); ctx.arc(300 - camX * 0.02, 62, 26, 0, Math.PI * 2); ctx.fill();
+  /* 구름 */
+  for (let i = 0; i < course.clouds.length; i++) planeDrawCloud(ctx, course.clouds[i], camX);
+  /* 먼 산 (패럴랙스) */
+  ctx.fillStyle = 'rgba(74, 222, 128, 0.45)';
+  ctx.beginPath();
+  for (let i = 0; i <= 8; i++) {
+    const wx = i * 420 - (camX * 0.25) % 420 - 420;
+    ctx.moveTo(wx, PLANE_GROUND_Y);
+    ctx.lineTo(wx + 180, 300);
+    ctx.lineTo(wx + 360, PLANE_GROUND_Y);
+  }
+  ctx.fill();
+  /* 상승기류 기둥 */
+  for (let i = 0; i < course.thermals.length; i++) {
+    const tm = course.thermals[i];
+    const sx = tm.x - camX;
+    if (sx < -tm.w / 2 - 30 || sx > PLANE_W + tm.w / 2 + 30) continue;
+    const g = ctx.createLinearGradient(0, tm.top, 0, tm.bottom);
+    g.addColorStop(0, 'rgba(253, 224, 71, 0.05)');
+    g.addColorStop(0.6, 'rgba(253, 224, 71, 0.22)');
+    g.addColorStop(1, 'rgba(253, 224, 71, 0.36)');
+    ctx.fillStyle = g;
+    ctx.fillRect(sx - tm.w / 2, tm.top, tm.w, tm.bottom - tm.top);
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(sx - tm.w / 2, tm.top); ctx.lineTo(sx - tm.w / 2, tm.bottom);
+    ctx.moveTo(sx + tm.w / 2, tm.top); ctx.lineTo(sx + tm.w / 2, tm.bottom); ctx.stroke();
+    ctx.setLineDash([]);
+    /* 위쪽 화살표 */
+    const shift = ((st.t * 90) % 44);
+    ctx.fillStyle = 'rgba(202, 138, 4, 0.75)';
+    for (let k = 0; k < 4; k++) {
+      const ay = tm.bottom - 60 - k * 90 - shift;
+      if (ay < tm.top + 10) continue;
+      ctx.beginPath();
+      ctx.moveTo(sx, ay - 10); ctx.lineTo(sx - 7, ay + 4); ctx.lineTo(sx + 7, ay + 4);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  /* 바람 줄무늬 */
+  const wb = course.wind.base;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 6; i++) {
+    const y = 60 + i * 58;
+    const shift = ((st.t * (40 + wb)) + i * 71) % 460;
+    const sx = 360 - shift;
+    ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + 26, y); ctx.stroke();
+  }
+  /* 골드 링 */
+  for (let j = 0; j < course.rings.length; j++) {
+    const rg = course.rings[j];
+    const sx = rg.x - camX;
+    if (sx < -60 || sx > PLANE_W + 60) continue;
+    ctx.save();
+    ctx.globalAlpha = rg.got ? 0.28 : 1;
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(sx, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#FDE68A';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(sx, rg.y, rg.r - 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+  /* 지면 */
+  const ground = ctx.createLinearGradient(0, PLANE_GROUND_Y, 0, PLANE_H);
+  ground.addColorStop(0, '#84CC16');
+  ground.addColorStop(0.2, '#4D7C0F');
+  ground.addColorStop(1, '#1A2E05');
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, PLANE_GROUND_Y, PLANE_W, PLANE_H - PLANE_GROUND_Y);
+  ctx.fillStyle = 'rgba(255,255,255,0.25)';
+  ctx.fillRect(0, PLANE_GROUND_Y, PLANE_W, 2);
+  /* 거리 표지판 50m마다 */
+  const stepM = 50;
+  const stepPx = stepM * PLANE_PX_PER_M;
+  const first = Math.floor(camX / stepPx);
+  for (let m = first; m <= first + 4; m++) {
+    if (m <= 0) continue;
+    const sx = m * stepPx - camX;
+    if (sx < -30 || sx > PLANE_W + 30) continue;
+    ctx.fillStyle = '#78350F';
+    ctx.fillRect(sx - 2, PLANE_GROUND_Y - 26, 4, 26);
+    ctx.fillStyle = '#FEF3C7';
+    ctx.fillRect(sx - 22, PLANE_GROUND_Y - 40, 44, 16);
+    ctx.fillStyle = '#92400E';
+    ctx.font = '800 11px Pretendard, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText((m * stepM) + 'm', sx, PLANE_GROUND_Y - 32);
+  }
+  /* 발사대 */
+  const lx = PLANE_LAUNCH_X - camX;
+  if (lx > -40 && lx < PLANE_W + 40) {
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(lx - 4, PLANE_LAUNCH_Y - 6, 8, PLANE_GROUND_Y - PLANE_LAUNCH_Y + 6);
+    ctx.fillStyle = '#94A3B8';
+    ctx.fillRect(lx - 12, PLANE_LAUNCH_Y - 8, 24, 5);
+  }
+}
+
+function planeDraw(st) {
+  const canvas = document.getElementById('plane-canvas');
+  if (!canvas) return;
+  const ctx = blocksCtx(canvas);
+  if (!ctx) return;
+  ctx.clearRect(0, 0, PLANE_W, PLANE_H);
+  if (!st) return;
+  planeDrawScene(ctx, st);
+  const camX = st.phase === 'aim' ? 0 : Math.max(0, st.x - PLANE_CAM_X);
+  if (st.phase === 'aim') {
+    /* 조준 궤적 */
+    const pts = planePreviewPath(st.spec, st.angle, st.power, 96);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const px = PLANE_LAUNCH_X + pts[i].x;
+      const py = pts[i].y;
+      if (px > PLANE_W + 20) break;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    /* 발사 각도 화살표 */
+    const rad = st.angle * Math.PI / 180;
+    const len = 24 + st.power * 40;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(PLANE_LAUNCH_X, PLANE_LAUNCH_Y);
+    ctx.lineTo(PLANE_LAUNCH_X + Math.cos(rad) * len, PLANE_LAUNCH_Y - Math.sin(rad) * len);
+    ctx.stroke();
+    ctx.restore();
+    planeDrawPaper(ctx, PLANE_LAUNCH_X + 4, PLANE_LAUNCH_Y - 4, -rad, st.spec, 1.15);
+    return;
+  }
+  /* 비행 궤적 점선 */
+  ctx.save();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+  for (let i = 0; i < st.trail.length; i++) {
+    const tp = st.trail[i];
+    const sx = tp.x - camX;
+    if (sx < -10 || sx > PLANE_W + 10) continue;
+    ctx.beginPath(); ctx.arc(sx, tp.y, 2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  const sx = st.x - camX;
+  /* 상승기류/링 부스트 표시 */
+  planeDrawPaper(ctx, sx, st.y, st.rot, st.spec, 1.15);
+  if (st.phase === 'flying') {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = '800 12px Pretendard, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(Math.floor(st.meters) + 'm', 14, 26);
+    ctx.restore();
+  }
+}
+
+/* ---------- DOM / 뷰 ---------- */
+let planeGame = null;
+let planeRafId = null;
+let planeSelected = 'arrow';
+
+function planeCancelRaf() {
+  if (planeRafId !== null && planeRafId !== undefined) {
+    if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(planeRafId);
+    else clearTimeout(planeRafId);
+    planeRafId = null;
+  }
+}
+
+function planeStatBar(label, val) {
+  let seg = '';
+  for (let i = 1; i <= 5; i++) seg += '<i class="pseg' + (i <= val ? ' on' : '') + '"></i>';
+  return '<span class="pstat"><span class="pstat-label">' + label + '</span><span class="pstat-bar" aria-hidden="true">' + seg + '</span></span>';
+}
+
+function planeMiniSvg(spec) {
+  return '<svg class="plane-mini" viewBox="0 0 64 40" aria-hidden="true">' +
+    '<polygon points="58,20 10,4 22,20" fill="' + spec.color + '"/>' +
+    '<polygon points="58,20 10,36 22,20" fill="' + spec.dark + '"/>' +
+    '<line x1="58" y1="20" x2="22" y2="20" stroke="' + spec.accent + '" stroke-width="2" stroke-linecap="round"/>' +
+    '</svg>';
+}
+
+function planeCardsHtml(selectedId) {
+  let h = '';
+  for (let i = 0; i < PLANE_SPECS.length; i++) {
+    const sp = PLANE_SPECS[i];
+    const on = sp.id === selectedId;
+    const best = planeReadBest(sp.id);
+    h += '<button class="plane-card' + (on ? ' selected' : '') + '" type="button" data-plane-id="' + sp.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="plane-card-top">' + planeMiniSvg(sp) + '<span class="plane-card-name">' + esc(sp.name) + '</span><span class="plane-card-best">' + (best > 0 ? best + 'm' : '—') + '</span></span>' +
+      '<span class="plane-card-tag">' + esc(sp.tag) + '</span>' +
+      '<span class="plane-card-desc">' + esc(sp.desc) + '</span>' +
+      '<span class="plane-card-stats">' + planeStatBar('속도', sp.stats.speed) + planeStatBar('양력', sp.stats.lift) + planeStatBar('안정', sp.stats.stability) + '</span>' +
+      '</button>';
+  }
+  return h;
+}
+
+function planeSync() {
+  const st = planeGame;
+  if (!st) return;
+  const cards = document.getElementById('plane-cards');
+  if (cards) {
+    cards.innerHTML = planeCardsHtml(st.planeId);
+    const cbtns = cards.querySelectorAll('[data-plane-id]');
+    for (let i = 0; i < cbtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          if (planeGame && planeGame.phase !== 'aim') return;
+          Sound.tap();
+          planeStartAim(btn.getAttribute('data-plane-id'));
+        });
+      })(cbtns[i]);
+    }
+  }
+  const aim = document.getElementById('plane-aim');
+  if (aim) aim.hidden = st.phase !== 'aim';
+  blocksSetText('plane-dist', Math.floor(st.meters) + 'm');
+  blocksSetText('plane-best', st.spec.name + ' 최고 ' + (st.best > 0 ? st.best + 'm' : '—'));
+  const windVal = planeWindAt(st, st.x);
+  blocksSetText('plane-wind', (windVal >= 0 ? '▶ ' : '◀ ') + Math.abs(Math.round(windVal * 1.4)) + ' 바람');
+  blocksSetText('plane-angle-val', Math.round(st.angle) + '°');
+  blocksSetText('plane-power-val', Math.round(st.power * 100) + '%');
+  const angEl = document.getElementById('plane-angle');
+  if (angEl && Number(angEl.value) !== Math.round(st.angle)) angEl.value = String(Math.round(st.angle));
+  const powEl = document.getElementById('plane-power');
+  if (powEl && Number(powEl.value) !== Math.round(st.power * 100)) powEl.value = String(Math.round(st.power * 100));
+  blocksSetText('plane-status', st.phase === 'aim' ? (st.spec.name + ' — 각도와 파워를 정하고 발사하세요')
+    : (st.phase === 'flying' ? '날아가는 중…' : '착지! ' + Math.floor(st.meters) + 'm'));
+  const ov = document.getElementById('plane-overlay');
+  if (ov) {
+    if (st.phase !== 'landed') ov.hidden = true;
+    else {
+      ov.hidden = false;
+      blocksSetText('plane-ov-kicker', st.newBest ? '최고 기록 갱신!' : '착지!');
+      blocksSetText('plane-ov-title', st.spec.name + ' · ' + Math.floor(st.meters) + 'm');
+      blocksSetText('plane-ov-score', '골드 링 ' + st.ringsGot + '개 · 바운스 ' + st.bounces + '번 · 상승기류 ' + st.thermalHits + '틱');
+      blocksSetText('plane-ov-best', '이 비행기 최고 ' + st.best + 'm');
+    }
+  }
+}
+
+function planeStartLoop() {
+  planeCancelRaf();
+  const raf = (typeof requestAnimationFrame === 'function')
+    ? requestAnimationFrame
+    : function (fn) { return setTimeout(function () { fn(Date.now()); }, 16); };
+  let last = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  let first = true;
+  function frame(ts) {
+    planeRafId = null;
+    if (!planeGame) return;
+    const now = (typeof ts === 'number') ? ts : Date.now();
+    let dt = first ? 16 : (now - last);
+    first = false;
+    last = now;
+    if (!(dt > 0) || dt > 200) dt = 16;
+    const st = planeGame;
+    const wasFlying = st.phase === 'flying';
+    if (st.phase === 'flying') planeUpdate(st, dt);
+    planeDraw(st);
+    planeSync();
+    if (wasFlying && st.phase === 'landed') Sound.win();
+    planeRafId = raf(frame);
+  }
+  planeRafId = raf(frame);
+}
+
+function planeStartAim(planeId) {
+  planeSelected = planeById(planeId).id;
+  planeGame = planeNewGame(planeSelected, Math.random);
+  planeSync();
+  planeDraw(planeGame);
+  if (!planeRafId) planeStartLoop();
+}
+
+function planeCloseView() {
+  planeCancelRaf();
+  planeGame = null;
+}
+
+function planeHandleLaunch() {
+  const st = planeGame;
+  if (!st || st.phase !== 'aim') return;
+  const angEl = document.getElementById('plane-angle');
+  const powEl = document.getElementById('plane-power');
+  const angle = angEl ? Number(angEl.value) : st.angle;
+  const power = powEl ? Number(powEl.value) / 100 : st.power;
+  planeLaunch(st, angle, power);
+  Sound.tone(420, 0.09, 'triangle', 0.04);
+  Sound.tone(660, 0.12, 'triangle', 0.03, 0.08);
+  planeSync();
+}
+
+function bindPlane() {
+  const angEl = document.getElementById('plane-angle');
+  if (angEl) angEl.addEventListener('input', function () {
+    if (!planeGame || planeGame.phase !== 'aim') return;
+    planeSetAim(planeGame, Number(angEl.value), planeGame.power);
+    planeSync();
+  });
+  const powEl = document.getElementById('plane-power');
+  if (powEl) powEl.addEventListener('input', function () {
+    if (!planeGame || planeGame.phase !== 'aim') return;
+    planeSetAim(planeGame, planeGame.angle, Number(powEl.value) / 100);
+    planeSync();
+  });
+  const launch = document.getElementById('plane-launch');
+  if (launch) launch.addEventListener('click', function () { planeHandleLaunch(); });
+  const restart = document.getElementById('plane-restart');
+  if (restart) restart.addEventListener('click', function () {
+    Sound.tap();
+    planeStartAim(planeGame ? planeGame.planeId : planeSelected);
+  });
+  const ovp = document.getElementById('plane-ov-primary');
+  if (ovp) ovp.addEventListener('click', function () {
+    Sound.tap();
+    const prev = planeGame ? planeGame.planeId : planeSelected;
+    planeStartAim(prev);
+  });
+  const ovc = document.getElementById('plane-ov-change');
+  if (ovc) ovc.addEventListener('click', function () {
+    Sound.tap();
+    const prev = planeGame ? planeGame.planeId : planeSelected;
+    planeStartAim(prev);
+    const cards = document.getElementById('plane-cards');
+    if (cards && cards.scrollIntoView) { try { cards.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  });
+}
+
+function renderPlaneView() {
+  if (!planeGame) planeStartAim(planeSelected);
+  else { planeSync(); planeDraw(planeGame); if (!planeRafId) planeStartLoop(); }
+}
+
+function renderPlaneHome() {
+  let bestAll = 0, bestName = '';
+  for (let i = 0; i < PLANE_SPECS.length; i++) {
+    const b = planeReadBest(PLANE_SPECS[i].id);
+    if (b > bestAll) { bestAll = b; bestName = PLANE_SPECS[i].name; }
+  }
+  blocksSetText('home-plane-best', bestAll > 0 ? ('최고 ' + bestAll + 'm · ' + bestName) : '아직 기록 없음');
+}
+
+
+/* =====================================================================
    마인드랩 — 부트
    ===================================================================== */
 function boot() {
@@ -12711,6 +16337,11 @@ function boot() {
   bindFigures();
   bindChosung();
   bindLadder();
+  bindMemory();
+  bindHwatu();
+  bindYut();
+  bindJegi();
+  bindPlane();
   renderHome();
   switchView('home');
 }
