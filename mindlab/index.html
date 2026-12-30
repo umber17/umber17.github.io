@@ -14755,7 +14755,7 @@ function yutMove(st, teamId, pieceIndex, steps, route) {
     st.lastMove = res;
     res.bonus = !!(extra || land.captured.length > 0) && !yutAllDone(team);
     const bits = [];
-    bits.push(piece.id + ' 빽도 → ' + back.node + '칸');
+    bits.push((pieceIndex + 1) + '번 말 빽도 → ' + back.node + '번 칸');
     if (land.captured.length) bits.push('상대 말 ' + land.captured.length + '개 잡음!');
     if (res.bonus) bits.push('한 번 더');
     yutPushLog(st, team.name + ' ' + bits.join(' · '));
@@ -14781,7 +14781,7 @@ function yutMove(st, teamId, pieceIndex, steps, route) {
   st.lastMove = res;
   res.bonus = !!(extra || land.captured.length > 0) && !yutAllDone(team);
   const bits = [];
-  bits.push(piece.id + ' ' + steps + '칸' + (r === 'diag' ? ' (지름길)' : '') + (calc.done ? ' → 완주!' : ' → ' + res.to));
+  bits.push((pieceIndex + 1) + '번 말 ' + steps + '칸' + (r === 'diag' ? ' (지름길)' : '') + (calc.done ? ' → 완주!' : ' → ' + res.to));
   if (land.captured.length) bits.push('상대 말 ' + land.captured.length + '개 잡음!');
   if (land.stacked) bits.push('업기');
   if (res.bonus) bits.push('한 번 더');
@@ -15203,13 +15203,13 @@ function renderYutHome() {
 
 const JEGI_W = 360;
 const JEGI_H = 520;
-const JEGI_GRAVITY = 1400;
+const JEGI_GRAVITY = 1100;
 const JEGI_KICK_Y = 392;
 const JEGI_MISS_Y = 452;
-const JEGI_PERFECT_TOP = 378;
-const JEGI_PERFECT_BOT = 406;
-const JEGI_GOOD_TOP = 352;
-const JEGI_GOOD_BOT = 430;
+const JEGI_PERFECT_TOP = 370;
+const JEGI_PERFECT_BOT = 416;
+const JEGI_GOOD_TOP = 336;
+const JEGI_GOOD_BOT = 432;
 const JEGI_X_MIN = 54;
 const JEGI_X_MAX = 306;
 const JEGI_TASSEL_COLORS = ['#DC2626', '#F59E0B', '#16A34A', '#2563EB', '#DB2777', '#7C3AED'];
@@ -15231,8 +15231,8 @@ function jegiSaveBest(st) {
   return false;
 }
 
-function jegiGoodImpulse(combo) { return Math.min(890, 720 + Math.min(combo, 20) * 7); }
-function jegiPerfectImpulse(combo) { return Math.min(1040, 860 + Math.min(combo, 20) * 9); }
+function jegiGoodImpulse(combo) { return Math.min(780, 560 + Math.min(combo, 20) * 8); }
+function jegiPerfectImpulse(combo) { return Math.min(860, 680 + Math.min(combo, 20) * 10); }
 function jegiDriftFor(combo) { return Math.min(125, 16 + Math.max(0, combo) * 5.5); }
 
 function jegiNewGame(rng) {
@@ -16139,6 +16139,7 @@ function planeDraw(st) {
 let planeGame = null;
 let planeRafId = null;
 let planeSelected = 'arrow';
+let planeCardsSig = null;
 
 function planeCancelRaf() {
   if (planeRafId !== null && planeRafId !== undefined) {
@@ -16183,16 +16184,20 @@ function planeSync() {
   if (!st) return;
   const cards = document.getElementById('plane-cards');
   if (cards) {
-    cards.innerHTML = planeCardsHtml(st.planeId);
-    const cbtns = cards.querySelectorAll('[data-plane-id]');
-    for (let i = 0; i < cbtns.length; i++) {
-      (function (btn) {
-        btn.addEventListener('click', function () {
-          if (planeGame && planeGame.phase !== 'aim') return;
-          Sound.tap();
-          planeStartAim(btn.getAttribute('data-plane-id'));
-        });
-      })(cbtns[i]);
+    const sig = st.planeId + ':' + (st.best > 0 ? st.best : 0);
+    if (planeCardsSig !== sig) {
+      planeCardsSig = sig;
+      cards.innerHTML = planeCardsHtml(st.planeId);
+      const cbtns = cards.querySelectorAll('[data-plane-id]');
+      for (let i = 0; i < cbtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            if (planeGame && planeGame.phase !== 'aim') return;
+            Sound.tap();
+            planeStartAim(btn.getAttribute('data-plane-id'));
+          });
+        })(cbtns[i]);
+      }
     }
   }
   const aim = document.getElementById('plane-aim');
