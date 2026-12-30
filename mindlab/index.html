@@ -1853,16 +1853,123 @@ details > summary::-webkit-details-marker { color: var(--accent); }
 .yut-board-svg { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); }
 .yut-piece circle { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
 .yut-roll-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.yut-sticks { display: inline-flex; gap: 5px; align-items: center; }
-.yut-stick {
-  display: inline-block; width: 13px; height: 34px; border-radius: 7px;
-  background: linear-gradient(180deg, #F5E6C8, #D6B98C); border: 1px solid #A16207;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .3);
-  transition: transform .2s ease, background .2s ease;
+/* ---------- 윷 던지기 3D 무대 (멍석) ---------- */
+.yut-stage {
+  position: relative;
+  width: 100%; max-width: 430px; margin: 0 auto;
+  height: 148px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, rgba(120, 72, 18, .14) 0 5px, rgba(255, 255, 255, 0) 5px 10px),
+    repeating-linear-gradient(-45deg, rgba(120, 72, 18, .12) 0 5px, rgba(255, 255, 255, 0) 5px 10px),
+    radial-gradient(120% 95% at 50% 22%, #F7E9C3 0%, #EAD39D 48%, #D5B576 82%, #BF9857 100%);
+  border: 2px solid #BF9552;
+  box-shadow: inset 0 2px 12px rgba(90, 55, 10, .28), inset 0 -3px 8px rgba(255, 245, 210, .28), 0 6px 16px rgba(0, 0, 0, .22);
 }
-.yut-stick.round { background: linear-gradient(180deg, #92400E, #78350F); border-color: #451A03; }
-.yut-stick.marked::after { content: ""; display: block; width: 100%; height: 5px; margin-top: 13px; background: #DC2626; border-radius: 2px; }
-.yut-stick.round.marked::after { background: #FCA5A5; }
+.yut-stage::before {
+  content: "";
+  position: absolute; inset: 5px;
+  border-radius: 13px;
+  border: 1.5px dashed rgba(122, 74, 20, .38);
+  pointer-events: none;
+}
+.yut-sticks {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: 6px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+  perspective: 820px;
+  perspective-origin: 50% 34%;
+}
+.yut-slot {
+  position: relative;
+  width: 72px; height: 44px;
+  flex: 0 0 auto;
+  transform-style: preserve-3d;
+}
+.yut-shadow {
+  position: absolute; left: 50%; top: 50%;
+  width: 64px; height: 16px; margin-left: -32px; margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(58, 32, 6, .55) 0%, rgba(58, 32, 6, .3) 45%, rgba(58, 32, 6, 0) 72%);
+  filter: blur(1.5px);
+  opacity: .52;
+  will-change: transform, opacity;
+}
+.yut-stick {
+  position: absolute; left: 50%; top: 50%;
+  width: 66px; height: 13px;
+  margin-left: -33px; margin-top: -6.5px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.yut-stick .ys-face { position: absolute; left: 50%; top: 50%; box-sizing: border-box; transform-style: preserve-3d; }
+/* 앞면 = 평평한 배 (밝은 나무 · 빽도 막대엔 붉은 X) */
+.yut-stick .ys-top {
+  width: 66px; height: 13px;
+  transform: translate(-50%, -50%) translateZ(4.5px);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(161, 98, 7, .10) 0 1px, rgba(255, 255, 255, 0) 1px 9px),
+    linear-gradient(180deg, #FFF8E6 0%, #F5E3BD 42%, #E6C993 100%);
+  border: 1px solid #B98432;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 1px rgba(120, 72, 18, .28);
+  overflow: hidden;
+}
+.yut-stick .ys-x { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 뒷면 = 둥근 나무 등 (어두운 결 + 원통 하이라이트) */
+.yut-stick .ys-bottom {
+  width: 66px; height: 13px;
+  transform: translate(-50%, -50%) rotateY(180deg) translateZ(4.5px);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #5A3210 0%, #8A4F1C 18%, #C08036 42%, #9A5B21 64%, #6B3B12 86%, #472809 100%);
+  border: 1px solid #452608;
+  overflow: hidden;
+}
+.yut-stick .ys-bottom::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(40, 18, 4, .30) 0 1px, rgba(0, 0, 0, 0) 1px 9px),
+    repeating-linear-gradient(178deg, rgba(255, 220, 160, .12) 0 1px, rgba(0, 0, 0, 0) 1px 4px);
+}
+.yut-stick .ys-band {
+  position: absolute; top: 0; left: 9px; width: 5px; height: 100%;
+  background: linear-gradient(90deg, #7F1D1D, #EF4444 45%, #991B1B);
+  box-shadow: 0 0 0 1px rgba(60, 10, 10, .45);
+}
+/* 두께 옆면 4개 (얇은 나무 측면) */
+.yut-stick .ys-edge {
+  background: linear-gradient(180deg, #D2A260 0%, #9A6228 55%, #74461A 100%);
+  border: 1px solid rgba(69, 38, 8, .75);
+}
+.yut-stick .ys-edge-t { width: 66px; height: 9px; transform: translate(-50%, -50%) rotateX(90deg) translateZ(6.5px); }
+.yut-stick .ys-edge-b { width: 66px; height: 9px; transform: translate(-50%, -50%) rotateX(-90deg) translateZ(6.5px); }
+.yut-stick .ys-edge-r { width: 9px; height: 13px; transform: translate(-50%, -50%) rotateY(90deg) translateZ(33px); border-radius: 4px; }
+.yut-stick .ys-edge-l { width: 9px; height: 13px; transform: translate(-50%, -50%) rotateY(-90deg) translateZ(33px); border-radius: 4px; }
+/* 결과 배지 */
+.yut-result-badge {
+  position: absolute; top: 8px; left: 50%; z-index: 3;
+  transform: translateX(-50%) scale(.5);
+  opacity: 0; pointer-events: none;
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 2px 12px 3px; border-radius: 999px;
+  background: linear-gradient(180deg, #FFF9EA, #F3DCA8);
+  border: 1.5px solid #B98432;
+  box-shadow: 0 4px 10px rgba(58, 32, 6, .3);
+  white-space: nowrap;
+}
+.yut-result-badge.show { animation: yutBadgePop .52s cubic-bezier(.18, 1.55, .42, 1) both; }
+.yut-result-badge.back { background: linear-gradient(180deg, #FFF1F1, #F6C9C9); border-color: #B91C1C; }
+.yut-badge-name { font-family: var(--font-display), Pretendard, sans-serif; font-size: 19px; font-weight: 800; color: #9F1239; line-height: 1.15; }
+.yut-result-badge.back .yut-badge-name { color: #B91C1C; }
+.yut-badge-sub { font-size: 11.5px; font-weight: 800; color: #7C4A12; }
+@keyframes yutBadgePop {
+  0% { opacity: 0; transform: translateX(-50%) scale(.4) rotate(-8deg); }
+  55% { opacity: 1; transform: translateX(-50%) scale(1.16) rotate(3deg); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+}
 .yut-result { font-size: 13px; font-weight: 800; color: var(--text); min-width: 110px; text-align: center; }
 .yut-throw-btn { min-height: 48px; padding: 8px 18px; }
 .yut-pieces { display: flex; flex-direction: column; gap: 6px; align-items: center; min-height: 8px; }
@@ -2965,8 +3072,11 @@ details > summary::-webkit-details-marker { color: var(--accent); }
       <div class="yut-teams" id="yut-teams"></div>
       <p class="yut-status" id="yut-status">윷을 던져 보세요!</p>
       <div class="yut-board" id="yut-board"></div>
-      <div class="yut-roll-row">
+      <div class="yut-stage" id="yut-stage">
+        <div class="yut-result-badge" id="yut-result-badge" aria-live="polite"></div>
         <div class="yut-sticks" id="yut-sticks" aria-hidden="true"></div>
+      </div>
+      <div class="yut-roll-row">
         <div class="yut-result" id="yut-result">윷가락 4개를 던져요</div>
         <button class="btn btn-primary yut-throw-btn" type="button" id="yut-throw-btn">윷 던지기</button>
       </div>
@@ -2984,7 +3094,7 @@ details > summary::-webkit-details-marker { color: var(--accent); }
           <button class="btn btn-primary btn-small" type="button" id="yut-ov-primary">한 판 더</button>
         </div>
       </div>
-      <p class="arcade-hint">윷/모 또는 상대 말을 잡으면 한 번 더! 모서리에 서면 바깥길↔지름길을 골라요 · 빽도는 출발점 말만 있으면 차례가 넘어가요</p>
+      <p class="arcade-hint">윷/모 또는 상대 말을 잡으면 한 번 더! 모서리에 서면 바깥길↔지름길을 골라요 (지름길로 나온 모서리는 바깥길로) · 빽도는 출발점 말만 있으면 차례가 넘어가요</p>
     </div>
   </section>
 
@@ -14423,13 +14533,19 @@ const YUT_NODE_COUNT = 29;
 const YUT_OUTER_COUNT = 20;
 const YUT_CENTER = 20;
 const YUT_CORNERS = [0, 5, 10, 15];
+/* 지름길은 완주 방향으로만 놓인다.
+   - 5 → 15 (A) : 15칸 남음 → 11칸 남음 (앞으로)
+   - 0 → 10 (B) : 20칸 남음 → 16칸 남음 (앞으로)
+   - 10 → 0 (D) : 10칸 남음 → 6칸에 완주 (앞으로)
+   15에서 5로 가는 대각선(C)은 완주까지 5칸이던 말을 15칸 뒤로 보내는
+   역주행이라 제거했다. 또한 지름길로 나온 모서리에서는 같은 지름길로
+   되돌아 들어갈 수 없다(piece.noDiag). */
 const YUT_CHAINS = {
   A: [5, 21, 22, 20, 23, 24, 15],
   B: [0, 25, 26, 20, 27, 28, 10],
-  C: [15, 24, 23, 20, 22, 21, 5],
   D: [10, 28, 27, 20, 26, 25, 0]
 };
-const YUT_CORNER_CHAIN = { 0: 'B', 5: 'A', 10: 'D', 15: 'C' };
+const YUT_CORNER_CHAIN = { 0: 'B', 5: 'A', 10: 'D' };
 const YUT_TEAM_COLORS = ['#3B82F6', '#F43F5E', '#10B981', '#F59E0B'];
 
 const YUT_NODE_XY = (function () {
@@ -14499,19 +14615,24 @@ function yutStepForward(node, chain) {
 function yutComputeMove(piece, steps, route) {
   let node = piece.node;
   let chain = piece.chain;
-  if (!chain && route === 'diag') {
+  let noDiag = !!piece.noDiag;
+  if (!chain && route === 'diag' && !piece.noDiag) {
     const c = yutChainFromCorner(node);
     if (c) chain = c;
   }
   const path = [];
   let done = false;
   for (let s = 0; s < steps; s++) {
+    const prevChain = chain;
     const r = yutStepForward(node, chain);
     node = r.node; chain = r.chain;
-    if (r.done) { done = true; path.push({ node: 0, chain: null, done: true }); break; }
+    if (r.done) { done = true; noDiag = false; path.push({ node: 0, chain: null, done: true }); break; }
+    if (chain) noDiag = false;                      // 지름길 위에서는 의미 없음
+    else if (prevChain) noDiag = true;              // 지름길을 빠져나온 모서리 → 재진입 금지
+    else noDiag = false;                            // 바깥길을 한 칸 나아가면 초기화
     path.push({ node: node, chain: chain, done: false });
   }
-  return { path: path, node: node, chain: chain, done: done };
+  return { path: path, node: node, chain: chain, done: done, noDiag: done ? false : noDiag };
 }
 
 function yutComputeBack(piece) {
@@ -14520,13 +14641,13 @@ function yutComputeBack(piece) {
     const seq = YUT_CHAINS[piece.chain];
     const i = seq.indexOf(piece.node);
     if (i > 0) {
-      return { blocked: false, node: seq[i - 1], chain: (i - 1 === 0) ? null : piece.chain };
+      return { blocked: false, node: seq[i - 1], chain: (i - 1 === 0) ? null : piece.chain, noDiag: false };
     }
   }
   if (piece.node === 0) return { blocked: true };
   if (piece.node >= 0 && piece.node < YUT_OUTER_COUNT) {
     const prev = (piece.node - 1 + YUT_OUTER_COUNT) % YUT_OUTER_COUNT;
-    return { blocked: false, node: prev, chain: null };
+    return { blocked: false, node: prev, chain: null, noDiag: false };
   }
   return { blocked: true };
 }
@@ -14534,8 +14655,25 @@ function yutComputeBack(piece) {
 function yutRouteOptions(piece) {
   if (!piece || piece.done) return [];
   if (piece.chain) return ['outer'];
-  if (yutChainFromCorner(piece.node)) return ['outer', 'diag'];
+  if (!piece.noDiag && yutChainFromCorner(piece.node)) return ['outer', 'diag'];
   return ['outer'];
+}
+
+/* 완주까지 남은 바깥길 칸 수 (양의 이동은 항상 이 값을 줄여야 한다; 완주 = 0).
+   지름길에 올라가면 같은 1칸으로 더 많이 줄어든다. */
+function yutRemainingSteps(piece) {
+  if (!piece) return 0;
+  if (piece.done) return 0;
+  if (piece.chain && YUT_CHAINS[piece.chain]) {
+    const seq = YUT_CHAINS[piece.chain];
+    const i = seq.indexOf(piece.node);
+    if (i >= 0) {
+      const exit = seq[seq.length - 1];
+      return (seq.length - 1 - i) + (exit === 0 ? 0 : YUT_OUTER_COUNT - exit);
+    }
+  }
+  if (piece.node >= 1 && piece.node < YUT_OUTER_COUNT) return YUT_OUTER_COUNT - piece.node;
+  return YUT_OUTER_COUNT;
 }
 
 function yutGroupOf(st, teamId, pieceIndex) {
@@ -14626,15 +14764,15 @@ function yutEvaluateMove(st, teamId, pieceIndex, steps, route) {
   return s;
 }
 
-function yutApplyLanding(st, team, movingPieces, landNode, landChain, landDone) {
+function yutApplyLanding(st, team, movingPieces, landNode, landChain, landDone, landNoDiag) {
   if (landDone) {
     for (let i = 0; i < movingPieces.length; i++) {
-      movingPieces[i].done = true; movingPieces[i].node = 0; movingPieces[i].chain = null;
+      movingPieces[i].done = true; movingPieces[i].node = 0; movingPieces[i].chain = null; movingPieces[i].noDiag = false;
     }
     return { captured: [], finished: true, stacked: false };
   }
   for (let i = 0; i < movingPieces.length; i++) {
-    movingPieces[i].node = landNode; movingPieces[i].chain = landChain;
+    movingPieces[i].node = landNode; movingPieces[i].chain = landChain; movingPieces[i].noDiag = !!landNoDiag;
   }
   const captured = [];
   if (landNode !== 0) {
@@ -14644,7 +14782,7 @@ function yutApplyLanding(st, team, movingPieces, landNode, landChain, landDone) 
       for (let i = 0; i < other.pieces.length; i++) {
         const op = other.pieces[i];
         if (!op.done && op.node === landNode) {
-          op.node = 0; op.chain = null; op.done = false;
+          op.node = 0; op.chain = null; op.done = false; op.noDiag = false;
           captured.push(op);
         }
       }
@@ -14655,7 +14793,7 @@ function yutApplyLanding(st, team, movingPieces, landNode, landChain, landDone) 
     for (let j = 0; j < team.pieces.length; j++) {
       const mp = team.pieces[j];
       if (mp.done || movingPieces.indexOf(mp) >= 0) continue;
-      if (mp.node === landNode) { mp.chain = landChain; stacked = true; }
+      if (mp.node === landNode) { mp.chain = landChain; mp.noDiag = !!landNoDiag; stacked = true; }
     }
   }
   return { captured: captured, finished: false, stacked: stacked };
@@ -14690,7 +14828,7 @@ function yutNewGame(opts) {
     const name = mode === 'solo' ? (i === 0 ? '나' : 'AI') : ((i + 1) + '팀');
     const pieces = [];
     for (let p = 0; p < piecesPer; p++) {
-      pieces.push({ id: 't' + i + 'p' + p, team: i, index: p, node: 0, chain: null, done: false });
+      pieces.push({ id: 't' + i + 'p' + p, team: i, index: p, node: 0, chain: null, noDiag: false, done: false });
     }
     teams.push({ id: i, name: name, isAI: isAI, color: YUT_TEAM_COLORS[i], pieces: pieces });
   }
@@ -14745,7 +14883,7 @@ function yutMove(st, teamId, pieceIndex, steps, route) {
     const back = yutComputeBack(piece);
     if (back.blocked) return { ok: false, reason: 'back-blocked' };
     const from = piece.node;
-    const land = yutApplyLanding(st, team, group, back.node, back.chain, false);
+    const land = yutApplyLanding(st, team, group, back.node, back.chain, false, false);
     st.moveSeq++;
     const res = {
       ok: true, team: teamId, pieceIndex: pieceIndex, moved: group.length, steps: -1,
@@ -14770,11 +14908,11 @@ function yutMove(st, teamId, pieceIndex, steps, route) {
   if (opts.indexOf(r) < 0) return { ok: false, reason: 'bad-route' };
   const from = piece.node;
   const calc = yutComputeMove(piece, steps, r);
-  const land = yutApplyLanding(st, team, group, calc.node, calc.chain, calc.done);
+  const land = yutApplyLanding(st, team, group, calc.node, calc.chain, calc.done, calc.noDiag);
   st.moveSeq++;
   const res = {
     ok: true, team: teamId, pieceIndex: pieceIndex, moved: group.length, steps: steps,
-    from: from, to: calc.done ? 0 : calc.node, chain: calc.chain, done: calc.done,
+    from: from, to: calc.done ? 0 : calc.node, chain: calc.chain, noDiag: calc.noDiag, done: calc.done,
     route: r, path: calc.path, captured: land.captured, stacked: !!land.stacked,
     won: false, bonus: false
   };
@@ -14812,22 +14950,13 @@ function yutThrow(st, rng) {
   return { ok: true, outcome: outcome, sticks: sticks, autoPassed: false };
 }
 
-/* AI 한 차례: 던지고 → 가장 좋은 수로 이동 */
-function yutAiTurn(st, rng) {
-  if (!st || st.phase !== 'idle' || st.result) return null;
+/* AI 한 수 고르기 (던지기와 분리) */
+function yutAiPickMove(st, steps, rng) {
   const team = st.teams[st.turnTeam];
-  if (!team || !team.isAI) return null;
+  if (!team) return null;
   const rand = (typeof rng === 'function') ? rng : Math.random;
-  const tr = yutThrow(st, rand);
-  if (!tr.ok) return null;
-  if (tr.autoPassed) return { throw: tr, move: null };
-  const steps = tr.outcome.steps;
   const cands = yutMovableIndexes(st, st.turnTeam, steps);
-  if (!cands.length) {
-    st.phase = 'idle'; st.lastThrow = null;
-    st.turnTeam = (st.turnTeam + 1) % st.teams.length;
-    return { throw: tr, move: null };
-  }
+  if (!cands.length) return null;
   let best = null, bestScore = -1e9;
   for (let c = 0; c < cands.length; c++) {
     const idx = cands[c];
@@ -14838,7 +14967,25 @@ function yutAiTurn(st, rng) {
       if (sc > bestScore) { bestScore = sc; best = { idx: idx, route: routes[r] }; }
     }
   }
-  const mv = yutMove(st, st.turnTeam, best.idx, steps, best.route === 'back' ? 'outer' : best.route);
+  return best;
+}
+
+/* AI 한 차례: 던지고 → 가장 좋은 수로 이동 */
+function yutAiTurn(st, rng) {
+  if (!st || st.phase !== 'idle' || st.result) return null;
+  const team = st.teams[st.turnTeam];
+  if (!team || !team.isAI) return null;
+  const rand = (typeof rng === 'function') ? rng : Math.random;
+  const tr = yutThrow(st, rand);
+  if (!tr.ok) return null;
+  if (tr.autoPassed) return { throw: tr, move: null };
+  const best = yutAiPickMove(st, tr.outcome.steps, rand);
+  if (!best) {
+    st.phase = 'idle'; st.lastThrow = null;
+    st.turnTeam = (st.turnTeam + 1) % st.teams.length;
+    return { throw: tr, move: null };
+  }
+  const mv = yutMove(st, st.turnTeam, best.idx, tr.outcome.steps, best.route === 'back' ? 'outer' : best.route);
   return { throw: tr, move: mv };
 }
 
@@ -14914,12 +15061,62 @@ function yutBoardSvg(st, highlightNodes) {
 function yutSticksHtml(sticks) {
   let h = '';
   for (let i = 0; i < 4; i++) {
-    let cls = 'yut-stick';
-    if (sticks) cls += sticks[i] ? ' flat' : ' round';
-    if (i === 0) cls += ' marked';
-    h += '<span class="' + cls + '" aria-hidden="true"></span>';
+    const flat = yutStickFaceUp(sticks, i);
+    const marked = i === 0;
+    const face = flat ? 'flat' : 'round';
+    h += '<div class="yut-slot" data-yut-slot="' + i + '">';
+    h += '<span class="yut-shadow" data-yut-shadow="' + i + '"></span>';
+    h += '<div class="yut-stick' + (marked ? ' marked' : '') + ' ' + face + '" data-yut-stick="' + i + '" data-face="' + face + '" style="transform:' + yutStickSettledTransform(sticks, i) + '">';
+    h += '<div class="ys-face ys-top">';
+    if (marked) {
+      h += '<svg class="ys-x" viewBox="0 0 66 13" preserveAspectRatio="none" aria-hidden="true"><path d="M17 2.6L26 10.4M26 2.6L17 10.4M40 2.6L49 10.4M49 2.6L40 10.4" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    }
+    h += '</div>';
+    h += '<div class="ys-face ys-bottom">' + (marked ? '<span class="ys-band"></span>' : '') + '</div>';
+    h += '<div class="ys-face ys-edge ys-edge-t"></div>';
+    h += '<div class="ys-face ys-edge ys-edge-b"></div>';
+    h += '<div class="ys-face ys-edge ys-edge-r"></div>';
+    h += '<div class="ys-face ys-edge ys-edge-l"></div>';
+    h += '</div></div>';
   }
   return h;
+}
+
+/* ---------- 윷가락 3D 자세 (앞면=평평한 배, 뒷면=둥근 등) ---------- */
+const YUT_STICK_REST_Z = [-5, 3.5, -2.5, 6];
+const YUT_STICK_REST_X = [-2, 2.5, 1.5, -1.5];
+
+function yutStickFaceUp(sticks, i) { return !!(sticks && sticks[i]); }
+function yutStickSettledDeg(sticks, i) { return yutStickFaceUp(sticks, i) ? 0 : 180; }
+function yutStickSettledTransform(sticks, i) {
+  return 'translate3d(' + YUT_STICK_REST_X[i] + 'px,0,4px) rotateX(' + yutStickSettledDeg(sticks, i) + 'deg) rotateY(0deg) rotateZ(' + YUT_STICK_REST_Z[i] + 'deg)';
+}
+
+/* 돌아가는 p(0..1) → 3D 자세. p=1 이면 정확히 결과 면으로 눕는다. */
+const YUT_TOSS_STAGGER = 55;
+const YUT_TOSS_DUR = 760;
+const YUT_TOSS_BOUNCE_AT = 0.50;
+const YUT_TOSS_LAND_AT = 0.68;
+
+function yutEaseOutCubic(p) { const q = 1 - p; return 1 - q * q * q; }
+
+function yutTossPose(i, p, sticks) {
+  const finalRotX = 720 + (yutStickFaceUp(sticks, i) ? 0 : 180);
+  const restZ = YUT_STICK_REST_Z[i];
+  const restX = YUT_STICK_REST_X[i];
+  const spinDir = (i % 2 === 0) ? 1 : -1;
+  const H1 = 48 + i * 4;
+  const H2 = 11 + (i % 2) * 3;
+  let h = 0;
+  if (p < YUT_TOSS_BOUNCE_AT) { const q = p / YUT_TOSS_BOUNCE_AT; h = 4 * H1 * q * (1 - q); }
+  else if (p < YUT_TOSS_LAND_AT) { const q = (p - YUT_TOSS_BOUNCE_AT) / (YUT_TOSS_LAND_AT - YUT_TOSS_BOUNCE_AT); h = 4 * H2 * q * (1 - q); }
+  const e = yutEaseOutCubic(p);
+  const x = restX * e;
+  const rotX = finalRotX * e;
+  const rotY = 120 * Math.sin(Math.PI * Math.min(1, p * 1.2)) * (1 - e);
+  const rotZ = restZ + spinDir * 300 * (1 - e);
+  const scale = 1 + 0.14 * (h / 68);
+  return { h: h, x: x, rotX: rotX, rotY: rotY, rotZ: rotZ, scale: scale };
 }
 
 /* ---------- DOM / 뷰 ---------- */
@@ -14927,12 +15124,109 @@ let yutGame = null;
 let yutAiTimer = null;
 let yutOptions = { mode: 'solo', teams: 2, pieces: 2 };
 let yutAwaitRoute = null;
+let yutToss = null;
+let yutTossRaf = null;
+let yutTossTimer = null;
+let yutBadge = null;
+let yutBadgeSeq = 0;
+let yutBadgeShownSeq = 0;
+let yutBadgeTimer = null;
 
 function yutStopAi() {
   if (yutAiTimer !== null && yutAiTimer !== undefined) {
     clearTimeout(yutAiTimer);
     yutAiTimer = null;
   }
+}
+
+/* ---------- 윷 던지기 3D 연출 (사람·AI 공통) ---------- */
+function yutTossRafFn(fn) {
+  if (typeof requestAnimationFrame === 'function') return requestAnimationFrame(fn);
+  return setTimeout(fn, 16);
+}
+function yutTossCancelRaf(id) {
+  if (id === null || id === undefined) return;
+  if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(id);
+  else clearTimeout(id);
+}
+function yutTossClack(vol) {
+  // 짧고 또렷한 나무 윷 부딫힘 — Sound.ensure 가 전역 음소거를 지킨다
+  Sound.tone(1180, 0.026, 'square', 0.026 * vol);
+  Sound.tone(720, 0.04, 'triangle', 0.042 * vol, 0.004);
+  Sound.tone(196, 0.07, 'sine', 0.05 * vol, 0.008);
+}
+function yutStopToss() {
+  if (yutTossRaf !== null) { yutTossCancelRaf(yutTossRaf); yutTossRaf = null; }
+  if (yutTossTimer !== null) { clearTimeout(yutTossTimer); yutTossTimer = null; }
+  if (yutBadgeTimer !== null) { clearTimeout(yutBadgeTimer); yutBadgeTimer = null; }
+  yutToss = null;
+  yutBadge = null;
+  yutBadgeShownSeq = yutBadgeSeq;
+}
+function yutStartToss(sticks, outcome, onDone) {
+  yutStopToss();
+  yutToss = { sticks: sticks.slice(), outcome: outcome, started: false, settled: false, startAt: 0, prevP: [0, 0, 0, 0], onDone: onDone || null };
+  yutTossTimer = setTimeout(function () {
+    yutTossTimer = null;
+    if (yutToss && !yutToss.settled) yutFinishToss();
+  }, YUT_TOSS_STAGGER * 3 + YUT_TOSS_DUR + 600);
+}
+function yutBeginTossFrames() {
+  const t = yutToss;
+  if (!t || t.started) return;
+  t.started = true;
+  t.startAt = Date.now() + 20;
+  yutTossTick();
+}
+function yutTossTick() {
+  const t = yutToss;
+  if (!t) return;
+  const sticksEl = document.getElementById('yut-sticks');
+  if (!sticksEl) { yutFinishToss(); return; }
+  const elList = sticksEl.querySelectorAll('[data-yut-stick]');
+  const shList = sticksEl.querySelectorAll('[data-yut-shadow]');
+  const now = Date.now();
+  let allDone = true;
+  for (let i = 0; i < 4; i++) {
+    const p0 = (now - (t.startAt + i * YUT_TOSS_STAGGER)) / YUT_TOSS_DUR;
+    const p = p0 < 0 ? 0 : (p0 > 1 ? 1 : p0);
+    if (p0 < 1) allDone = false;
+    const pose = yutTossPose(i, p, t.sticks);
+    const el = elList[i];
+    if (el) {
+      el.style.transform = 'translate3d(' + pose.x.toFixed(2) + 'px,' + (-pose.h).toFixed(2) + 'px,4px) rotateX(' + pose.rotX.toFixed(1) + 'deg) rotateY(' + pose.rotY.toFixed(1) + 'deg) rotateZ(' + pose.rotZ.toFixed(1) + 'deg) scale(' + pose.scale.toFixed(3) + ')';
+    }
+    const sh = shList[i];
+    if (sh) {
+      const hn = Math.min(1, pose.h / 68);
+      sh.style.transform = 'translate3d(' + pose.x.toFixed(2) + 'px,0,0) scale(' + (1 - 0.42 * hn).toFixed(3) + ',' + (1 - 0.2 * hn).toFixed(3) + ')';
+      sh.style.opacity = (0.52 - 0.34 * hn).toFixed(3);
+    }
+    if (t.prevP[i] < YUT_TOSS_BOUNCE_AT && p >= YUT_TOSS_BOUNCE_AT) yutTossClack(1);
+    if (t.prevP[i] < YUT_TOSS_LAND_AT && p >= YUT_TOSS_LAND_AT) yutTossClack(0.5);
+    t.prevP[i] = p;
+  }
+  if (allDone) { yutFinishToss(); return; }
+  yutTossRaf = yutTossRafFn(yutTossTick);
+}
+function yutFinishToss() {
+  const t = yutToss;
+  if (!t) return;
+  if (yutTossRaf !== null) { yutTossCancelRaf(yutTossRaf); yutTossRaf = null; }
+  if (yutTossTimer !== null) { clearTimeout(yutTossTimer); yutTossTimer = null; }
+  yutToss = null;
+  // 결과 배지: 윷가락이 멈추는 순간 잽싸게 띄웠다가 잠시 뒤 숨긴다
+  yutBadge = { name: t.outcome.name, steps: t.outcome.steps, extra: !!t.outcome.extra };
+  yutBadgeSeq++;
+  if (yutBadgeTimer !== null) clearTimeout(yutBadgeTimer);
+  yutBadgeTimer = setTimeout(function () {
+    yutBadgeTimer = null;
+    yutBadge = null;
+    if (yutGame) yutSync();
+  }, 2100);
+  if (yutGame) yutSync();
+  if (t.onDone) t.onDone();
+  if (yutGame) yutSync();
 }
 
 function yutTeamCardsHtml(st) {
@@ -14952,6 +15246,7 @@ function yutTeamCardsHtml(st) {
 
 function yutPiecesHtml(st) {
   if (!st || st.phase !== 'awaitMove' || !st.lastThrow) return '';
+  if (yutToss && !yutToss.settled) return '';
   const team = st.teams[st.turnTeam];
   if (!team || team.isAI) return '';
   const steps = st.lastThrow.steps;
@@ -14983,12 +15278,13 @@ function yutSync() {
   const st = yutGame;
   if (!st) return;
   const team = st.teams[st.turnTeam];
-  blocksSetText('yut-status', st.result ? (st.result.winnerName + ' 승리!') : st.lastMsg);
+  const rolling = !!(yutToss && !yutToss.settled);
+  blocksSetText('yut-status', rolling ? ((team ? team.name : '내 말') + ' — 윷가락이 구르는 중…') : (st.result ? (st.result.winnerName + ' 승리!') : st.lastMsg));
   const teamsEl = document.getElementById('yut-teams');
   if (teamsEl) teamsEl.innerHTML = yutTeamCardsHtml(st);
   // highlight movable nodes
   let hi = [];
-  if (st.phase === 'awaitMove' && team && !team.isAI && st.lastThrow) {
+  if (!rolling && st.phase === 'awaitMove' && team && !team.isAI && st.lastThrow) {
     const idxs = yutMovableIndexes(st, st.turnTeam, st.lastThrow.steps);
     for (let i = 0; i < idxs.length; i++) {
       const p = team.pieces[idxs[i]];
@@ -14998,11 +15294,29 @@ function yutSync() {
   const boardEl = document.getElementById('yut-board');
   if (boardEl) boardEl.innerHTML = yutBoardSvg(st, hi);
   const sticksEl = document.getElementById('yut-sticks');
-  if (sticksEl) sticksEl.innerHTML = yutSticksHtml(st.lastSticks);
-  blocksSetText('yut-result', st.lastThrow ? st.lastThrow.name + (st.lastThrow.steps > 0 ? ' · ' + st.lastThrow.steps + '칸' : ' · 뒤로 1칸') : '윷가락 4개를 던져요');
+  if (sticksEl && !(yutToss && yutToss.started)) sticksEl.innerHTML = yutSticksHtml(st.lastSticks);
+  const badgeEl = document.getElementById('yut-result-badge');
+  if (badgeEl) {
+    if (yutBadge && !rolling) {
+      if (yutBadgeShownSeq !== yutBadgeSeq) {
+        yutBadgeShownSeq = yutBadgeSeq;
+        const b = yutBadge;
+        const isBack = b.steps < 0;
+        const extra = b.extra && b.steps > 0;
+        let sub = isBack ? '뒤로 1칸' : (b.steps + '칸');
+        if (extra) sub += ' · 한 번 더';
+        badgeEl.innerHTML = '<span class="yut-badge-name">' + esc(b.name) + '!</span><span class="yut-badge-sub">' + esc(sub) + '</span>';
+        badgeEl.className = 'yut-result-badge show' + (isBack ? ' back' : (extra ? ' extra' : ''));
+      }
+    } else if (badgeEl.className.indexOf('show') >= 0) {
+      badgeEl.className = 'yut-result-badge';
+      badgeEl.innerHTML = '';
+    }
+  }
+  blocksSetText('yut-result', rolling ? '윷가락이 구르는 중…' : (st.lastThrow ? st.lastThrow.name + (st.lastThrow.steps > 0 ? ' · ' + st.lastThrow.steps + '칸' : ' · 뒤로 1칸') : '윷가락 4개를 던져요'));
   const piecesEl = document.getElementById('yut-pieces');
   if (piecesEl) {
-    piecesEl.innerHTML = yutPiecesHtml(st);
+    piecesEl.innerHTML = rolling ? '<p class="yut-ask">윷가락이 구르는 중…</p>' : yutPiecesHtml(st);
     const pbtns = piecesEl.querySelectorAll('[data-yut-piece]');
     for (let b = 0; b < pbtns.length; b++) {
       (function (btn) {
@@ -15023,9 +15337,9 @@ function yutSync() {
   if (logEl) logEl.innerHTML = st.log.map(function (t) { return '<p class="yut-log-line">' + esc(t) + '</p>'; }).join('');
   const throwBtn = document.getElementById('yut-throw-btn');
   if (throwBtn) {
-    const humanTurn = !st.result && st.phase === 'idle' && team && !team.isAI;
+    const humanTurn = !st.result && st.phase === 'idle' && team && !team.isAI && !rolling;
     throwBtn.disabled = !humanTurn;
-    throwBtn.textContent = st.result ? '판 종료' : (team && team.isAI ? 'AI가 던지는 중…' : '윷 던지기');
+    throwBtn.textContent = st.result ? '판 종료' : (rolling ? '던지는 중…' : (team && team.isAI ? 'AI가 던지는 중…' : '윷 던지기'));
   }
   const ov = document.getElementById('yut-overlay');
   if (ov) {
@@ -15073,21 +15387,46 @@ function yutScheduleAi() {
     if (!cur || cur !== st || cur.result) return;
     const t = cur.teams[cur.turnTeam];
     if (!t || !t.isAI || cur.phase !== 'idle') return;
-    yutAiTurn(cur);
-    if (cur.result) Sound.fail(); else Sound.tap();
+    const tr = yutThrow(cur, Math.random);
+    if (!tr.ok) return;
+    yutStartToss(tr.sticks, tr.outcome, function () {
+      if (yutGame !== cur || cur.result) return;
+      yutAiResolve(cur, tr);
+    });
     yutSync();
-    if (!cur.result && cur.phase === 'awaitMove') {
-      // 안전장치: AI가 이동을 남겼다면 차례를 넘긴다
-      cur.phase = 'idle'; cur.lastThrow = null;
-      cur.turnTeam = (cur.turnTeam + 1) % cur.teams.length;
-      yutSync();
-    }
-    if (!cur.result && cur.phase === 'idle' && cur.teams[cur.turnTeam].isAI) yutScheduleAi();
+    yutBeginTossFrames();
   }, 680);
+}
+
+/* AI가 윷가락이 멈춘 뒤에 수를 고르고 이동한다 */
+function yutAiResolve(st, tr) {
+  if (!st || st.result) return;
+  if (tr && tr.autoPassed) {
+    yutSync();
+    if (!st.result && st.phase === 'idle' && st.teams[st.turnTeam].isAI) yutScheduleAi();
+    return;
+  }
+  const steps = (tr && tr.outcome) ? tr.outcome.steps : (st.lastThrow ? st.lastThrow.steps : 0);
+  const best = yutAiPickMove(st, steps, Math.random);
+  if (!best) {
+    st.phase = 'idle'; st.lastThrow = null;
+    st.turnTeam = (st.turnTeam + 1) % st.teams.length;
+    yutSync();
+    if (!st.result && st.teams[st.turnTeam].isAI) yutScheduleAi();
+    return;
+  }
+  const mv = yutMove(st, st.turnTeam, best.idx, steps, best.route === 'back' ? 'outer' : best.route);
+  if (mv && mv.ok) {
+    if (mv.captured && mv.captured.length) Sound.confirm(); else Sound.tap();
+    if (st.result) Sound.win();
+  }
+  yutSync();
+  if (!st.result && st.phase === 'idle' && st.teams[st.turnTeam].isAI) yutScheduleAi();
 }
 
 function yutStartGame() {
   yutStopAi();
+  yutStopToss();
   yutAwaitRoute = null;
   yutGame = yutNewGame(yutOptions);
   yutSync();
@@ -15095,25 +15434,31 @@ function yutStartGame() {
 
 function yutCloseView() {
   yutStopAi();
+  yutStopToss();
   yutAwaitRoute = null;
   yutGame = null;
 }
 
 function yutHandleThrow() {
   const st = yutGame;
-  if (!st || st.phase !== 'idle' || st.result) return;
+  if (!st || st.phase !== 'idle' || st.result || yutToss) return;
   const team = st.teams[st.turnTeam];
   if (!team || team.isAI) return;
   const r = yutThrow(st, Math.random);
   if (!r.ok) return;
   Sound.tap();
+  yutStartToss(r.sticks, r.outcome, function () {
+    const cur = yutGame;
+    if (!cur || cur !== st || cur.result) return;
+    if (r.autoPassed && cur.phase === 'idle' && cur.teams[cur.turnTeam].isAI) yutScheduleAi();
+  });
   yutSync();
-  if (r.autoPassed && !st.result && st.phase === 'idle' && st.teams[st.turnTeam].isAI) yutScheduleAi();
+  yutBeginTossFrames();
 }
 
 function yutApplyMove(idx, route) {
   const st = yutGame;
-  if (!st || st.phase !== 'awaitMove' || !st.lastThrow) return;
+  if (!st || st.phase !== 'awaitMove' || !st.lastThrow || yutToss) return;
   const steps = st.lastThrow.steps;
   const res = yutMove(st, st.turnTeam, idx, steps, route);
   if (!res.ok) return;
@@ -15126,7 +15471,7 @@ function yutApplyMove(idx, route) {
 
 function yutHandlePiece(idx) {
   const st = yutGame;
-  if (!st || st.phase !== 'awaitMove') return;
+  if (!st || st.phase !== 'awaitMove' || yutToss) return;
   const team = st.teams[st.turnTeam];
   if (!team || team.isAI) return;
   const piece = team.pieces[idx];
