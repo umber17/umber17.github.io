@@ -2316,6 +2316,12 @@ html.bigtext { --ts: 1.16; }
 .bigtext-label { font-weight: 800; }
 .diff-progress-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* 명화 틀린 그림 찾기: 데스크톱에서는 두 그림을 크게 나란히 */
+#view-diff.brain-view { max-width: 980px; }
+@media (max-width: 759px) {
+  #view-diff.brain-view { max-width: 560px; }
+}
+
 </style>
 </head>
 <body>
