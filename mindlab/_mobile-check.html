@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>mobile 390 check</title>
+<style>body{margin:0;background:#222;display:flex;gap:20px;padding:16px}iframe{border:2px solid #f0f;background:#fff}</style></head>
+<body>
+<iframe id="f390" src="./index.html?mc=390" width="390" height="844"></iframe>
+<pre id="out" style="color:#9f9;font:14px monospace;white-space:pre-wrap"></pre>
+<script>
+var f = document.getElementById('f390');
+var errs = [];
+f.addEventListener('load', function(){
+  try {
+    var w = f.contentWindow, d = w.document;
+    w.addEventListener('error', function(e){ errs.push(String(e.message)); });
+    var cards = d.querySelectorAll('#view-home .game-card').length;
+    var metrics = {
+      innerWidth: w.innerWidth, clientWidth: d.documentElement.clientWidth,
+      docScrollWidth: d.documentElement.scrollWidth, bodyScrollWidth: d.body.scrollWidth,
+      overflowX: w.getComputedStyle(d.documentElement).overflowX,
+      cards: cards, horizontalOverflow: d.documentElement.scrollWidth > w.innerWidth + 1
+    };
+    // open hidden view inside iframe to check hidden play layout
+    var btn = d.querySelector('[data-open="hidden"][data-mode="solo"]');
+    if (btn) btn.click();
+    var svg = d.querySelector('.hidden-svg');
+    var r = svg ? svg.getBoundingClientRect() : null;
+    metrics.hiddenOpened = !!svg;
+    metrics.svgW = r ? Math.round(r.width) : 0; metrics.svgH = r ? Math.round(r.height) : 0;
+    metrics.afterOpenScrollWidth = d.documentElement.scrollWidth;
+    metrics.afterOpenOverflow = d.documentElement.scrollWidth > w.innerWidth + 1;
+    // diff view inside iframe
+    var back = d.querySelector('#view-hidden [data-back]'); if (back) back.click();
+    var db = d.querySelector('[data-open="diff"]'); if (db) db.click();
+    metrics.diffOpened = !!d.querySelector('#diff-img-orig');
+    metrics.afterDiffScrollWidth = d.documentElement.scrollWidth;
+    metrics.afterDiffOverflow = d.documentElement.scrollWidth > w.innerWidth + 1;
+    var im = d.getElementById('diff-img-orig');
+    if (im) { var rr = im.getBoundingClientRect(); metrics.diffImgW = Math.round(rr.width); }
+    metrics.errors = errs;
+    document.getElementById('out').textContent = JSON.stringify(metrics, null, 2);
+  } catch (e) { document.getElementById('out').textContent = 'ERR ' + e; }
+});
+</script>
+</body></html>
