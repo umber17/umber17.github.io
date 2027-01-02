@@ -10,18 +10,30 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 메인 서비스 (4개 탭: 금액 · 봉투 · 카톡 · 절·예법 + FAQ + 가이드 안내) |
-| `guide/index.html` | 경조사 가이드 모음 |
+| `index.html` | 메인 서비스 (4개 탭: 금액 · 봉투 · 카톡 · 절·예법 + FAQ + 마인드랩 소개 + 가이드 12편 안내) |
+| `about.html` | 사이트 소개 (경조사 도우미·마인드랩 소개, 운영 원칙, 그림 출처, 건강 정보 안내) |
+| `contact.html` | 문의 안내 (이메일, 문의 유형, 답변 기준, 긴급 도움 기관) |
+| `guide/index.html` | 가이드 모음 (어르신 두뇌 체조 5편 + 경조사·생활 예법 7편) |
+| `guide/senior-brain-routine.html` | 하루 15분 어르신 두뇌 체조 루틴 |
+| `guide/dementia-prevention-habits.html` | 일상에서 실천하는 치매 예방 생활 습관 7가지 |
+| `guide/art-observation-guide.html` | 명화 감상과 틀린 그림 찾기가 관찰력·집중력에 도움이 되는 이유 |
+| `guide/memory-training-guide.html` | 기억력·회상 활동 가이드 (카드 짝 맞추기·옛이야기) |
+| `guide/traditional-games-for-seniors.html` | 어르신과 가족이 함께하는 전통놀이 (윷놀이·화투·제기차기) |
 | `guide/wedding-money.html` | 결혼식 축의금 기준 총정리 (관계별 금액표·봉투 작성법) |
 | `guide/funeral-etiquette.html` | 장례식 조문 예절·절하는 법·부의금 기준 |
 | `guide/family-events.html` | 돌잔치·칠순·팔순 축의금과 답례 문자 가이드 |
+| `guide/wedding-attendance-tips.html` | 결혼식 하객 예절 총정리 (복장·도착 시간·봉투·인사 멘트) |
+| `guide/funeral-condolence-messages.html` | 상황별 조문 위로 문자·카톡 문구 모음과 피해야 할 표현 |
+| `guide/first-birthday-and-70th.html` | 돌잔치·칠순·팔순 축의금과 감사 인사·준비 체크리스트 |
+| `guide/celebrations-gifts.html` | 집들이·개업·승진·합격 축하 선물과 문구 |
 | `guide/guide.css` | 가이드 공통 스타일 (계산기의 파스텔 테마와 동일한 색감) |
+| `mindlab/index.html` | 마인드랩 — 어르신 두뇌 체조 16종 (웹 배포본, 정적 소개·게임 구성표 포함) |
 | `favicon.svg` / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` | 파비콘·홈화면 아이콘 (더스티 로즈 봉투 + 금색 씰) |
 | `privacy.html` | 개인정보처리방침 |
 | `terms.html` | 이용약관 |
 | `ads.txt` | Google AdSense 게시자 확인 파일 |
 | `robots.txt` | 검색 로봇 허용 + 사이트맵 위치 |
-| `sitemap.xml` | 메인·가이드 4종·약관 페이지 사이트맵 |
+| `sitemap.xml` | 19개 URL(메인·마인드랩·가이드 12편·소개·문의·약관) 사이트맵 |
 | `README.md` | 이 문서 (배포 체크리스트) |
 
 ## 검색엔진·광고 확인 태그 (이미 적용됨)
@@ -40,7 +52,8 @@
 - [ ] ‘복사하기’ 클릭 시 “복사됐어요!” 토스트가 뜨고 붙여넣기가 됨
 - [ ] 다크 모드에서 색·대비가 정상
 - [ ] 푸터의 경조사 가이드 / 개인정보처리방침 / 이용약관 링크 이동
-- [ ] `https://umber17.github.io/guide/` 와 가이드 3개 페이지 정상 표시
+- [ ] `https://umber17.github.io/guide/` 와 가이드 12개 페이지 정상 표시
+- [ ] `about.html` · `contact.html` · `mindlab/` · `privacy.html` · `terms.html` 링크 이동
 - [ ] `https://umber17.github.io/favicon.ico`, `/favicon.svg`, `/robots.txt`, `/sitemap.xml`, `/ads.txt` 접속 가능
 
 ## 검색엔진 등록

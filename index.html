@@ -825,8 +825,10 @@
   .site-footer p { margin: 0; }
   .footer-links {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 4px 8px;
     font-size: 13px;
   }
   .footer-links a,
@@ -906,6 +908,126 @@
     line-height: 1.5;
   }
 
+  /* Global site navigation */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 4px;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 999px;
+    color: var(--quiet);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .site-nav a:hover { color: var(--text); background: var(--fill); }
+  .site-nav a[aria-current="page"] { color: var(--text); background: var(--fill); }
+  @media (max-width: 420px) {
+    .site-nav { font-size: 12.5px; }
+    .site-nav a { padding: 0 8px; }
+  }
+
+  /* MindLab highlight card */
+  .mindlab-promo {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--accent-soft);
+  }
+  .ml-promo-badge {
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--key);
+  }
+  .mindlab-promo h2 {
+    margin: 6px 0 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+  .mindlab-promo .ml-promo-lead {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--quiet);
+    line-height: 1.65;
+  }
+  .ml-promo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ml-promo-list li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+    padding: 8px 10px;
+    background: var(--fill);
+    border-radius: 10px;
+  }
+  .ml-promo-list strong { color: var(--text); margin-right: 6px; }
+  .ml-promo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .ml-promo-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 120ms ease-out;
+  }
+  .ml-promo-btn:active { transform: scale(.97); }
+  .ml-promo-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    text-decoration: none;
+    padding: 8px 2px;
+  }
+  .ml-promo-link:hover { text-decoration: underline; }
+  .guide-group-title {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .guide-group-title span { font-size: 12px; font-weight: 600; color: var(--faint); white-space: nowrap; }
+
   .foot-note {
     text-align: center;
     font-size: 12px;
@@ -914,7 +1036,7 @@
   }
 
   @media print {
-    header, .tabs, .no-print, details.faq, .faq-heading, .faq-note, .foot-note, .site-footer, .toast, .guide-section { display: none !important; }
+    header, .tabs, .site-nav, .no-print, details.faq, .faq-heading, .faq-note, .foot-note, .site-footer, .toast, .guide-section, .mindlab-promo { display: none !important; }
     body { background: #FFFFFF; padding: 0; }
     .card { padding: 0; background: #FFFFFF; }
     .panel { display: none !important; }
@@ -925,6 +1047,14 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a href="index.html" aria-current="page">경조사 도우미</a>
+    <a href="mindlab/">마인드랩</a>
+    <a href="guide/index.html">가이드 모음</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="contact.html">문의</a>
+  </nav>
+
   <header>
     <h1>경조사 도우미</h1>
     <p>금액 계산, 봉투 문구, 카톡 답례, 장례식 조문·절 예법까지 한 번에 확인하세요.</p>
@@ -1155,12 +1285,60 @@
     </div>
   </section>
 
-  <!-- 경조사 가이드 (AdSense-ready editorial content) -->
+  <!-- 마인드랩 하이라이트 (AdSense-ready editorial section) -->
+  <section class="mindlab-promo no-print" aria-labelledby="mindlab-promo-heading">
+    <span class="ml-promo-badge">매일 두뇌 체조</span>
+    <h2 id="mindlab-promo-heading">🧠 마인드랩 — 어르신 두뇌 체조 16종</h2>
+    <p class="ml-promo-lead">명화 틀린 그림 찾기·기억력 매치·초성 게임부터 윷놀이·화투·제기차기까지. 설치 없이 브라우저에서 바로 즐기는 무료 두뇌·여가 놀이터예요. 기록은 이 기기에만 저장됩니다.</p>
+    <ul class="ml-promo-list">
+      <li><strong>두뇌 게임 5종</strong> 명화 틀린 그림 찾기 · 기억력 매치 · 눈치 경매 · 비밀 규칙 · 거짓말 레이더</li>
+      <li><strong>킬링타임 4종</strong> 블록 드롭 · 스타 슈터 · 숨은 물건 찾기 · 터보 드라이브</li>
+      <li><strong>MT·모임 3종</strong> 위인 맞히기 · 초성 게임 · 사다리 타기</li>
+      <li><strong>전통놀이 4종</strong> 화투 · 윷놀이 · 제기차기 · 비행기 날리기</li>
+    </ul>
+    <div class="ml-promo-actions">
+      <a class="ml-promo-btn" href="mindlab/">마인드랩 열기 →</a>
+      <a class="ml-promo-link" href="guide/senior-brain-routine.html">하루 15분 두뇌 체조 루틴 읽기 →</a>
+    </div>
+  </section>
+
+  <!-- 가이드 모음 (AdSense-ready editorial content) -->
   <section class="guide-section no-print" aria-labelledby="guide-heading">
     <div class="guide-head">
-      <h2 id="guide-heading">경조사 가이드</h2>
+      <h2 id="guide-heading">가이드 모음</h2>
       <a href="guide/index.html">전체 보기 →</a>
     </div>
+
+    <p class="guide-group-title">🧠 어르신 두뇌 체조 · 치매 예방 가이드 <span>5편</span></p>
+    <div class="guide-grid">
+      <a class="guide-card" href="guide/senior-brain-routine.html">
+        <span class="g-tag">두뇌 체조 · 루틴</span>
+        <strong>하루 15분 어르신 두뇌 체조 루틴</strong>
+        <span class="g-desc">아침·오후·저녁 5분씩, 꾸준히 하는 법</span>
+      </a>
+      <a class="guide-card" href="guide/dementia-prevention-habits.html">
+        <span class="g-tag">치매 예방 · 생활 습관</span>
+        <strong>치매 예방 생활 습관 7가지</strong>
+        <span class="g-desc">잠·걷기·사람 만나기·식사·정기 검진</span>
+      </a>
+      <a class="guide-card" href="guide/art-observation-guide.html">
+        <span class="g-tag">명화 · 관찰력</span>
+        <strong>명화 감상과 틀린 그림 찾기</strong>
+        <span class="g-desc">명화 6점 보는 법과 가족이 나눌 질문</span>
+      </a>
+      <a class="guide-card" href="guide/memory-training-guide.html">
+        <span class="g-tag">기억력 · 회상</span>
+        <strong>기억력·회상 활동 가이드</strong>
+        <span class="g-desc">카드 짝 맞추기 난이도 조절과 옛이야기</span>
+      </a>
+      <a class="guide-card" href="guide/traditional-games-for-seniors.html">
+        <span class="g-tag">전통놀이</span>
+        <strong>어르신과 함께하는 전통놀이</strong>
+        <span class="g-desc">윷놀이·화투·제기차기 활용법</span>
+      </a>
+    </div>
+
+    <p class="guide-group-title">💌 경조사 · 생활 예법 가이드 <span>7편</span></p>
     <div class="guide-grid">
       <a class="guide-card" href="guide/wedding-money.html">
         <span class="g-tag">결혼식</span>
@@ -1177,6 +1355,26 @@
         <strong>축의금과 답례 문자</strong>
         <span class="g-desc">금액 기준·카톡 답례 예시</span>
       </a>
+      <a class="guide-card" href="guide/wedding-attendance-tips.html">
+        <span class="g-tag">결혼식 · 하객 예절</span>
+        <strong>결혼식 하객 예절 총정리</strong>
+        <span class="g-desc">복장·도착 시간·봉투·인사 멘트</span>
+      </a>
+      <a class="guide-card" href="guide/funeral-condolence-messages.html">
+        <span class="g-tag">장례식 · 위로 문자</span>
+        <strong>조문 위로 문자·카톡 문구</strong>
+        <span class="g-desc">상황별 문구와 피해야 할 표현</span>
+      </a>
+      <a class="guide-card" href="guide/first-birthday-and-70th.html">
+        <span class="g-tag">돌잔치·칠순·팔순</span>
+        <strong>가족 모임 준비 체크리스트</strong>
+        <span class="g-desc">감사 인사·답례 문자·준비 순서</span>
+      </a>
+      <a class="guide-card" href="guide/celebrations-gifts.html">
+        <span class="g-tag">생활 예법</span>
+        <strong>집들이·개업·승진 축하</strong>
+        <span class="g-desc">선물·금액 기준·축하 문구</span>
+      </a>
     </div>
   </section>
 
@@ -1185,7 +1383,15 @@
 
   <footer class="site-footer">
     <nav class="footer-links" aria-label="약관 및 안내">
-      <a href="guide/index.html">경조사 가이드</a>
+      <a href="index.html">경조사 도우미</a>
+      <span aria-hidden="true">·</span>
+      <a href="mindlab/">마인드랩</a>
+      <span aria-hidden="true">·</span>
+      <a href="guide/index.html">가이드 모음</a>
+      <span aria-hidden="true">·</span>
+      <a href="about.html">사이트 소개</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">문의</a>
       <span aria-hidden="true">·</span>
       <a href="privacy.html">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
@@ -1193,7 +1399,7 @@
     </nav>
     <p class="footer-contact">운영·문의: <a href="mailto:paulocoel@naver.com">paulocoel@naver.com</a></p>
     <p class="foot-note">입력한 이름과 설정은 이 브라우저에만 저장되며 외부로 전송되지 않아요.</p>
-    <p>© 2026 경조사 도우미</p>
+    <p>© 2027 경조사 도우미 · 마인드랩</p>
   </footer>
 </div>
 

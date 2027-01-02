@@ -79,6 +79,15 @@
   --accent-deep: #634C36;
   --accent-soft: #EFE7DC;
 }
+:root[data-accent="senior"] {
+  --ground: #F2F6F6;
+  --fill: #E4EEEF;
+  --accent: #3E6C78;
+  --accent-deep: #2F5560;
+  --accent-soft: #DCEBEF;
+  --accent-2: #7C6146;
+  --accent-2-soft: #EFE7DC;
+}
 
 @media (prefers-color-scheme: dark) {
   :root[data-accent="wedding"] {
@@ -114,6 +123,16 @@
     --accent-deep: #E6CDB3;
     --accent-soft: rgb(204 176 148 / .16);
     --on-accent: #1C1610;
+  }
+  :root[data-accent="senior"] {
+    --ground: #111618;
+    --fill: rgb(255 255 255 / .07);
+    --accent: #9CC5CF;
+    --accent-deep: #C3E0E7;
+    --accent-soft: rgb(156 197 207 / .16);
+    --accent-2: #D1B598;
+    --accent-2-soft: rgb(204 176 148 / .16);
+    --on-accent: #0F1C20;
   }
 }
 
@@ -183,6 +202,36 @@ a:hover { color: var(--accent); }
   white-space: nowrap;
 }
 .top-cta:hover { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- Global site navigation ---------- */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 0 0 2px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--quiet);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.site-nav a:hover { color: var(--text); background: var(--fill); }
+.site-nav a[aria-current="page"] { color: var(--accent-deep); background: var(--accent-soft); }
+@media (max-width: 420px) {
+  .site-nav { font-size: 12.5px; }
+  .site-nav a { padding: 0 8px; }
+}
 
 .crumb {
   display: flex;
@@ -677,6 +726,39 @@ details.faq .faq-body p + p { margin-top: 6px; }
 }
 .guide-card .meta .go { color: var(--accent-deep); font-weight: 700; }
 
+/* ---------- Guide index sections ---------- */
+.guide-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.guide-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 0;
+}
+.guide-group-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: block;
+}
+.guide-group-head h2::before { display: none; }
+.guide-group-head .count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.guide-index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   display: flex;
@@ -709,7 +791,7 @@ details.faq .faq-body p + p { margin-top: 6px; }
 .footer-note { max-width: 560px; text-align: center; }
 
 @media print {
-  .topbar, .crumb, .toc, .cta-box, .site-footer, .related-grid { display: none !important; }
+  .topbar, .site-nav, .crumb, .toc, .cta-box, .site-footer, .related-grid { display: none !important; }
   body { background: #FFFFFF; padding: 0; }
   .card { box-shadow: none; border: 1px solid #DDD; }
 }
